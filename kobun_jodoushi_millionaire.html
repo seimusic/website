@@ -1,0 +1,1322 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>高校3年生・大学受験生向け「古文助動詞ミリオネア」</title>
+<style>
+    :root {
+      --bg-1: #07131f;
+      --bg-2: #0e3154;
+      --panel: rgba(7, 18, 33, 0.86);
+      --panel-strong: rgba(4, 11, 20, 0.92);
+      --gold: #f3cd75;
+      --sky: #6ac8ff;
+      --text: #f4f7fb;
+      --muted: #c6d8eb;
+      --line: rgba(255, 255, 255, 0.12);
+      --ok: #2ba672;
+      --ng: #d86b6b;
+      --shadow: 0 24px 60px rgba(0, 0, 0, 0.35);
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      min-height: 100vh;
+      color: var(--text);
+      font-family: "BIZ UDPMincho", "Yu Mincho", "Hiragino Mincho ProN", serif;
+      background:
+        radial-gradient(circle at top left, rgba(106, 200, 255, 0.22), transparent 34%),
+        radial-gradient(circle at 85% 15%, rgba(243, 205, 117, 0.15), transparent 28%),
+        linear-gradient(180deg, var(--bg-1), var(--bg-2));
+    }
+    .shell {
+      width: min(1180px, calc(100% - 32px));
+      margin: 0 auto;
+      padding: 28px 0 36px;
+    }
+    .hero {
+      padding: 24px 26px;
+      border: 1px solid rgba(243, 205, 117, 0.22);
+      border-radius: 24px;
+      background: linear-gradient(180deg, rgba(255,255,255,0.05), rgba(255,255,255,0.02));
+      box-shadow: var(--shadow);
+      backdrop-filter: blur(12px);
+    }
+    .hero h1 {
+      margin: 0;
+      font-size: clamp(1.8rem, 2vw + 1.2rem, 3rem);
+      letter-spacing: 0.08em;
+      color: var(--gold);
+    }
+    .hero p {
+      margin: 10px 0 0;
+      color: var(--muted);
+      line-height: 1.7;
+    }
+    .layout {
+      display: grid;
+      grid-template-columns: minmax(0, 2fr) minmax(280px, 1fr);
+      gap: 20px;
+      margin-top: 20px;
+    }
+    .panel {
+      background: var(--panel);
+      border: 1px solid var(--line);
+      border-radius: 24px;
+      box-shadow: var(--shadow);
+      overflow: hidden;
+    }
+    .panel-body {
+      padding: 24px;
+    }
+    .source-drawer {
+      margin-bottom: 18px;
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      border-radius: 16px;
+      background: rgba(255, 255, 255, 0.03);
+      overflow: hidden;
+    }
+    .source-drawer summary {
+      list-style: none;
+      cursor: pointer;
+      padding: 14px 16px;
+      color: var(--sky);
+      font-size: 0.9rem;
+      letter-spacing: 0.06em;
+    }
+    .source-drawer summary::-webkit-details-marker {
+      display: none;
+    }
+    .source-drawer summary::after {
+      content: "開く";
+      float: right;
+      color: var(--muted);
+      letter-spacing: 0;
+    }
+    .source-drawer[open] summary::after {
+      content: "閉じる";
+    }
+    .source-body {
+      padding: 0 16px 16px;
+      color: var(--muted);
+      line-height: 1.7;
+      word-break: break-all;
+    }
+    .question-title {
+      margin: 14px 0 6px;
+      font-size: clamp(1.2rem, 1rem + 1vw, 1.8rem);
+      color: var(--gold);
+    }
+    .question-body {
+      margin-top: 18px;
+      font-size: clamp(1.12rem, 0.96rem + 0.6vw, 1.46rem);
+      line-height: 1.85;
+      white-space: pre-wrap;
+    }
+    .choices {
+      display: grid;
+      gap: 12px;
+      margin-top: 22px;
+    }
+    .choice {
+      border: 1px solid rgba(255,255,255,0.12);
+      border-radius: 16px;
+      background: linear-gradient(180deg, rgba(41, 93, 147, 0.95), rgba(18, 49, 83, 0.95));
+      color: var(--text);
+      text-align: left;
+      padding: 15px 16px;
+      font: inherit;
+      cursor: pointer;
+      transition: transform 160ms ease, border-color 160ms ease, opacity 160ms ease;
+    }
+    .choice.final-correct {
+      box-shadow: 0 0 0 3px rgba(34, 197, 94, 0.92) inset;
+    }
+    .choice.final-wrong {
+      box-shadow: 0 0 0 3px rgba(239, 68, 68, 0.9) inset;
+    }
+    .choice.blink-correct {
+      animation: choice-blink-correct 0.4s ease-in-out 0s 3;
+    }
+    .choice.blink-wrong {
+      animation: choice-blink-wrong 0.4s ease-in-out 0s 3;
+    }
+    @keyframes choice-blink-correct {
+      0% { box-shadow: 0 0 0 0 rgba(34, 197, 94, 0) inset; }
+      22% { box-shadow: 0 0 0 4px rgba(34, 197, 94, 0.95) inset; }
+      78% { box-shadow: 0 0 0 4px rgba(34, 197, 94, 0.95) inset; }
+      100% { box-shadow: 0 0 0 0 rgba(34, 197, 94, 0) inset; }
+    }
+    @keyframes choice-blink-wrong {
+      0% { box-shadow: 0 0 0 0 rgba(239, 68, 68, 0) inset; }
+      22% { box-shadow: 0 0 0 4px rgba(239, 68, 68, 0.95) inset; }
+      78% { box-shadow: 0 0 0 4px rgba(239, 68, 68, 0.95) inset; }
+      100% { box-shadow: 0 0 0 0 rgba(239, 68, 68, 0) inset; }
+    }
+    .choice:hover:enabled {
+      transform: translateY(-1px);
+      border-color: rgba(243, 205, 117, 0.45);
+    }
+    .choice:disabled {
+      opacity: 1;
+      cursor: default;
+    }
+    .choice.eliminated {
+      opacity: 0.36;
+      filter: grayscale(1);
+      cursor: default;
+    }
+    .choice-label {
+      display: inline-block;
+      width: 2.1em;
+      color: var(--gold);
+      font-weight: 700;
+    }
+    .feedback, .hint-card {
+      margin-top: 18px;
+      padding: 16px 18px;
+      border-radius: 18px;
+      background: rgba(255,255,255,0.04);
+      border: 1px solid rgba(255,255,255,0.08);
+      line-height: 1.7;
+    }
+    .feedback.ok { border-color: rgba(43, 166, 114, 0.72); }
+    .feedback.ng { border-color: rgba(216, 107, 107, 0.72); }
+    .feedback.hidden, .hint-card.hidden, .hidden { display: none; }
+    .actions, .hints {
+      display: grid;
+      gap: 10px;
+      margin-top: 20px;
+    }
+    .section-label {
+      margin: 2px 0 4px;
+      color: var(--gold);
+      font-size: 0.98rem;
+      letter-spacing: 0.08em;
+    }
+    .action-button, .hint-button {
+      border: 1px solid rgba(243, 205, 117, 0.18);
+      border-radius: 16px;
+      padding: 14px 16px;
+      background: var(--panel-strong);
+      color: var(--text);
+      font: inherit;
+      cursor: pointer;
+    }
+    .hint-mark {
+      display: inline-block;
+      margin-right: 0.42em;
+      font-size: 1.05em;
+      line-height: 1;
+      vertical-align: -0.02em;
+    }
+    .action-button:hover:enabled, .hint-button:hover:enabled {
+      border-color: rgba(243, 205, 117, 0.45);
+    }
+    .action-button:disabled, .hint-button:disabled {
+      opacity: 0.58;
+      cursor: default;
+    }
+    .status-card {
+      padding: 22px;
+      background: linear-gradient(180deg, rgba(243,205,117,0.12), rgba(255,255,255,0.02));
+      border-bottom: 1px solid var(--line);
+    }
+    .status-card h2 {
+      margin: 0 0 12px;
+      color: var(--gold);
+      font-size: 1.1rem;
+    }
+    .status-card div {
+      margin-top: 8px;
+      color: var(--muted);
+    }
+    .ladder {
+      padding: 16px;
+    }
+    .ladder-item {
+      border-radius: 14px;
+      padding: 10px 12px;
+      margin-top: 8px;
+      border: 1px solid transparent;
+      background: rgba(255,255,255,0.04);
+      color: var(--muted);
+    }
+    .ladder-item.active {
+      color: var(--text);
+      border-color: rgba(243, 205, 117, 0.62);
+      background: linear-gradient(90deg, rgba(243,205,117,0.22), rgba(106,200,255,0.08));
+    }
+    .poll-row { margin-top: 10px; }
+    .poll-head {
+      display: flex;
+      justify-content: space-between;
+      gap: 12px;
+      font-size: 0.95rem;
+      color: var(--muted);
+    }
+    .poll-bar {
+      height: 10px;
+      margin-top: 5px;
+      border-radius: 999px;
+      background: rgba(255,255,255,0.08);
+      overflow: hidden;
+    }
+    .poll-bar > span {
+      display: block;
+      height: 100%;
+      background: linear-gradient(90deg, #6ac8ff, #f3cd75);
+    }
+    .footer-note {
+      margin-top: 12px;
+      font-size: 0.88rem;
+      color: var(--muted);
+    }
+    .phone-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+    .phone-timer {
+      min-width: 5.2em;
+      padding: 5px 10px;
+      border-radius: 999px;
+      color: var(--gold);
+      background: rgba(243, 205, 117, 0.1);
+      border: 1px solid rgba(243, 205, 117, 0.28);
+      font-family: Consolas, monospace;
+      text-align: center;
+    }
+    .phone-timer.urgent {
+      color: #ffabab;
+      border-color: rgba(255, 120, 120, 0.55);
+      animation: phone-pulse 0.7s ease-in-out infinite alternate;
+    }
+    .phone-dialogue {
+      margin-top: 12px;
+      white-space: pre-wrap;
+      line-height: 1.8;
+    }
+    .audience-reaction, .host-comment {
+      margin-top: 13px;
+      padding: 11px 13px;
+      border-radius: 13px;
+      background: rgba(255,255,255,0.04);
+      color: var(--muted);
+    }
+    .host-comment { border-left: 3px solid var(--gold); }
+    @keyframes phone-pulse { from { opacity: 1; } to { opacity: 0.55; } }
+    .maker-credit {
+      margin-top: 22px;
+      padding: 14px 16px;
+      color: var(--muted);
+      text-align: center;
+      font-size: 0.9rem;
+    }
+    .maker-credit a { color: var(--sky); text-decoration: none; }
+    .maker-credit a:hover { text-decoration: underline; }
+    .balloon-layer {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      overflow: hidden;
+      z-index: 999;
+    }
+    .coin-layer {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      overflow: hidden;
+      z-index: 998;
+    }
+    .balloon {
+      position: absolute;
+      bottom: -120px;
+      width: 44px;
+      height: 58px;
+      border-radius: 50% 50% 46% 46%;
+      opacity: 0.9;
+      animation-name: balloon-rise;
+      animation-timing-function: linear;
+      animation-fill-mode: forwards;
+      box-shadow: inset -6px -10px 0 rgba(0, 0, 0, 0.08);
+    }
+    .balloon::before {
+      content: "";
+      position: absolute;
+      left: 50%;
+      bottom: -82px;
+      width: 2px;
+      height: 72px;
+      background: rgba(255, 255, 255, 0.75);
+      transform: translateX(-50%);
+    }
+    .balloon::after {
+      content: "";
+      position: absolute;
+      left: 50%;
+      bottom: -8px;
+      width: 10px;
+      height: 10px;
+      background: inherit;
+      transform: translateX(-50%) rotate(45deg);
+    }
+    @keyframes balloon-rise {
+      0% {
+        transform: translate3d(0, 0, 0) rotate(0deg);
+        opacity: 0;
+      }
+      10% {
+        opacity: 0.95;
+      }
+      100% {
+        transform: translate3d(var(--drift, 0px), -125vh, 0) rotate(var(--spin, 12deg));
+        opacity: 0;
+      }
+    }
+    .coin {
+      position: absolute;
+      top: -90px;
+      width: 30px;
+      height: 30px;
+      border-radius: 50%;
+      background: radial-gradient(circle at 30% 30%, #fff6b8, #f3cd75 45%, #c88b17 78%, #9b6506 100%);
+      border: 2px solid rgba(255, 241, 167, 0.85);
+      box-shadow:
+        inset 0 0 0 2px rgba(255, 238, 162, 0.35),
+        0 8px 18px rgba(0, 0, 0, 0.24);
+      animation-name: coin-fall;
+      animation-timing-function: cubic-bezier(0.2, 0.8, 0.2, 1);
+      animation-fill-mode: forwards;
+      opacity: 0;
+    }
+    .coin.retreat {
+      animation-name: coin-retreat;
+      animation-duration: 0.9s;
+      animation-timing-function: ease-in;
+      animation-fill-mode: forwards;
+    }
+    .coin::before {
+      content: "¥";
+      position: absolute;
+      inset: 0;
+      display: grid;
+      place-items: center;
+      color: rgba(122, 76, 0, 0.92);
+      font-size: 15px;
+      font-weight: 700;
+      font-family: Georgia, serif;
+    }
+    @keyframes coin-fall {
+      0% {
+        transform: translate3d(0, 0, 0) rotate(0deg) scale(0.82);
+        opacity: 0;
+      }
+      8% {
+        opacity: 1;
+      }
+      78% {
+        transform: translate3d(var(--drift-x, 0px), var(--fall-y, 78vh), 0) rotate(var(--spin, 360deg)) scale(1);
+        opacity: 1;
+      }
+      100% {
+        transform: translate3d(var(--drift-x, 0px), var(--fall-y, 78vh), 0) rotate(var(--spin, 360deg)) scale(1);
+        opacity: 1;
+      }
+    }
+    @keyframes coin-retreat {
+      0% {
+        transform: translate3d(var(--drift-x, 0px), var(--fall-y, 78vh), 0) rotate(var(--spin, 360deg)) scale(var(--coin-scale, 1));
+        opacity: 1;
+      }
+      100% {
+        transform: translate3d(var(--drift-x, 0px), calc(var(--fall-y, 78vh) + 180px), 0) rotate(calc(var(--spin, 360deg) + 60deg)) scale(var(--coin-scale, 1));
+        opacity: 0;
+      }
+    }
+    .coin::before {
+      content: var(--coin-mark, "ﾂ･");
+    }
+    @media (max-width: 920px) {
+      .layout { grid-template-columns: 1fr; }
+    }
+</style>
+</head>
+<body>
+<div id="coinLayer" class="coin-layer"></div>
+<div id="balloonLayer" class="balloon-layer"></div>
+<div class="shell">
+<section class="hero">
+<h1>高校3年生・大学受験生向け「古文助動詞ミリオネア」</h1>
+<p>高校3年生・大学受験生向け「古文助動詞ミリオネア」です。</p>
+</section>
+<div class="layout">
+<section class="panel">
+<div class="panel-body">
+<details id="sourceDrawer" class="source-drawer hidden">
+<summary>出題元</summary>
+<div id="meta" class="source-body"></div>
+</details>
+<div id="questionTitle" class="question-title"></div>
+<div id="questionBody" class="question-body"></div>
+<div id="choices" class="choices"></div>
+<div class="hints">
+<div class="section-label">ヒントアイテム</div>
+<button id="hint5050Btn" class="hint-button"><span class="hint-mark">✂️</span>50:50</button>
+<button id="hintPhoneBtn" class="hint-button"><span class="hint-mark">☎️</span>テレフォン</button>
+<button id="hintAudienceBtn" class="hint-button"><span class="hint-mark">👥</span>オーディエンス</button>
+</div>
+<div id="hintOutput" class="hint-card hidden"></div>
+<div id="feedback" class="feedback hidden"></div>
+<div class="actions">
+<button id="nextBtn" class="action-button hidden">次の問題へ</button>
+<button id="restartBtn" class="action-button hidden">最初からやり直す</button>
+</div>
+</div>
+</section>
+<aside class="panel">
+<div class="status-card">
+<h2>進行状況</h2>
+<div id="status"></div>
+</div>
+<div id="ladder" class="ladder"></div>
+</aside>
+</div>
+<footer class="maker-credit">© 2025-2026 クイズ・ミリ○ネア・メーカー by <a href="https://seimusic.info/" target="_blank" rel="noopener noreferrer">SEI</a></footer>
+</div>
+    <script>
+      const quizData = {"meta":{"project_title":"高校3年生・大学受験生向け「古文助動詞ミリオネア」","title":"高校3年生・大学受験生向け「古文助動詞ミリオネア」","description":"高校3年生・大学受験生向け「古文助動詞ミリオネア」です。","folder_path":"","currency_symbol":"文","question_count":20,"generation_requirements":"高校3年生・大学受験生向けの「古文助動詞ミリオネア」を作成してください。\n\n対象単元：\n・助動詞\n・助動詞の識別\n・助動詞の意味判定\n\n出題範囲：\n・む\n・べし\n・らむ\n・けり\n・らし\n・なり（伝聞・断定）\n・めり\n・まし\n・じ\n・き\n・けむ\n・つ\n・ぬ\n・たり\n・り\n\n問題数：\n15問\n\n難易度：\n共通テスト後半〜MARCHレベル\n\n重要条件：\n\n単なる暗記問題は禁止。\n\n必ず短い古文本文を提示し、\n\n①助動詞を特定させる\n②活用形から識別させる\n③文脈から意味を判断させる\n\nという形式を中心にする。\n\n「この『べし』の意味として最も適切なものはどれか」\nのような実戦形式を多用する。\n\nひっかけ選択肢として、\n\n・推量\n・意志\n・適当\n・当然\n・命令\n・可能\n\nなど近い意味を混在させる。\n\n最終問題は早稲田・上智レベルの助動詞総合問題とする。","generated_at":"2026-07-05T19:30:00+09:00","prize_ladder":[1000,2000,3000,5000,10000,20000,30000,50000,100000,150000,250000,500000,750000,1000000,1500000,2500000,4000000,6000000,8000000,10000000],"notes":"生成AIでquestionsを完成させてください。"},"questions":[{"question":"本文：『われ、明日は京へ行かむ。』\n傍線部『行かむ』の『む』の意味として最も適切なものはどれか。","choices":["推量","婉曲","意志","仮定"],"correct_index":2,"explanation":"まず『助動詞』とは、動詞などの後ろについて、意味を付け足す語です。『行かむ』は『行か』＋『む』に分けます。『行か』は動詞『行く』の未然形で、『む』は未然形に接続する助動詞です。『む』には推量・意志・適当/勧誘・仮定・婉曲など複数の意味がありますが、見分ける時は主語を見るのが基本です。ここでは『われ』、つまり一人称の話し手が、自分の未来の行動を述べています。自分が『行くつもりだ』と言う場面なので、『だろう』という推量ではなく、『行こう』という意志になります。","hint":"主語がだれかを見る。『われ』が自分の行動を言うときの『む』はかなり強いサイン。","phone_a_friend":"友人『古文部のユカ』：『落ち着いて、まず主語！ われ＝一人称。ここで“行かむ”は“行くだろう”じゃなくて“行こう”。推量のマスクをかぶってるけど、中身は意志。受験会場なら、ここで鉛筆をカチッと鳴らしてAへ行こう。』","phone_persona":"古文好きの同級生・模試のたびに助動詞表をお守りにするタイプ","phone_style":"即答型","audience_reaction":"会場から小さな拍手。『これは取れるぞ』という空気が流れる。","host_comment":"まずは一文目、意志の扉が開きました。","audience_poll":[18,16,52,14],"difficulty_components":{"retrieval_effort":1,"reasoning_steps":1,"distractor_similarity":2,"cross_reference_need":1},"difficulty_score":5},{"question":"本文：『日も暮れぬれば、旅人、宿を求む。』\n傍線部『暮れぬれ』の『ぬ』の意味として最も適切なものはどれか。","choices":["打消","推量","完了","断定"],"correct_index":2,"explanation":"『ぬ』には、まぎらわしい二つの顔があります。一つは打消の助動詞『ず』の連体形『ぬ』で、『〜ない』の意味。もう一つは完了の助動詞『ぬ』で、『〜てしまう／〜た』の意味です。今回は『暮れぬれ』＝『暮れ』＋『ぬれ』です。『暮れ』は動詞『暮る』の連用形で、その後ろの『ぬれ』は完了の助動詞『ぬ』の已然形です。『日も暮れぬれば』は『日が暮れてしまったので』という流れになります。『ぬ＝ない』と反射で決めず、直前の形と文脈を確認するのが助動詞識別の基本です。","hint":"『ぬ』を見ると反射で打消に行きたくなるが、ここは『暮れ＋ぬれ』。助動詞の活用形を確認。","phone_a_friend":"予備校チューター『完了の鬼・佐伯さん』：『ここで“ぬ＝ない”に飛ぶと、古文の落とし穴に座布団ごと吸い込まれるよ。“暮れぬれ”は、暮れてしまったので、の流れ。已然形で後ろに“ば”が省かれたような因果も感じる。完了、B！』","phone_persona":"受験古文専門の予備校チューター・口癖は『まず接続』","phone_style":"消去法型","audience_reaction":"『打消じゃないのか！』というざわめきの後、納得の拍手。","host_comment":"“ぬ”の顔芸にだまされませんでした。","audience_poll":[18,15,55,12],"difficulty_components":{"retrieval_effort":1,"reasoning_steps":2,"distractor_similarity":3,"cross_reference_need":1},"difficulty_score":7},{"question":"本文：『昨日、師のもとに参りき。』\n傍線部『参りき』の『き』について、最も適切な説明はどれか。","choices":["推量を表す助動詞で、終止形に接続している","過去を表す助動詞で、連用形に接続している","断定を表す助動詞で、体言に接続している","完了を表す助動詞で、已然形に接続している"],"correct_index":1,"explanation":"『き』は過去を表す助動詞で、基本的に連用形に接続します。『参りき』は『参り』＋『き』に分けられ、『参り』は動詞『参る』の連用形です。連用形とは、後ろに助動詞や用言が続きやすい形のことです。本文には『昨日』という過去を示す語もあるので、『師のもとに参った』という過去の事実を述べていると判断できます。選択肢を見ると、『推量』『断定』『完了』ではなく、『過去を表す助動詞で、連用形に接続している』が最も正確です。","hint":"『昨日』だけでなく、『参り』が連用形である点も見る。意味と接続の二段チェック。","phone_a_friend":"古文教師『黒板のチョークが友達・大橋先生』：『“昨日”で過去の香り、そして“参り”は連用形。そこに“き”が来たら、過去助動詞の王道です。BやCは接続からして門前払い。古文の門番も今日は優しい、Aです。』","phone_persona":"学校の古文教師・板書が速すぎてチョークが残像になる","phone_style":"根拠積み上げ型","audience_reaction":"会場は安心したように拍手。序盤の貯金が増える。","host_comment":"意味だけでなく接続まで見た、いい取り方です。","audience_poll":[14,58,13,15],"difficulty_components":{"retrieval_effort":1,"reasoning_steps":2,"distractor_similarity":2,"cross_reference_need":1},"difficulty_score":6},{"question":"本文：『いと静かなる夜なり。』\n傍線部『なり』の識別として最も適切なものはどれか。","choices":["伝聞推定の助動詞","断定の助動詞","完了の助動詞","過去の助動詞"],"correct_index":1,"explanation":"助動詞『なり』は、断定の『なり』と伝聞・推定の『なり』の識別が重要です。断定の『なり』は『〜である』の意味で、体言、つまり名詞に接続します。ここでは『夜なり』で、『夜』という名詞の後ろに『なり』がつき、『夜である』という意味になっています。一方、伝聞・推定の『なり』は『〜そうだ／〜ようだ』の意味で、基本的に終止形に接続します。今回は音が聞こえるなどの推定根拠もなく、名詞『夜』の直後なので、断定の助動詞と判断します。","hint":"直前を見る。『夜』は体言。体言＋なりなら、まず断定を疑う。","phone_a_friend":"図書委員『文法カード職人・ミナト』：『“夜なり”は、夜である。これは断定のど真ん中。伝聞なら“音すなり”みたいに終止形接続や聞こえる根拠が欲しい。ここでAに行くと、夜道で文法に追いはぎされる。Bで！』","phone_persona":"図書委員の受験仲間・助動詞カードを自作している","phone_style":"二択整理型","audience_reaction":"客席から『体言！』という小声。拍手がじわっと広がる。","host_comment":"“なり”の識別、最初の関所を突破です。","audience_poll":[17,57,12,14],"difficulty_components":{"retrieval_effort":2,"reasoning_steps":2,"distractor_similarity":3,"cross_reference_need":2},"difficulty_score":9},{"question":"本文：『海のかなたに灯見ゆ。人の住むらし。』\n傍線部『らし』の意味として最も適切なものはどれか。","choices":["根拠のある推定","過去の伝聞","反実仮想","打消意志"],"correct_index":0,"explanation":"『らし』は、目で見えること・聞こえることなど、何らかの根拠をもとに『〜らしい』と判断する助動詞です。本文では、まず『海のかなたに灯見ゆ』、つまり向こうに灯が見えるという根拠が示されています。そのうえで『人の住むらし』と続くので、『灯が見える。だから人が住んでいるらしい』という推定になります。単なる想像ではなく、本文中に判断材料がある点が大切です。『反実仮想』や『打消意志』のように、事実と反対の仮定や否定する意志はここにはありません。","hint":"『らし』の前後に根拠があるかを見る。ここでは灯が見えることが根拠。","phone_a_friend":"放送部の友人『実況のハル』：『現場からお伝えします。海の向こうに灯が見えます。したがって、人が住む“らし”！ これは証拠つき推定です。反実仮想なら“まし”が出てくる。打消意志なら“じ”。実況席はAを推します！』","phone_persona":"放送部員・実況口調で文法も中継する友人","phone_style":"ひらめき型","audience_reaction":"灯がともったような拍手。会場の正答率も明るい。","host_comment":"根拠を拾う目、かなり受験向きです。","audience_poll":[60,15,12,13],"difficulty_components":{"retrieval_effort":2,"reasoning_steps":2,"distractor_similarity":2,"cross_reference_need":1},"difficulty_score":7},{"question":"本文：『あはれ、月はいと明かかりけり。』\n傍線部『けり』の意味として最も適切なものはどれか。","choices":["詠嘆","命令","現在推量","可能"],"correct_index":0,"explanation":"『けり』には大きく分けて、過去『〜た』と詠嘆『〜だなあ』の二つの意味があります。見分ける時は、文脈が出来事の回想なのか、気づき・感動なのかを見ます。ここでは文頭に『あはれ』という感動を表す語があり、『月はいと明かかりけり』は『月はたいそう明るいのだなあ』という気づきや感動として読むのが自然です。『詠嘆』とは、心が動いたことを言葉に出す働きです。単なる過去の出来事を説明しているのではなく、今見て感じた驚き・しみじみ感が中心なので、正解は詠嘆です。","hint":"『けり＝過去』で固定しない。感動語や文末の余韻に注目。","phone_a_friend":"演劇部の先輩『月を見ると台詞が増える・アヤ先輩』：『“あはれ”から入って、月が明るかった、で終わるより、“明るいなあ”と舞台照明が落ちる感じです。これは詠嘆。過去の衣装も似合うけど、今夜の主役はB！』","phone_persona":"演劇部の先輩・感情表現にはうるさいが助動詞にも強い","phone_style":"情景読解型","audience_reaction":"『なあ』の空気に会場がうなずく。拍手はやや情緒的。","host_comment":"けりの余韻まで読めています。","audience_poll":[56,13,17,14],"difficulty_components":{"retrieval_effort":2,"reasoning_steps":2,"distractor_similarity":3,"cross_reference_need":2},"difficulty_score":9},{"question":"本文：『門は固く閉ぢたり。されど、内より灯の見ゆ。』\n傍線部『閉ぢたり』の『たり』の意味として最も適切なものはどれか。","choices":["推量","存続","打消","伝聞"],"correct_index":1,"explanation":"完了・存続の助動詞『たり』は連用形に接続し、『〜た』という完了と、『〜ている』という状態の継続を表します。『閉ぢたり』は『閉ぢ』＋『たり』で、『閉ぢ』は動詞の連用形です。本文では『門は固く閉ぢたり』とあり、門が閉じる動作そのものよりも、閉じた結果として今も閉まっている状態を述べています。これが『存続』です。存続とは、ある動作の結果がそのまま続いていることです。『門が閉まっている』と訳すと自然なので、完了よりも存続が最も適切です。","hint":"『閉じた』という動作より、『閉じている』という状態に焦点があるかを見る。","phone_a_friend":"元書道部『筆圧つよし・レン』：『“門は固く閉ぢたり”は、いま閉じている状態が目の前にある。動作完了の瞬間より、閉鎖状態のキープ。筆で書くなら“存続”に太線。Aです。門も答案も閉め切るな、ここは開けよう！』","phone_persona":"元書道部の友人・文字の止めは強いが解説は柔らかい","phone_style":"文脈重視型","audience_reaction":"会場に『存続か！』のどよめき。続いて拍手。","host_comment":"状態を見る。これは読解問題の取り方です。","audience_poll":[18,53,15,14],"difficulty_components":{"retrieval_effort":2,"reasoning_steps":3,"distractor_similarity":3,"cross_reference_need":2},"difficulty_score":10},{"question":"本文：『庭に花咲けり。』\n傍線部『咲けり』について、次のうち【誤っているもの】はどれか。","choices":["『り』はサ変未然形または四段已然形に接続する","『咲け』は四段動詞『咲く』の已然形である","『り』はラ変型ではなく下二段型に活用する","この『り』は存続『咲いている』と読める"],"correct_index":2,"explanation":"この問題は【誤っているもの】を選ぶ形式です。助動詞『り』は完了・存続を表し、活用はラ変型です。ラ変型とは『ら・り・り・る・れ・れ』のように変化する型のことです。また『り』の接続は少し特殊で、サ変動詞の未然形、または四段動詞の已然形に接続します。『咲く』は四段動詞で、『咲け』は已然形なので、『咲けり』という形は成立します。意味も『花が咲いている』という存続で読めます。したがって、『り』は下二段型に活用する、という説明だけが誤りです。","hint":"『咲け』は已然形。『り』の接続公式“サ未四已”を使う。活用型も問われている。","phone_a_friend":"古文研究会の後輩『サ未四已を唱える男・タク』：『咲く、咲か・咲き・咲く・咲く・咲け。はい四段已然！ だから“り”はOK。意味も咲いているで存続。怪しいのは“下二段型”。りはラ変型です。D、ここだけ文法警報が鳴ってます！』","phone_persona":"古文研究会の後輩・暗記語呂を日常会話に混ぜがち","phone_style":"警報型消去法","audience_reaction":"『サ未四已！』の唱和が起き、司会者が一瞬だけ驚く。","host_comment":"合言葉が出ました。サ未四已、頼れるやつです。","audience_poll":[18,17,51,14],"difficulty_components":{"retrieval_effort":2,"reasoning_steps":3,"distractor_similarity":4,"cross_reference_need":2},"difficulty_score":11},{"question":"本文：『都なる友は、今ごろ何を思ふらむ。』\n傍線部『思ふらむ』の『らむ』の意味として最も適切なものはどれか。","choices":["過去推量","現在推量","打消推量","断定"],"correct_index":1,"explanation":"『らむ』は現在に関わる推量を表す助動詞です。基本の考え方は、『今ごろ〜しているだろう』です。本文には『今ごろ』という現在を示す語があり、さらに友は『都なる友』、つまり話し手の目の前にはいません。見えていない相手の現在の様子を想像して、『何を思っているのだろう』と考えています。過去のことを推量するなら『けむ』が候補になりますが、今回は『今ごろ』が強い手がかりです。したがって、『思ふらむ』の『らむ』は現在推量です。","hint":"『今ごろ』が大ヒント。過去なら『けむ』に寄る。","phone_a_friend":"浪人生の友人『模試帰りのシン』：『“今ごろ”がもう赤ペンで丸。目の前にいない友が何を思っているだろう、だから現在推量。過去推量なら“けむ”が出勤してくるはず。ここはB、友より先に正解を待ち伏せよう。』","phone_persona":"浪人生の友人・模試後の分析会が妙に熱い","phone_style":"キーワード発見型","audience_reaction":"客席の受験生ゾーンが一斉にうなずく。","host_comment":"『今ごろ』を拾えたのは大きいです。","audience_poll":[16,58,14,12],"difficulty_components":{"retrieval_effort":2,"reasoning_steps":3,"distractor_similarity":3,"cross_reference_need":2},"difficulty_score":10},{"question":"本文：『笛の音、垣の外にすなり。』\n傍線部『すなり』の『なり』の意味として最も適切なものはどれか。","choices":["断定","完了","反実仮想","推定"],"correct_index":3,"explanation":"ここでも『なり』の識別が問われています。『すなり』は『す』＋『なり』に分けます。『す』はサ変動詞『す』の終止形で、その後ろに接続しているので、名詞に付く断定の『なり』ではありません。伝聞・推定の『なり』は、音・声・気配などを根拠に『〜ようだ／〜そうだ』と判断する助動詞です。本文には『笛の音』があり、垣の外から音が聞こえる状況です。つまり『笛の音が外でしているようだ』という聴覚による推定になります。『なり』は直前が名詞か終止形かを必ず見ると識別しやすくなります。","hint":"直前が終止形『す』。さらに『笛の音』という聴覚の根拠がある。","phone_a_friend":"音楽室の主『耳だけ名人・カナ』：『笛の音がする、つまり耳で判断している。これは“なり”の推定、聴覚担当です。断定なら体言接続で“夜なり”みたいに来る。ここはB。笛の音より正解の音が聞こえます。ピローン。』","phone_persona":"吹奏楽部の友人・音から状況を当てるのが得意","phone_style":"根拠音拾い型","audience_reaction":"会場に笛の幻聴……ではなく、納得の拍手が響く。","host_comment":"聴覚根拠の“なり”、きれいに決まりました。","audience_poll":[18,13,13,56],"difficulty_components":{"retrieval_effort":3,"reasoning_steps":3,"distractor_similarity":4,"cross_reference_need":2},"difficulty_score":12},{"question":"本文：『人々、岸に集まりて、舟を待つめり。』\n傍線部『待つめり』について、次のうち【誤っているもの】はどれか。","choices":["『めり』は終止形に接続する。ただしラ変型には連体形接続となる","ここでは人々の様子を見て『待っているようだ』と判断している","『めり』は聴覚を根拠とする伝聞を表すのが中心である","『めり』の意味には推定・婉曲がある"],"correct_index":2,"explanation":"この問題も【誤っているもの】を選びます。『めり』は推定『〜ようだ／〜ように見える』や婉曲を表す助動詞で、基本的に終止形に接続します。ただしラ変型の語には連体形接続になる点も重要です。本文の『待つめり』では、人々が岸に集まっている様子を見て、『舟を待っているようだ』と判断しています。つまり視覚的な様子を根拠にした推定です。聴覚、つまり音を聞いて判断する推定は、一般に伝聞・推定の『なり』で扱います。したがって、『めり』は聴覚を根拠とする伝聞が中心、という説明が誤りです。","hint":"『めり』は“見える”。耳の根拠は『なり』に回す。","phone_a_friend":"映像研究部『目撃者ミオ』：『“岸に集まっている人々”を見て、舟を待つようだ、と判断。これは視覚の“めり”。耳の担当は“なり”。Dは完全に担当部署を間違えてます。文法会社なら稟議差し戻し。Dです！』","phone_persona":"映像研究部の友人・状況描写から推理するのが好き","phone_style":"部署分け型","audience_reaction":"『めり＝見える』で会場が少し笑い、拍手。","host_comment":"視覚と聴覚の分業、ここは差がつきます。","audience_poll":[19,18,49,14],"difficulty_components":{"retrieval_effort":3,"reasoning_steps":3,"distractor_similarity":4,"cross_reference_need":3},"difficulty_score":13},{"question":"本文：『この橋、古く危ふけれど、馬ならば渡るべし。』\n傍線部『渡るべし』の意味として最も適切なものはどれか。","choices":["命令","当然","予定","可能"],"correct_index":3,"explanation":"『べし』は意味が多く、受験生をいちばん迷わせる助動詞の一つです。代表的には、推量『〜だろう』、意志『〜よう』、可能『〜できる』、当然『〜はずだ／〜べきだ』、命令『〜せよ』、適当『〜するのがよい』などがあります。本文では『この橋は古く危ないけれど、馬ならば渡るべし』とあります。『馬ならば』という条件を置いて、『馬であれば渡ることができる』と判断している文脈です。命令している相手もなく、当然『渡るべきだ』よりも能力・条件の可否を言っているので、ここでは可能が最も自然です。","hint":"主語に命じているのか、できると言っているのか。『馬ならば』という条件に注目。","phone_a_friend":"馬術部OB『橋を見たらまず強度計算・ゴウ』：『命令なら“渡れ”の圧が欲しい。でもここは“馬ならば”という条件判断。“渡ることができるだろう”で可能が最適。べし七変化の中からBを抜く問題です。橋は古いが根拠は新鮮！』","phone_persona":"馬術部OBという設定の近所の先輩・比喩がやや大げさ","phone_style":"状況判断型","audience_reaction":"会場が『べし七変化』に少しざわつき、正解方向へ傾く。","host_comment":"べしの意味判定、ここから本番です。","audience_poll":[20,18,14,48],"difficulty_components":{"retrieval_effort":3,"reasoning_steps":3,"distractor_similarity":5,"cross_reference_need":2},"difficulty_score":13},{"question":"本文：『世の中にたえて桜のなかりせば、春の心はのどけからまし。』\n傍線部『まし』の意味として最も適切なものはどれか。","choices":["反実仮想","現在推量","伝聞","存続"],"correct_index":0,"explanation":"『まし』は反実仮想でよく出る助動詞です。反実仮想とは、『実際にはそうではないが、もしそうだったなら〜だろうに』という言い方です。本文の『なかりせば〜のどけからまし』は有名な型で、『もし桜がなかったなら、春の心はのどかであろうに』という意味になります。現実には桜があるからこそ心が乱れる、という前提が隠れています。『せば』と『まし』が対応している時は、反実仮想を強く疑いましょう。『現在推量』や『伝聞』では、この“事実と反対のもしも”を説明できません。","hint":"『せば〜まし』の型を探す。これは古文助動詞界の指名手配写真レベル。","phone_a_friend":"和歌好きの叔母『桜を見ると教材化する・レイコさん』：『“なかりせば〜まし”は型で見抜ける反実仮想。桜が実際にはあるから心が騒ぐ、なければのどかだろうに、という逆向きの想像です。A。桜は散っても、この型は散らさないで！』","phone_persona":"和歌好きの叔母・季節の話がすぐ入試問題になる","phone_style":"型認識型","audience_reaction":"客席から『せば、まし！』の反応。春風のような拍手。","host_comment":"型を知っていれば、難問も枝が見えます。","audience_poll":[57,16,13,14],"difficulty_components":{"retrieval_effort":3,"reasoning_steps":3,"distractor_similarity":3,"cross_reference_need":2},"difficulty_score":11},{"question":"本文：『我はこの文を人に見せじ。』\n傍線部『見せじ』の『じ』の意味として最も適切なものはどれか。","choices":["打消推量","不可能","禁止","打消意志"],"correct_index":3,"explanation":"『じ』は打消推量『〜ないだろう』と打消意志『〜まい／〜ないつもりだ』を表します。打消とは否定すること、意志とは話し手のつもりのことです。見分ける時は主語が大切です。本文では『我は』と一人称の主語があり、自分が『この文を人に見せないつもりだ』と言っています。自分の行動について述べるので、単なる予想『見せないだろう』ではなく、話し手の決意を表す打消意志になります。『禁止』なら相手に『見せるな』と言う形になりますが、ここでは自分の意志です。","hint":"『我』が決めている。未来を予想しているのではなく、自分の意志として否定している。","phone_a_friend":"秘密保持係『口の堅いノリ』：『“我は見せじ”は、自分の決意。“見せないだろう”じゃ弱い、“見せまい”です。打消推量は三人称寄り。ここはB。答案は見せてもいいけど、正解だけはしっかり守ろう。』","phone_persona":"クラスの秘密保持係・プリント配布もなぜか慎重","phone_style":"主語チェック型","audience_reaction":"会場に『我は』の重要性が浸透し、拍手。","host_comment":"主語で意味が決まる、助動詞の基本戦術です。","audience_poll":[17,14,14,55],"difficulty_components":{"retrieval_effort":3,"reasoning_steps":3,"distractor_similarity":4,"cross_reference_need":2},"difficulty_score":12},{"question":"本文：『古き文に、かの人の涙の跡あり。いかなることを思ひけむ。』\n傍線部『思ひけむ』の『けむ』の意味として最も適切なものはどれか。","choices":["現在推量","意志","命令","過去の原因推量"],"correct_index":3,"explanation":"『けむ』は過去に関わる推量を表す助動詞です。『らむ』が現在推量に向きやすいのに対し、『けむ』は『昔〜したのだろう』『なぜ〜したのだろう』のように、過去の出来事や過去の原因を推量します。本文では、今見える『涙の跡』を手がかりにして、昔その人が『どんなことを思ったのだろうか』と考えています。これは、過去の心情の原因を推測している場面です。したがって、単なる現在推量ではなく、過去の原因推量と判断します。","hint":"『涙の跡』という手がかりから、過去の心情の原因を推理している。『らむ』ではなく『けむ』。","phone_a_friend":"探偵好きの友人『文法ホームズ・サキ』：『現場には涙の跡。そこから“何を思ったのだろう”と過去の原因を推理している。これは“けむ”の出番。現在推量の“らむ”では時制が合わない。犯人、いや正解はAです！』","phone_persona":"探偵小説好きの友人・証拠と言うと目が光る","phone_style":"推理型","audience_reaction":"会場が探偵ドラマの解決編のようにどよめく。","host_comment":"時制と根拠、両方を押さえました。","audience_poll":[20,16,15,49],"difficulty_components":{"retrieval_effort":3,"reasoning_steps":4,"distractor_similarity":4,"cross_reference_need":3},"difficulty_score":14},{"question":"本文：『波、いと高くなりぬべし。今は舟出すまじ。』\n傍線部『なりぬべし』の『ぬ』の意味として最も適切なものはどれか。","choices":["強意","完了","並列","打消"],"correct_index":0,"explanation":"『ぬ』は完了の助動詞として使われますが、後ろに推量系の助動詞が続くと『強意』になりやすい、という重要パターンがあります。強意とは、後ろの推量・意志などを強めて『きっと〜だろう』『必ず〜しよう』のようにする働きです。『なりぬべし』は『なり』＋『ぬ』＋『べし』で、『ぬべし』の形になっています。本文では波が高くなり、だから舟を出すべきではないという流れなので、『きっと高くなるだろう』と読むのが自然です。ここでの『ぬ』は打消ではありません。","hint":"後ろを見る。『ぬ』＋『べし』は強意の頻出形。","phone_a_friend":"漁師町出身の友人『波読みケン』：『海も文法も後ろを見ろ。“ぬ”の後ろに“べし”が来た。“ぬべし”は強意で、きっと高くなるだろう。完了にすると波がもう上がりきった感じだけど、ここは予測を強めている。Bだ！』","phone_persona":"漁師町出身の友人・天気予報より助動詞予報が得意","phone_style":"後続確認型","audience_reaction":"会場に波音のようなどよめき。Bへ票が集まる。","host_comment":"『後ろを見る』、助動詞識別の強い武器です。","audience_poll":[52,20,14,14],"difficulty_components":{"retrieval_effort":4,"reasoning_steps":4,"distractor_similarity":5,"cross_reference_need":3},"difficulty_score":16},{"question":"本文：『この山道、雨降れば越ゆべからず。晴れなば、越ゆべし。』\n傍線部二つの『べし』について、次のうち【誤っているもの】はどれか。","choices":["『越ゆべからず』は『越えるべきでない／越えてはならない』方向に読む","『越ゆべし』は晴れた場合に『越えられる』と読む余地がある","『べし』は文脈により可能・当然・命令などに分かれる","『べし』は常に一人称主語なら当然、二人称主語なら推量にしかならない"],"correct_index":3,"explanation":"この問題は【誤っているもの】を選びます。『べし』は一語で多くの意味を持つ助動詞なので、主語・文末表現・前後の条件を合わせて判断します。『越ゆべからず』は『べし』の未然形『べから』＋打消『ず』で、『越えるべきでない／越えてはならない』という禁止・不適当寄りの意味になります。一方、『晴れなば、越ゆべし』は、晴れたなら越えられる、という可能の読みも成り立ちます。重要なのは、主語だけで意味が機械的に決まるわけではないことです。『常に一人称なら当然、二人称なら推量』という説明は乱暴すぎるため誤りです。","hint":"『常に』『しか』は危険語。べしは一語七役の文脈型助動詞。","phone_a_friend":"登山部顧問『山でも答案でも遭難させない・森先生』：『“常に”“しか”が見えたら、まず疑え。べしは推量、意志、可能、当然、命令、適当、予定と忙しい。主語だけで完全固定はできません。Dは山道なら通行止め、答案なら選択です。』","phone_persona":"登山部顧問・危険な選択肢を赤旗で知らせる","phone_style":"危険語検出型","audience_reaction":"『常に』に反応した客席から大きめの拍手。","host_comment":"受験選択肢の危険語も、立派な文法情報です。","audience_poll":[18,19,15,48],"difficulty_components":{"retrieval_effort":4,"reasoning_steps":4,"distractor_similarity":5,"cross_reference_need":3},"difficulty_score":16},{"question":"本文：『雨降らば、宿にとどまらむ。雨やまば、出でなむ。』\n傍線部『とどまらむ』『出でなむ』について、次のうち【誤っているもの】はどれか。","choices":["『とどまらむ』の『む』は体言に接続しているので婉曲である","『とどまらむ』の『む』は、話し手の意志と読める","『出でなむ』の『な』は完了・強意の助動詞『ぬ』の未然形と考えられる","『出でなむ』は『出てしまおう／きっと出よう』のように意志を強める形と読める"],"correct_index":0,"explanation":"この問題も【誤っているもの】を選びます。『とどまらむ』は『とどまら』＋『む』です。『とどまら』は動詞『とどまる』の未然形で、『む』は未然形に接続します。文末で話し手が自分の行動を述べているので、『宿にとどまろう』という意志です。したがって、『体言に接続しているので婉曲』という説明は誤りです。体言とは名詞のことで、ここでは名詞ではなく動詞の未然形に付いています。また『出でなむ』の『な』は完了・強意の助動詞『ぬ』の未然形で、後ろの『む』と組んで意志を強める形と読めます。","hint":"『む＋体言』かどうかを確認。文末の『とどまらむ』は体言に続いていない。","phone_a_friend":"受験仲間『選択肢を疑うリナ』：『Dの“体言に接続”が変です。“とどまらむ”は文末で、後ろに体言がない。だから婉曲ではなく意志。A〜Cは筋が通る。“なむ”も強意＋意志で読めます。D、これは文法の迷子札付き！』","phone_persona":"受験仲間・怪しい日本語にすぐ付箋を貼る","phone_style":"誤文発見型","audience_reaction":"『体言どこ？』という空気が広がり、会場がDに傾く。","host_comment":"見えない体言を作らない。これ、大事です。","audience_poll":[49,18,17,16],"difficulty_components":{"retrieval_effort":4,"reasoning_steps":5,"distractor_similarity":5,"cross_reference_need":4},"difficulty_score":18},{"question":"本文：『人の語りけるは、昔この里に仙人ありけむ、となむ。』\n傍線部『ありけむ』の説明として最も適切なものはどれか。","choices":["『あり』は体言で、『けむ』は断定の助動詞","『ありけむ』は現在の視覚推定を表す『めり』と同じ働き","『あり』はラ変動詞の連用形で、『けむ』は過去の伝聞・推量に関わる助動詞","『けむ』は未然形接続なので、『あり』には接続できない"],"correct_index":2,"explanation":"『けむ』は連用形に接続する助動詞で、過去推量・過去の原因推量・過去の伝聞などを表します。『ありけむ』は『あり』＋『けむ』に分けられます。『あり』はラ変動詞『あり』の連用形なので、『けむ』を続けることができます。本文には『人の語りけるは』『となむ』という、だれかが語った内容を伝える形があります。そのため、『昔この里に仙人がいたということだ／いたのだろう』という過去の伝聞・推量として読むのが自然です。『あり』を体言とする説明や、『けむ』が未然形接続だとする説明は基本事項に反します。","hint":"『けむ』は過去方向。『人の語りける』も伝聞的な枠を作っている。","phone_a_friend":"民俗学オタク『里の伝説コレクター・ユウ』：『“人の語りけるは”で、昔話の額縁ができています。“あり”はラ変の連用形、“けむ”は連用形接続で過去の推量・伝聞へ。めりの視覚推定とは別部署。A、仙人より先に見つけましょう。』","phone_persona":"民俗学好きの友人・昔話を文法で分析する","phone_style":"文脈額縁型","audience_reaction":"客席が『昔話っぽい』とうなずき、拍手。","host_comment":"文脈の額縁まで見た、上級の読みです。","audience_poll":[16,17,50,17],"difficulty_components":{"retrieval_effort":4,"reasoning_steps":5,"distractor_similarity":5,"cross_reference_need":4},"difficulty_score":18},{"question":"本文：『昔、山里に住みける人、月の明かき夜、友を待ちて言ひけり。\n「君来ましかば、花も見せまし。されど、今宵は雨降りぬべし。人の声すなり、もし来るらむか。」』\n本文中の助動詞の説明として最も適切なものはどれか。","choices":["『住みける』は詠嘆、『見せまし』は打消意志、『ぬべし』の『ぬ』は打消である","『来ましかば／見せまし』は反実仮想、『降りぬべし』の『ぬ』は強意、『すなり』は聴覚根拠の推定、『来るらむ』は現在推量","『すなり』は断定、『来るらむ』は過去推量、『見せまし』は可能である","『降りぬべし』の『べし』は断定専用で、『らむ』は体言接続の助動詞である"],"correct_index":1,"explanation":"最終問題は、助動詞を一つずつ分解して総合判断する問題です。まず『来ましかば／見せまし』は、『もし君が来ていたなら、花も見せただろうに』という、事実に反する仮定です。これは『まし』の反実仮想です。次に『降りぬべし』は『ぬ』＋『べし』で、『ぬ』が後ろの推量を強め、『きっと雨が降るだろう』のように働きます。『人の声すなり』は、声がするという聴覚的根拠から判断する伝聞・推定の『なり』です。最後の『来るらむ』は、今来ているのだろうか、という現在推量です。助動詞は『語の形で識別し、文脈で意味を決める』のが鉄則です。","hint":"一つずつ分解。『ましかば〜まし』『ぬ＋べし』『声＋すなり』『来る＋らむ』の型を拾う。","phone_a_friend":"最終兵器の友人『助動詞ラスボス班・ナオ』：『慌てないで分解！ “ましかば〜まし”は反実仮想。“ぬべし”は強意＋推量。“声すなり”は耳の推定。“来るらむ”は今来ているのだろうか。Aは打消の罠、Cは断定の罠、Dは断定専用なんて雑すぎる。Bでラスボス撃破！』","phone_persona":"最終問題用の架空の受験相棒・プレッシャー下で急に冷静になる","phone_style":"総合分解型","audience_reaction":"会場が大きくどよめき、正解候補Bにスポットライトが集まる。","host_comment":"ここまで来たら、助動詞の総合格闘技です。","audience_poll":[16,49,18,17],"difficulty_components":{"retrieval_effort":5,"reasoning_steps":5,"distractor_similarity":5,"cross_reference_need":5},"difficulty_score":20}]};
+      const letters = ['A', 'B', 'C', 'D'];
+      const questions = quizData.questions || [];
+      const prizeLadder = (quizData.meta && quizData.meta.prize_ladder) || [];
+      const difficultyMax = questions.reduce((acc, question) => {
+        if (!question) return acc;
+        const score = question.difficulty_score;
+        return typeof score === 'number' && Number.isFinite(score) ? Math.max(acc, score) : acc;
+      }, 0);
+      const currencySymbol =
+        quizData.meta && typeof quizData.meta.currency_symbol === 'string' && quizData.meta.currency_symbol.trim()
+          ? quizData.meta.currency_symbol.trim()
+          : '¥';
+
+    let currentIndex = 0;
+    let feedback = null;
+    let gameOver = false;
+    let won = false;
+    let usedHints = [];
+    let hiddenBy5050 = [];
+    let celebrationTimers = [];
+    let lastSelectedIndex = null;
+    let phoneTimerId = null;
+    let phoneSecondsLeft = 0;
+
+    const metaEl = document.getElementById('meta');
+    const sourceDrawerEl = document.getElementById('sourceDrawer');
+    const questionTitleEl = document.getElementById('questionTitle');
+    const questionBodyEl = document.getElementById('questionBody');
+    const choicesEl = document.getElementById('choices');
+    const hintOutputEl = document.getElementById('hintOutput');
+    const feedbackEl = document.getElementById('feedback');
+    const nextBtn = document.getElementById('nextBtn');
+    const restartBtn = document.getElementById('restartBtn');
+    const statusEl = document.getElementById('status');
+    const ladderEl = document.getElementById('ladder');
+    const hint5050Btn = document.getElementById('hint5050Btn');
+    const hintPhoneBtn = document.getElementById('hintPhoneBtn');
+    const hintAudienceBtn = document.getElementById('hintAudienceBtn');
+    const coinLayerEl = document.getElementById('coinLayer');
+    const balloonLayerEl = document.getElementById('balloonLayer');
+
+    function clamp(value, min, max) {
+      return Math.min(max, Math.max(min, value));
+    }
+
+    function lerp(a, b, t) {
+      return a + (b - a) * t;
+    }
+
+    function difficulty01(question, index) {
+      if (question && typeof question.difficulty_score === 'number' && Number.isFinite(question.difficulty_score) && difficultyMax > 0) {
+        return clamp(question.difficulty_score / difficultyMax, 0, 1);
+      }
+      const denom = Math.max(1, questions.length - 1);
+      return clamp(index / denom, 0, 1);
+    }
+
+    function normalizeToHundred(values) {
+      const safe = values.map(value => (typeof value === 'number' && Number.isFinite(value) ? Math.max(0, value) : 0));
+      const floored = safe.map(value => Math.floor(value));
+      let sum = floored.reduce((acc, value) => acc + value, 0);
+      const fractions = safe.map((value, index) => ({ index, frac: value - floored[index] }));
+      fractions.sort((a, b) => b.frac - a.frac);
+      let remaining = 100 - sum;
+      let cursor = 0;
+      while (remaining > 0 && cursor < fractions.length) {
+        floored[fractions[cursor].index] += 1;
+        remaining -= 1;
+        cursor += 1;
+        if (cursor >= fractions.length) cursor = 0;
+      }
+      while (remaining < 0) {
+        const idx = floored.findIndex(value => value > 0);
+        if (idx === -1) break;
+        floored[idx] -= 1;
+        remaining += 1;
+      }
+      sum = floored.reduce((acc, value) => acc + value, 0);
+      if (sum !== 100) {
+        const diff = 100 - sum;
+        floored[0] = Math.max(0, floored[0] + diff);
+      }
+      return floored;
+    }
+
+    function generateAudiencePoll(question) {
+      const d01 = difficulty01(question, currentIndex);
+      const available = [0, 1, 2, 3].filter(index => !hiddenBy5050.includes(index));
+
+      let basePoll = null;
+      if (question && Array.isArray(question.audience_poll) && question.audience_poll.length === 4) {
+        const normalized = question.audience_poll.map(value => (typeof value === 'number' && Number.isFinite(value) ? value : 0));
+        const sum = normalized.reduce((acc, value) => acc + value, 0);
+        if (sum > 0) {
+          basePoll = normalized.map(value => (value / sum) * 100);
+        }
+      }
+
+      if (!basePoll) {
+        basePoll = [0, 0, 0, 0];
+        const correctBase = lerp(74, 34, d01);
+        const remainder = 100 - correctBase;
+        basePoll[question.correct_index] = correctBase;
+        const wrongIndexes = [0, 1, 2, 3].filter(index => index !== question.correct_index);
+        const splits = d01 < 0.3 ? [0.58, 0.27, 0.15] : d01 < 0.7 ? [0.42, 0.33, 0.25] : [0.36, 0.34, 0.30];
+        wrongIndexes.forEach((idx, splitIndex) => {
+          basePoll[idx] = remainder * splits[splitIndex];
+        });
+      }
+
+      const alpha = lerp(1.32, 0.66, d01);
+      let weights = basePoll.map(value => Math.max(0.0001, value / 100));
+      weights = weights.map((weight, index) => (hiddenBy5050.includes(index) ? 0 : Math.pow(weight, alpha)));
+      const totalWeight = weights.reduce((acc, value) => acc + value, 0) || 1;
+      let poll = weights.map(weight => (weight / totalWeight) * 100);
+
+      const wrongChance = clamp((d01 - 0.78) / 0.22, 0, 1) * 0.42;
+      if (available.length >= 2 && Math.random() < wrongChance) {
+        const wrongIndexes = available.filter(index => index !== question.correct_index);
+        const wrongIndex = wrongIndexes[Math.floor(Math.random() * wrongIndexes.length)];
+        const correctIndex = question.correct_index;
+        const correctValue = poll[correctIndex];
+        const wrongValue = poll[wrongIndex];
+        if (correctValue > wrongValue) {
+          const boostedWrong = (correctValue * 0.82) + (wrongValue * 0.18);
+          const loweredCorrect = (correctValue + wrongValue) - boostedWrong;
+          poll[wrongIndex] = boostedWrong;
+          poll[correctIndex] = Math.max(0, loweredCorrect);
+        }
+      }
+
+      poll = normalizeToHundred(poll);
+      hiddenBy5050.forEach(index => {
+        poll[index] = 0;
+      });
+      const sum = poll.reduce((acc, value) => acc + value, 0);
+      if (sum !== 100) {
+        const availableIndexes = [0, 1, 2, 3].filter(index => !hiddenBy5050.includes(index));
+        if (availableIndexes.length) {
+          poll[availableIndexes[0]] = Math.max(0, poll[availableIndexes[0]] + (100 - sum));
+        }
+      }
+      return poll;
+    }
+
+    function audienceComment(poll) {
+      const available = [0, 1, 2, 3].filter(index => !hiddenBy5050.includes(index));
+      const ranked = available.slice().sort((a, b) => poll[b] - poll[a]);
+      const top = ranked[0];
+      const second = ranked[1];
+      const topValue = poll[top];
+      const secondValue = typeof second === 'number' ? poll[second] : 0;
+      const gap = topValue - secondValue;
+      if (available.length === 1) return '会場も選択肢が絞られています。';
+      if (topValue >= 65 && gap >= 20) return `会場はほぼ「${letters[top]}」で固まっています。`;
+      if (topValue >= 45 && gap >= 8) return `「${letters[top]}」優勢ですが、「${letters[second]}」も追っています。`;
+      if (topValue >= 40) return '会場もかなり割れています…（僅差です）';
+      return '会場は大混戦です…（ほぼ横並び）';
+    }
+
+    function audienceReaction(question, poll) {
+      if (question && typeof question.audience_reaction === 'string' && question.audience_reaction.trim()) {
+        return question.audience_reaction.trim();
+      }
+      const sorted = poll.slice().sort((a, b) => b - a);
+      const gap = sorted[0] - sorted[1];
+      if (sorted[0] >= 70) return pickOne(['集計が出た瞬間、会場から大きなどよめきと拍手が起こりました。', '客席のあちこちで「やっぱり！」という声が上がっています。', '会場は自信ありげ。結果を見て力強くうなずく人が目立ちます。']);
+      if (gap <= 5) return pickOne(['数字が出るたびに客席の空気が揺れています。完全に意見が割れました。', '会場から困ったような笑い声。隣同士で相談したくなる接戦です。', '結果を見た観客もざわざわ。誰も決め手を持っていないようです。']);
+      return pickOne(['優勢な選択肢に拍手が集まる一方、別の席から慎重なざわめきも聞こえます。', '会場は少し安心した様子ですが、まだ異論も残っているようです。', '客席には「それだ」という表情と「本当に？」という表情が入り混じっています。']);
+    }
+
+    function hostAudienceComment(question, poll) {
+      if (question && typeof question.host_comment === 'string' && question.host_comment.trim()) {
+        return question.host_comment.trim();
+      }
+      const top = poll.indexOf(Math.max(...poll));
+      const sorted = poll.slice().sort((a, b) => b - a);
+      const gap = sorted[0] - sorted[1];
+      if (gap <= 5) return pickOne(['司会者「これは悩ましい。会場もあなたと同じ顔をしています。」', '司会者「見事に割れました。最後に決めるのは、挑戦者のあなたです。」']);
+      if (sorted[0] >= 65) return pickOne([`司会者「会場はかなり強く${letters[top]}を推しています。信じますか？」`, `司会者「${letters[top]}に大きく傾きました。ただし、会場がいつも正しいとは限りません。」`]);
+      return pickOne([`司会者「${letters[top]}が一歩リード。とはいえ、決定打とまでは言えません。」`, '司会者「参考にはなります。しかし、この数字をどう読むかが勝負です。」']);
+    }
+
+    function pickOne(values) {
+      return values[Math.floor(Math.random() * values.length)];
+    }
+
+    function cssStringLiteral(value) {
+      const s = typeof value === 'string' ? value : '';
+      return '"' + s
+        .replace(/\\/g, '\\\\')
+        .replace(/"/g, '\"')
+        .replace(/\r/g, '')
+        .replace(/\n/g, '\\A ') + '"';
+    }
+
+    function shorten(text, maxLen) {
+      const s = typeof text === 'string' ? text.trim() : '';
+      if (!s) return '';
+      if (s.length <= maxLen) return s;
+      return s.slice(0, Math.max(0, maxLen - 1)).trimEnd() + '…';
+    }
+
+    function phonePersonaFor(question) {
+      if (question && typeof question.phone_persona === 'string' && question.phone_persona.trim()) {
+        return { label: question.phone_persona.trim(), name: question.phone_persona.trim() };
+      }
+      const source = [
+        question && question.question,
+        quizData && quizData.meta && quizData.meta.title,
+        quizData && quizData.meta && quizData.meta.project_title
+      ].filter(Boolean).join(' ');
+      const pools = [
+        { pattern: /英語|英文|語学|文法|単語|国語|文学|漢字/, values: ['英語教師のエミ先生', '言葉マニアの古書店主・栞さん', '同時通訳者のレオさん', '校正者の文さん'] },
+        { pattern: /歴史|戦国|江戸|古代|世界史|日本史|城|武将/, values: ['歴史研究家の時田先生', 'お城巡りが趣味の真壁さん', '古文書解読員の史子さん', '時代劇監修者の陣内さん'] },
+        { pattern: /科学|物理|化学|生物|宇宙|数学|天文|実験/, values: ['理科教師の星野先生', '町の発明家・ひらめき博士', '天文台職員のルナさん', '実験好きの白衣さん'] },
+        { pattern: /音楽|歌|曲|ライブ|コンサート|アルバム|楽器/, values: ['レコード店員の音羽さん', 'ライブ通いのリズムさん', '編曲家のハーモニー先生', '音楽ライターのメロディさん'] },
+        { pattern: /スポーツ|野球|サッカー|テニス|五輪|選手|試合/, values: ['スポーツ実況者の速水さん', 'データ分析好きのスコアさん', '元コーチの勝田さん', 'スタジアム通いの応援団長'] },
+        { pattern: /料理|食|レシピ|菓子|酒|野菜|グルメ/, values: ['料理研究家の味野先生', '商店街の八百屋さん', '食べ歩き王の満腹さん', '喫茶店マスターの香さん'] },
+        { pattern: /映画|ドラマ|漫画|アニメ|ゲーム|芸能|俳優/, values: ['映像評論家のシネマさん', 'サブカル店長のポップさん', '舞台スタッフの幕内さん', 'ゲーム博士のドットさん'] },
+        { pattern: /地理|旅行|国|都市|鉄道|駅|観光/, values: ['旅行添乗員の旅野さん', '地図マニアの方角さん', '鉄道好きのレールさん', '世界一周経験者の巡さん'] }
+      ];
+      const matched = pools.find(pool => pool.pattern.test(source));
+      const general = ['博識な図書館司書・しおりさん', '雑学王の豆田さん', '慎重派の親友・考太郎', '直感派のいとこ・ひらめきさん', 'クイズ研究会の部長'];
+      const label = pickOne(matched ? matched.values : general);
+      return { label, name: label };
+    }
+
+    function generatePhoneCall(question) {
+      const d01 = difficulty01(question, currentIndex);
+      const available = [0, 1, 2, 3].filter(index => !hiddenBy5050.includes(index));
+
+      const baseCorrect = lerp(0.92, 0.52, d01);
+      const choiceBonus = available.length === 2 ? 0.1 : available.length === 3 ? 0.06 : 0;
+      const pCorrect = clamp(baseCorrect + choiceBonus, 0.18, 0.96);
+      const pGivesFinal = clamp(lerp(0.98, 0.68, d01), 0.55, 0.98);
+
+      try {
+        if (typeof window !== 'undefined' && typeof window.millionairePhoneCallAI === 'function') {
+          const aiText = window.millionairePhoneCallAI({
+            question,
+            difficulty01: d01,
+            availableIndexes: available.slice(),
+            letters: letters.slice()
+          });
+          if (typeof aiText === 'string' && aiText.trim()) return aiText.trim();
+        }
+      } catch (e) {}
+
+      const persona = phonePersonaFor(question);
+      const friend = persona.name;
+      const lines = [];
+
+      const questionText = question && typeof question.question === 'string' ? question.question : '';
+      const categoryView =
+        /英語|英文|文法|単語|国語|文学/.test(questionText) ? '言葉の使われ方' :
+        /歴史|戦国|江戸|古代/.test(questionText) ? '時代背景と前後関係' :
+        /科学|物理|化学|生物|宇宙|数学/.test(questionText) ? '原理と条件' :
+        /歌詞|音楽|曲|ライブ|コンサート/.test(questionText) ? '音楽の流れと語感' :
+        /スポーツ|試合|選手/.test(questionText) ? '記録と試合展開' :
+        /料理|食|レシピ/.test(questionText) ? '材料と調理の筋道' :
+        'テーマ固有の文脈';
+
+      const availableLabels = available.map(index => `${letters[index]}「${shorten(question.choices[index], 12)}」`);
+      const correctIndex = question && typeof question.correct_index === 'number' ? question.correct_index : 0;
+      const wrongPool = available.filter(index => index !== correctIndex);
+      const wrongIndex = wrongPool.length ? wrongPool[Math.floor(Math.random() * wrongPool.length)] : correctIndex;
+      const easyMode = d01 < 0.3;
+      const leanIndex =
+        easyMode ? correctIndex :
+        (Math.random() < pCorrect ? correctIndex : wrongIndex);
+      const pairIndex = (leanIndex === correctIndex ? wrongIndex : correctIndex);
+      const pairIsValid = pairIndex !== null && pairIndex !== undefined && pairIndex !== leanIndex && available.includes(pairIndex);
+
+      lines.push(pickOne([
+        `もしもし、${friend}です。いま大丈夫？`,
+        `はい、${friend}です。クイズの電話だね？`,
+        `${friend}です！ 30秒しかないんだよね、急ごう。`,
+        `もしもし！ ${friend}、このテーマなら少し力になれるかも。`
+      ]));
+      const authoredPhone = question && typeof question.phone_a_friend === 'string' ? question.phone_a_friend.trim() : '';
+      if (authoredPhone && authoredPhone !== question.hint && Math.random() < 0.7) {
+        lines.push(shorten(authoredPhone, 90));
+      }
+
+      const hesitationPool = [
+        'うーん…',
+        'えっと…',
+        'ちょっと待って…',
+        'あれ…？',
+        'いや、待てよ…',
+        '一回落ち着く…',
+        '表面だけ読むと危ない気がする…',
+        'ここ、ひっかけの匂いする…',
+        '逆を選ばせに来てない？',
+        'うわ、記憶の引き出しが足りない…'
+      ];
+      const pushHesitations = (count) => {
+        const n = Math.max(0, Math.min(count, hesitationPool.length));
+        for (let i = 0; i < n; i += 1) {
+          const pick = hesitationPool.splice(Math.floor(Math.random() * hesitationPool.length), 1)[0];
+          if (pick) lines.push(pick);
+        }
+      };
+
+      const snapIntro = pickOne([
+        'これ、ズバッと言うね。',
+        'うん、これは即答できる。',
+        '大丈夫。ここは迷わない。'
+      ]);
+      const deepIntro = pickOne([
+        'うわ、これは細かいとこ突いてくるね…',
+        '待って、これ相当むずかしい。断言は危ない…',
+        'これは知識だけじゃなくて空気感の再現が要るやつ…'
+      ]);
+      const midIntro = pickOne([
+        '微妙だね…でも絞れる。',
+        '少し迷う。候補を並べるね。',
+        '一回、筋のいい順に見ていく。'
+      ]);
+
+      const stylesEasy = ['snap', 'snap', 'quick_elim'];
+      const stylesMid = ['eliminate', 'two_options', 'trap_guard', 'self_talk', 'compare'];
+      const stylesHard = ['deep_deduce', 'two_options', 'trap_guard', 'self_talk', 'compare', 'eliminate'];
+      const requestedStyle = question && typeof question.phone_style === 'string' ? question.phone_style : '';
+      const authoredStyle =
+        /即答/.test(requestedStyle) ? 'snap' :
+        /消去/.test(requestedStyle) ? 'eliminate' :
+        /二択/.test(requestedStyle) ? 'two_options' :
+        /迷走|独り言/.test(requestedStyle) ? 'self_talk' :
+        /ひらめき|直感/.test(requestedStyle) ? 'trap_guard' :
+        /比較/.test(requestedStyle) ? 'compare' :
+        /熟考|推理/.test(requestedStyle) ? 'deep_deduce' : '';
+      const style = authoredStyle || pickOne(easyMode ? stylesEasy : (d01 > 0.72 ? stylesHard : stylesMid));
+
+      if (style === 'snap') {
+        lines.push(snapIntro);
+        lines.push(`答えは「${letters[leanIndex]}」。`);
+        lines.push(pickOne([
+          '言い回しの自然さがいちばん合う。',
+          `${categoryView}として違和感が少ない方。`,
+          '他の選択肢は“それっぽさ”が強すぎる。'
+        ]));
+      } else if (style === 'quick_elim') {
+        lines.push(snapIntro);
+        if (availableLabels.length) {
+          lines.push(`候補は ${availableLabels.join('、')}。`);
+        }
+        lines.push(`消去法で残るのが「${letters[leanIndex]}」。`);
+        lines.push(pickOne([
+          '引っかけの匂いが薄い。',
+          '語感が一番まっすぐ。',
+          `${categoryView}として無理がない。`
+        ]));
+      } else if (style === 'two_options') {
+        lines.push(d01 > 0.7 ? deepIntro : midIntro);
+        if (pairIsValid) {
+          lines.push(`いま「${letters[leanIndex]}」と「${letters[pairIndex]}」の二択で迷ってる。`);
+          lines.push('どっちも筋が通るけど、最後の一歩が違うんだよね…。');
+          pushHesitations(Math.round(lerp(1, 4, d01)));
+          lines.push(`いったんは「${letters[leanIndex]}」寄り。`);
+        } else {
+          lines.push(midIntro);
+          lines.push(`いったん「${letters[leanIndex]}」寄りかな。`);
+        }
+      } else if (style === 'eliminate') {
+        lines.push(d01 > 0.7 ? deepIntro : midIntro);
+        if (availableLabels.length) {
+          lines.push(`まずは ${availableLabels.join('、')} を見比べる。`);
+        }
+        lines.push(pickOne([
+          `ここは${categoryView}の“自然さ”で切っていく。`,
+          '“知ってる情報”より、“その場で言いそうか”で切る。',
+          '過剰に説明っぽいのは外したい。'
+        ]));
+        pushHesitations(Math.round(lerp(0, 4, d01)));
+        lines.push(`残るのは「${letters[leanIndex]}」。`);
+      } else if (style === 'compare') {
+        lines.push(d01 > 0.7 ? deepIntro : midIntro);
+        lines.push(pickOne([
+          '選択肢の粒度を揃えて見てみる。',
+          'ここ、選択肢同士のニュアンス差で落とし穴作ってる。',
+          '言葉の温度感が合うかで見たい。'
+        ]));
+        if (pairIsValid) {
+          lines.push(`「${letters[leanIndex]}」は自然だけど、「${letters[pairIndex]}」も捨てがたい。`);
+        }
+        pushHesitations(Math.round(lerp(1, 4, d01)));
+        lines.push(`最終的には「${letters[leanIndex]}」に寄せる。`);
+      } else if (style === 'trap_guard') {
+        lines.push(d01 > 0.7 ? deepIntro : midIntro);
+        lines.push(pickOne([
+          'これ、わざと“それっぽい”の混ぜてるよね。',
+          '直感で選ぶと外すタイプの設問に見える。',
+          '強い言葉ほど罠になりがち。'
+        ]));
+        pushHesitations(Math.round(lerp(1, 4, d01)));
+        lines.push(`罠を避けるなら「${letters[leanIndex]}」が無難。`);
+      } else if (style === 'self_talk') {
+        lines.push(d01 > 0.7 ? deepIntro : midIntro);
+        lines.push(pickOne([
+          '最初の印象は…いや、違う。もう一回。',
+          '一瞬で決めたくなるけど、それが罠かもしれない。',
+          '分かった気がしたけど、根拠が薄い。整理する。'
+        ]));
+        pushHesitations(Math.round(lerp(1, 4, d01)));
+        lines.push(`いまのところ「${letters[leanIndex]}」が一番筋がいい。`);
+      } else if (style === 'deep_deduce') {
+        lines.push(deepIntro);
+        lines.push(pickOne([
+          `丸暗記というより、${categoryView}を再現できるかの勝負だね…`,
+          '知識勝負じゃなくて、“その場の運び”を思い出すタイプ…',
+          '情報量が多い問題ほど、結論は案外シンプルなところに落ちる…'
+        ]));
+        pushHesitations(Math.round(lerp(2, 5, d01)));
+        if (pairIsValid) {
+          lines.push(`最後に迷うのは「${letters[leanIndex]}」と「${letters[pairIndex]}」。片方は正しいはず。`);
+        }
+        lines.push(`押すなら「${letters[leanIndex]}」。`);
+      }
+
+      const dramaticBeats = [
+        'あっ、ちょっと待って！ 今、頭の中の資料室で司書さんが全力疾走してる！',
+        'いま家の猫が選択肢の上を歩いたけど、その答えは採用しないで！',
+        '記憶の扉が開きそう…開かない…いや、半開き！ そこから見ると答えが見える！',
+        '手元のメモをひっくり返したら買い物リストだった！ でも逆に頭が整理できた！',
+        'ここでBGMが盛り上がる場面だよね。私の心拍数だけはもう最終問題！',
+        '落ち着いて。深呼吸。吸って、吐いて…って、電話の残り時間まで吐き出しそう！',
+        `専門家として言うと、${categoryView}が鍵。友人として言うと、ここは腹をくくろう！`,
+        '今の直感と十秒前の直感が会議中。議長権限でそろそろ結論を出す！'
+      ];
+      const beatCount = d01 > 0.68 ? 3 : 2;
+      for (let beatIndex = 0; beatIndex < beatCount; beatIndex += 1) {
+        const beat = dramaticBeats.splice(Math.floor(Math.random() * dramaticBeats.length), 1)[0];
+        if (beat) lines.push(beat);
+      }
+
+      const alwaysFinal = easyMode;
+      if (alwaysFinal || Math.random() < pGivesFinal) {
+        const tail =
+          d01 > 0.82 ? '…怖いけど、筋で押す！' :
+          d01 > 0.62 ? '…自信は強くないけど、それで行って。' :
+          d01 > 0.4 ? 'それで大丈夫だと思う。' :
+          '行ける。';
+        if (!lines.some(line => line.includes(`答えは「${letters[leanIndex]}」`))) {
+          lines.push(`最終回答は「${letters[leanIndex]}」。${tail}`);
+        } else {
+          lines.push(tail);
+        }
+      } else {
+        lines.push(pickOne([
+          'ごめん、ここから先は断言できない…！',
+          'かなり絞ったけど、最後の一手が怖い…！',
+          '二択まで来たけど、決め打ちはできない…！'
+        ]));
+      }
+
+      if (d01 > 0.7) {
+        lines.push(pickOne([
+          '時間ないよね？ 今残ってる筋のいいほうで決めて！',
+          '迷ってる時間がない！ いま言った線で行って！',
+          '焦るけど、筋を信じて押して！'
+        ]));
+      }
+
+      const maxChars = 520;
+      const fullText = lines.join('\n');
+      if (fullText.length <= maxChars) {
+        return fullText;
+      }
+
+      const truncated = fullText.slice(0, maxChars).replace(/\s+$/g, '') + '…';
+      return truncated;
+    }
+
+    function currentQuestion() {
+      return questions[Math.min(currentIndex, Math.max(questions.length - 1, 0))];
+    }
+
+    function formatPrize(value) {
+      const formatted = new Intl.NumberFormat('ja-JP').format(value);
+      return currencySymbol ? `${formatted}${currencySymbol}` : formatted;
+    }
+
+    function renderMeta() {
+      const path = quizData.meta && quizData.meta.folder_path ? `${quizData.meta.folder_path}` : '';
+      metaEl.textContent = path;
+      sourceDrawerEl.classList.toggle('hidden', !path);
+    }
+
+    function renderStatus() {
+      const clearedCount = feedback && feedback.correct ? currentIndex + 1 : currentIndex;
+      const prize = clearedCount > 0 ? prizeLadder[Math.min(clearedCount - 1, prizeLadder.length - 1)] : 0;
+      let message = '挑戦中です。';
+      if (gameOver) message = '不正解でした。';
+      if (won) message = '全問正解です。';
+      statusEl.innerHTML = `
+<div>現在: ${Math.min(currentIndex + 1, questions.length)} / ${questions.length}</div>
+<div>獲得賞金: ${formatPrize(prize || 0)}</div>
+<div>${message}</div>
+      `;
+    }
+
+    function renderLadder() {
+      ladderEl.innerHTML = '';
+      prizeLadder.slice().reverse().forEach((prize, reverseIndex) => {
+        const actualIndex = prizeLadder.length - reverseIndex - 1;
+        const item = document.createElement('div');
+        item.className = 'ladder-item' + (actualIndex === currentIndex ? ' active' : '');
+        item.textContent = `Q${String(actualIndex + 1).padStart(2, '0')}  ${formatPrize(prize)}`;
+        ladderEl.appendChild(item);
+      });
+    }
+
+    function renderQuestion() {
+      const question = currentQuestion();
+      if (!question) {
+        questionTitleEl.textContent = '問題がありません';
+        questionBodyEl.textContent = 'クイズデータを確認してください。';
+        choicesEl.innerHTML = '';
+        return;
+      }
+
+      questionTitleEl.textContent = `第${currentIndex + 1}問 / 賞金 ${formatPrize(prizeLadder[currentIndex] || 0)}`;
+      questionBodyEl.textContent = question.question;
+      choicesEl.innerHTML = '';
+
+      question.choices.forEach((choice, index) => {
+        const button = document.createElement('button');
+        button.className = 'choice';
+        button.disabled = Boolean(feedback) || gameOver || won || hiddenBy5050.includes(index);
+        button.innerHTML = `<span class="choice-label">${letters[index]}</span><span>${choice}</span>`;
+        button.onclick = () => answer(index);
+        if (feedback) {
+          if (!feedback.correct && index === question.correct_index) {
+            button.classList.add('final-correct');
+          }
+          if (index === lastSelectedIndex) {
+            if (feedback.correct) {
+              button.classList.add('blink-correct');
+              button.addEventListener('animationend', () => {
+                button.classList.remove('blink-correct');
+                button.classList.add('final-correct');
+              }, { once: true });
+            } else {
+              button.classList.add('blink-wrong');
+              button.addEventListener('animationend', () => {
+                button.classList.remove('blink-wrong');
+                button.classList.add('final-wrong');
+              }, { once: true });
+            }
+          }
+        }
+        if (hiddenBy5050.includes(index)) {
+          button.classList.add('eliminated');
+        }
+        choicesEl.appendChild(button);
+      });
+    }
+
+    function renderFeedback() {
+      if (!feedback) {
+        feedbackEl.className = 'feedback hidden';
+        feedbackEl.innerHTML = '';
+        nextBtn.classList.add('hidden');
+        restartBtn.classList.add('hidden');
+        return;
+      }
+
+      feedbackEl.className = 'feedback ' + (feedback.correct ? 'ok' : 'ng');
+      feedbackEl.innerHTML = `
+<div><strong>${feedback.correct ? '正解' : '不正解'}</strong></div>
+<div style="margin-top:8px;"><strong>解説:</strong> ${feedback.explanation}</div>
+      `;
+      nextBtn.classList.toggle('hidden', !feedback.correct || won);
+      restartBtn.classList.toggle('hidden', !gameOver && !won);
+    }
+
+    function renderHintButtons() {
+      const disabled = Boolean(feedback) || gameOver || won;
+      hint5050Btn.disabled = disabled || usedHints.includes('5050');
+      hintPhoneBtn.disabled = disabled || usedHints.includes('phone');
+      hintAudienceBtn.disabled = disabled || usedHints.includes('audience');
+    }
+
+    function showHint(html) {
+      hintOutputEl.classList.remove('hidden');
+      hintOutputEl.innerHTML = html;
+    }
+
+    function escapeHtmlText(value) {
+      return String(value || '')
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;')
+        .replace(/'/g, '&#039;');
+    }
+
+    function clearPhoneTimer() {
+      if (phoneTimerId !== null) {
+        window.clearInterval(phoneTimerId);
+        phoneTimerId = null;
+      }
+      phoneSecondsLeft = 0;
+    }
+
+    function startPhoneCountdown(question, callText) {
+      clearPhoneTimer();
+      phoneSecondsLeft = 30;
+      const persona = phonePersonaFor(question);
+      showHint(`
+<div class="phone-head"><strong>テレフォン：${escapeHtmlText(persona.label)}</strong><span id="phoneTimer" class="phone-timer">残り30秒</span></div>
+<div id="phoneDialogue" class="phone-dialogue">${escapeHtmlText(callText)}</div>
+<div class="footer-note">30秒を過ぎると電話が切れ、会話内容は消去されます。</div>`);
+      phoneTimerId = window.setInterval(() => {
+        phoneSecondsLeft -= 1;
+        const timer = document.getElementById('phoneTimer');
+        if (timer) {
+          timer.textContent = `残り${Math.max(0, phoneSecondsLeft)}秒`;
+          timer.classList.toggle('urgent', phoneSecondsLeft <= 10);
+        }
+        if (phoneSecondsLeft <= 0) {
+          clearPhoneTimer();
+          hintOutputEl.innerHTML = '<strong>テレフォン</strong><div style="margin-top:12px;">（ブツッ）…ツー、ツー、ツー…</div><div class="footer-note">30秒が経過したため電話が切れ、会話内容は消去されました。</div>';
+        }
+      }, 1000);
+    }
+
+    function hideHint() {
+      clearPhoneTimer();
+      hintOutputEl.classList.add('hidden');
+      hintOutputEl.innerHTML = '';
+    }
+
+    function answer(selectedIndex) {
+      const question = currentQuestion();
+      const correct = selectedIndex === question.correct_index;
+      lastSelectedIndex = selectedIndex;
+      feedback = {
+        correct,
+        explanation: question.explanation
+      };
+      if (correct) {
+        won = currentIndex >= questions.length - 1;
+        if (won) {
+          launchCoins();
+          launchBalloons();
+        }
+      } else {
+        gameOver = true;
+      }
+      refresh();
+    }
+
+    function launchBalloons() {
+      balloonLayerEl.innerHTML = '';
+      const colors = ['#f36f6f', '#6ac8ff', '#f3cd75', '#7fe0a3', '#d48cff', '#ff9f5a'];
+      for (let index = 0; index < 36; index += 1) {
+        const balloon = document.createElement('div');
+        balloon.className = 'balloon';
+        const left = Math.random() * 100;
+        const delay = Math.random() * 1.6;
+        const duration = 4.8 + Math.random() * 2.6;
+        const drift = -90 + Math.random() * 180;
+        const spin = -18 + Math.random() * 36;
+        const scale = 0.82 + Math.random() * 0.7;
+        balloon.style.left = `${left}vw`;
+        balloon.style.background = colors[index % colors.length];
+        balloon.style.animationDuration = `${duration}s`;
+        balloon.style.animationDelay = `${delay}s`;
+        balloon.style.setProperty('--drift', `${drift}px`);
+        balloon.style.setProperty('--spin', `${spin}deg`);
+        balloon.style.transform = `scale(${scale})`;
+        balloon.addEventListener('animationend', () => balloon.remove());
+        balloonLayerEl.appendChild(balloon);
+      }
+    }
+
+    function launchCoins() {
+      clearCelebrationTimers();
+      coinLayerEl.innerHTML = '';
+      const coinCount = 900;
+      const viewportWidth = window.innerWidth;
+      const maxColumns = Math.max(26, Math.min(62, Math.floor(viewportWidth / 28)));
+      const minColumns = Math.max(6, Math.floor(maxColumns * 0.18));
+      const rowStep = 22;
+      const slots = [];
+
+      for (let row = 0; slots.length < coinCount; row += 1) {
+        const columnsThisRow = Math.max(minColumns, maxColumns - (row * 2));
+        const spanWidth = columnsThisRow * 28;
+        const startX = (viewportWidth - spanWidth) / 2;
+        for (let column = 0; column < columnsThisRow && slots.length < coinCount; column += 1) {
+          slots.push({ row, column, columnsThisRow, startX });
+        }
+        if (columnsThisRow === minColumns && slots.length >= coinCount) {
+          break;
+        }
+      }
+
+      for (let index = 0; index < coinCount; index += 1) {
+        const coin = document.createElement('div');
+        coin.className = 'coin';
+        const slot = slots[index];
+        const row = slot.row;
+        const column = slot.column;
+        const size = 26 + Math.random() * 14;
+        const jitterX = -5 + Math.random() * 10;
+        const baseX = slot.startX + (column * 28) + jitterX - (size / 2);
+        const delay = Math.random() * 1.8;
+        const duration = 2.1 + Math.random() * 1.6;
+        const driftX = -16 + Math.random() * 32;
+        const restOffset = 18 + (row * rowStep) + (Math.random() * 6);
+        const fallY = 'calc(100vh - ' + restOffset + 'px)';
+        const spin = -540 + Math.random() * 1080;
+        const scale = 0.8 + Math.random() * 0.6;
+        coin.style.left = `${Math.max(-12, Math.min(viewportWidth - size + 12, baseX))}px`;
+        coin.style.animationDelay = `${delay}s`;
+        coin.style.animationDuration = `${duration}s`;
+        coin.style.setProperty('--drift-x', `${driftX}px`);
+        coin.style.setProperty('--fall-y', fallY);
+        coin.style.setProperty('--spin', `${spin}deg`);
+        coin.style.setProperty('--coin-scale', `${scale}`);
+        coin.style.setProperty('--coin-mark', cssStringLiteral(currencySymbol || ''));
+        coin.style.width = `${size}px`;
+        coin.style.height = coin.style.width;
+        coin.style.transform = `scale(${scale})`;
+        coin.style.zIndex = String(1000 - row);
+        coinLayerEl.appendChild(coin);
+
+        const settleMs = Math.round((delay + duration) * 1000);
+        const retreatDelayMs = 1400 + (row * 90);
+        const retreatTimer = window.setTimeout(() => {
+          coin.classList.add('retreat');
+        }, settleMs + retreatDelayMs);
+        celebrationTimers.push(retreatTimer);
+
+        const removeTimer = window.setTimeout(() => {
+          coin.remove();
+        }, settleMs + retreatDelayMs + 1200);
+        celebrationTimers.push(removeTimer);
+      }
+
+      const finalRows = slots.length ? slots[slots.length - 1].row + 1 : 0;
+      const layerClearTimer = window.setTimeout(() => {
+        coinLayerEl.innerHTML = '';
+      }, 6200 + (finalRows * 90));
+      celebrationTimers.push(layerClearTimer);
+    }
+
+    function use5050() {
+      clearPhoneTimer();
+      const question = currentQuestion();
+      const wrongIndexes = [0, 1, 2, 3].filter(index => index !== question.correct_index);
+      hiddenBy5050 = wrongIndexes.slice(0, 2);
+      usedHints.push('5050');
+      showHint('<strong>50:50</strong><div style="margin-top:8px;">正解以外の選択肢を2つまで絞りました。</div>');
+      refresh();
+    }
+
+    function usePhone() {
+      const question = currentQuestion();
+      usedHints.push('phone');
+      const callText = generatePhoneCall(question);
+      startPhoneCountdown(question, callText);
+      refresh();
+    }
+
+    function useAudience() {
+      clearPhoneTimer();
+      const question = currentQuestion();
+      const poll = generateAudiencePoll(question);
+      const comment = audienceComment(poll);
+      const reaction = audienceReaction(question, poll);
+      const hostComment = hostAudienceComment(question, poll);
+      const rows = poll.map((value, index) => `
+<div class="poll-row">
+<div class="poll-head"><span>${letters[index]}</span><span>${value}%</span></div>
+<div class="poll-bar"><span style="width:${value}%"></span></div>
+</div>
+      `).join('');
+      usedHints.push('audience');
+      showHint(`<strong>オーディエンス</strong><div class="footer-note">${escapeHtmlText(comment)}</div>${rows}<div class="audience-reaction"><strong>会場の反応:</strong> ${escapeHtmlText(reaction)}</div><div class="host-comment"><strong>司会者:</strong> ${escapeHtmlText(hostComment)}</div>`);
+      refresh();
+    }
+
+    function refresh() {
+      renderMeta();
+      renderStatus();
+      renderLadder();
+      renderQuestion();
+      renderFeedback();
+      renderHintButtons();
+    }
+
+    nextBtn.onclick = () => {
+      currentIndex += 1;
+      feedback = null;
+      hiddenBy5050 = [];
+      hideHint();
+      refresh();
+    };
+
+    restartBtn.onclick = () => {
+      currentIndex = 0;
+      feedback = null;
+      gameOver = false;
+      won = false;
+      hiddenBy5050 = [];
+      usedHints = [];
+      clearCelebrationTimers();
+      coinLayerEl.innerHTML = '';
+      balloonLayerEl.innerHTML = '';
+      hideHint();
+      refresh();
+    };
+
+    function clearCelebrationTimers() {
+      celebrationTimers.forEach(timerId => window.clearTimeout(timerId));
+      celebrationTimers = [];
+    }
+
+    hint5050Btn.onclick = use5050;
+    hintPhoneBtn.onclick = usePhone;
+    hintAudienceBtn.onclick = useAudience;
+
+    refresh();
+</script>
+</body>
+</html>
