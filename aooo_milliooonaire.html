@@ -1,0 +1,1330 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Aooo Milliooonaire</title>
+<style>
+    :root {
+      --bg-1: #07131f;
+      --bg-2: #0e3154;
+      --panel: rgba(7, 18, 33, 0.86);
+      --panel-strong: rgba(4, 11, 20, 0.92);
+      --gold: #f3cd75;
+      --sky: #6ac8ff;
+      --text: #f4f7fb;
+      --muted: #c6d8eb;
+      --line: rgba(255, 255, 255, 0.12);
+      --ok: #2ba672;
+      --ng: #d86b6b;
+      --shadow: 0 24px 60px rgba(0, 0, 0, 0.35);
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      min-height: 100vh;
+      color: var(--text);
+      font-family: "BIZ UDPMincho", "Yu Mincho", "Hiragino Mincho ProN", serif;
+      background:
+        radial-gradient(circle at top left, rgba(106, 200, 255, 0.22), transparent 34%),
+        radial-gradient(circle at 85% 15%, rgba(243, 205, 117, 0.15), transparent 28%),
+        linear-gradient(180deg, var(--bg-1), var(--bg-2));
+    }
+    .shell {
+      width: min(1180px, calc(100% - 32px));
+      margin: 0 auto;
+      padding: 28px 0 36px;
+    }
+    .hero {
+      padding: 24px 26px;
+      border: 1px solid rgba(243, 205, 117, 0.22);
+      border-radius: 24px;
+      background: linear-gradient(180deg, rgba(255,255,255,0.05), rgba(255,255,255,0.02));
+      box-shadow: var(--shadow);
+      backdrop-filter: blur(12px);
+    }
+    .hero h1 {
+      margin: 0;
+      font-size: clamp(1.8rem, 2vw + 1.2rem, 3rem);
+      letter-spacing: 0.08em;
+      color: var(--gold);
+    }
+    .hero p {
+      margin: 10px 0 0;
+      color: var(--muted);
+      line-height: 1.7;
+    }
+    .layout {
+      display: grid;
+      grid-template-columns: minmax(0, 2fr) minmax(280px, 1fr);
+      gap: 20px;
+      margin-top: 20px;
+    }
+    .panel {
+      background: var(--panel);
+      border: 1px solid var(--line);
+      border-radius: 24px;
+      box-shadow: var(--shadow);
+      overflow: hidden;
+    }
+    .panel-body {
+      padding: 24px;
+    }
+    .source-drawer {
+      margin-bottom: 18px;
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      border-radius: 16px;
+      background: rgba(255, 255, 255, 0.03);
+      overflow: hidden;
+    }
+    .source-drawer summary {
+      list-style: none;
+      cursor: pointer;
+      padding: 14px 16px;
+      color: var(--sky);
+      font-size: 0.9rem;
+      letter-spacing: 0.06em;
+    }
+    .source-drawer summary::-webkit-details-marker {
+      display: none;
+    }
+    .source-drawer summary::after {
+      content: "開く";
+      float: right;
+      color: var(--muted);
+      letter-spacing: 0;
+    }
+    .source-drawer[open] summary::after {
+      content: "閉じる";
+    }
+    .source-body {
+      padding: 0 16px 16px;
+      color: var(--muted);
+      line-height: 1.7;
+      word-break: break-all;
+    }
+    .question-title {
+      margin: 14px 0 6px;
+      font-size: clamp(1.2rem, 1rem + 1vw, 1.8rem);
+      color: var(--gold);
+    }
+    .question-body {
+      margin-top: 18px;
+      font-size: clamp(1.12rem, 0.96rem + 0.6vw, 1.46rem);
+      line-height: 1.85;
+      white-space: pre-wrap;
+    }
+    .choices {
+      display: grid;
+      gap: 12px;
+      margin-top: 22px;
+    }
+    .choice {
+      border: 1px solid rgba(255,255,255,0.12);
+      border-radius: 16px;
+      background: linear-gradient(180deg, rgba(41, 93, 147, 0.95), rgba(18, 49, 83, 0.95));
+      color: var(--text);
+      text-align: left;
+      padding: 15px 16px;
+      font: inherit;
+      cursor: pointer;
+      transition: transform 160ms ease, border-color 160ms ease, opacity 160ms ease;
+    }
+    .choice.final-correct {
+      box-shadow: 0 0 0 3px rgba(34, 197, 94, 0.92) inset;
+    }
+    .choice.final-wrong {
+      box-shadow: 0 0 0 3px rgba(239, 68, 68, 0.9) inset;
+    }
+    .choice.blink-correct {
+      animation: choice-blink-correct 0.4s ease-in-out 0s 3;
+    }
+    .choice.blink-wrong {
+      animation: choice-blink-wrong 0.4s ease-in-out 0s 3;
+    }
+    @keyframes choice-blink-correct {
+      0% { box-shadow: 0 0 0 0 rgba(34, 197, 94, 0) inset; }
+      22% { box-shadow: 0 0 0 4px rgba(34, 197, 94, 0.95) inset; }
+      78% { box-shadow: 0 0 0 4px rgba(34, 197, 94, 0.95) inset; }
+      100% { box-shadow: 0 0 0 0 rgba(34, 197, 94, 0) inset; }
+    }
+    @keyframes choice-blink-wrong {
+      0% { box-shadow: 0 0 0 0 rgba(239, 68, 68, 0) inset; }
+      22% { box-shadow: 0 0 0 4px rgba(239, 68, 68, 0.95) inset; }
+      78% { box-shadow: 0 0 0 4px rgba(239, 68, 68, 0.95) inset; }
+      100% { box-shadow: 0 0 0 0 rgba(239, 68, 68, 0) inset; }
+    }
+    .choice:hover:enabled {
+      transform: translateY(-1px);
+      border-color: rgba(243, 205, 117, 0.45);
+    }
+    .choice:disabled {
+      opacity: 1;
+      cursor: default;
+    }
+    .choice.eliminated {
+      opacity: 0.36;
+      filter: grayscale(1);
+      cursor: default;
+    }
+    .choice-label {
+      display: inline-block;
+      width: 2.1em;
+      color: var(--gold);
+      font-weight: 700;
+    }
+    .feedback, .hint-card {
+      margin-top: 18px;
+      padding: 16px 18px;
+      border-radius: 18px;
+      background: rgba(255,255,255,0.04);
+      border: 1px solid rgba(255,255,255,0.08);
+      line-height: 1.7;
+    }
+    .feedback.ok { border-color: rgba(43, 166, 114, 0.72); }
+    .feedback.ng { border-color: rgba(216, 107, 107, 0.72); }
+    .feedback.hidden, .hint-card.hidden, .hidden { display: none; }
+    .actions, .hints {
+      display: grid;
+      gap: 10px;
+      margin-top: 20px;
+    }
+    .section-label {
+      margin: 2px 0 4px;
+      color: var(--gold);
+      font-size: 0.98rem;
+      letter-spacing: 0.08em;
+    }
+    .action-button, .hint-button {
+      border: 1px solid rgba(243, 205, 117, 0.18);
+      border-radius: 16px;
+      padding: 14px 16px;
+      background: var(--panel-strong);
+      color: var(--text);
+      font: inherit;
+      cursor: pointer;
+    }
+    .hint-mark {
+      display: inline-block;
+      margin-right: 0.42em;
+      font-size: 1.05em;
+      line-height: 1;
+      vertical-align: -0.02em;
+    }
+    .action-button:hover:enabled, .hint-button:hover:enabled {
+      border-color: rgba(243, 205, 117, 0.45);
+    }
+    .action-button:disabled, .hint-button:disabled {
+      opacity: 0.58;
+      cursor: default;
+    }
+    .status-card {
+      padding: 22px;
+      background: linear-gradient(180deg, rgba(243,205,117,0.12), rgba(255,255,255,0.02));
+      border-bottom: 1px solid var(--line);
+    }
+    .status-card h2 {
+      margin: 0 0 12px;
+      color: var(--gold);
+      font-size: 1.1rem;
+    }
+    .status-card div {
+      margin-top: 8px;
+      color: var(--muted);
+    }
+    .ladder {
+      padding: 16px;
+    }
+    .ladder-item {
+      border-radius: 14px;
+      padding: 10px 12px;
+      margin-top: 8px;
+      border: 1px solid transparent;
+      background: rgba(255,255,255,0.04);
+      color: var(--muted);
+    }
+    .ladder-item.active {
+      color: var(--text);
+      border-color: rgba(243, 205, 117, 0.62);
+      background: linear-gradient(90deg, rgba(243,205,117,0.22), rgba(106,200,255,0.08));
+    }
+    .poll-row { margin-top: 10px; }
+    .poll-head {
+      display: flex;
+      justify-content: space-between;
+      gap: 12px;
+      font-size: 0.95rem;
+      color: var(--muted);
+    }
+    .poll-bar {
+      height: 10px;
+      margin-top: 5px;
+      border-radius: 999px;
+      background: rgba(255,255,255,0.08);
+      overflow: hidden;
+    }
+    .poll-bar > span {
+      display: block;
+      height: 100%;
+      background: linear-gradient(90deg, #6ac8ff, #f3cd75);
+    }
+    .footer-note {
+      margin-top: 12px;
+      font-size: 0.88rem;
+      color: var(--muted);
+    }
+    .phone-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+    .phone-timer {
+      min-width: 5.2em;
+      padding: 5px 10px;
+      border-radius: 999px;
+      color: var(--gold);
+      background: rgba(243, 205, 117, 0.1);
+      border: 1px solid rgba(243, 205, 117, 0.28);
+      font-family: Consolas, monospace;
+      text-align: center;
+    }
+    .phone-timer.urgent {
+      color: #ffabab;
+      border-color: rgba(255, 120, 120, 0.55);
+      animation: phone-pulse 0.7s ease-in-out infinite alternate;
+    }
+    .phone-dialogue {
+      margin-top: 12px;
+      white-space: pre-wrap;
+      line-height: 1.8;
+    }
+    .audience-reaction, .host-comment {
+      margin-top: 13px;
+      padding: 11px 13px;
+      border-radius: 13px;
+      background: rgba(255,255,255,0.04);
+      color: var(--muted);
+    }
+    .host-comment { border-left: 3px solid var(--gold); }
+    @keyframes phone-pulse { from { opacity: 1; } to { opacity: 0.55; } }
+    .maker-credit {
+      margin-top: 22px;
+      padding: 14px 16px;
+      color: var(--muted);
+      text-align: center;
+      font-size: 0.9rem;
+    }
+    .maker-credit a { color: var(--sky); text-decoration: none; }
+    .maker-credit a:hover { text-decoration: underline; }
+    .balloon-layer {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      overflow: hidden;
+      z-index: 999;
+    }
+    .coin-layer {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      overflow: hidden;
+      z-index: 998;
+    }
+    .balloon {
+      position: absolute;
+      bottom: -120px;
+      width: 44px;
+      height: 58px;
+      border-radius: 50% 50% 46% 46%;
+      opacity: 0.9;
+      animation-name: balloon-rise;
+      animation-timing-function: linear;
+      animation-fill-mode: forwards;
+      box-shadow: inset -6px -10px 0 rgba(0, 0, 0, 0.08);
+    }
+    .balloon::before {
+      content: "";
+      position: absolute;
+      left: 50%;
+      bottom: -82px;
+      width: 2px;
+      height: 72px;
+      background: rgba(255, 255, 255, 0.75);
+      transform: translateX(-50%);
+    }
+    .balloon::after {
+      content: "";
+      position: absolute;
+      left: 50%;
+      bottom: -8px;
+      width: 10px;
+      height: 10px;
+      background: inherit;
+      transform: translateX(-50%) rotate(45deg);
+    }
+    @keyframes balloon-rise {
+      0% {
+        transform: translate3d(0, 0, 0) rotate(0deg);
+        opacity: 0;
+      }
+      10% {
+        opacity: 0.95;
+      }
+      100% {
+        transform: translate3d(var(--drift, 0px), -125vh, 0) rotate(var(--spin, 12deg));
+        opacity: 0;
+      }
+    }
+    .coin {
+      position: absolute;
+      top: -90px;
+      width: 30px;
+      height: 30px;
+      border-radius: 50%;
+      background: radial-gradient(circle at 30% 30%, #fff6b8, #f3cd75 45%, #c88b17 78%, #9b6506 100%);
+      border: 2px solid rgba(255, 241, 167, 0.85);
+      box-shadow:
+        inset 0 0 0 2px rgba(255, 238, 162, 0.35),
+        0 8px 18px rgba(0, 0, 0, 0.24);
+      animation-name: coin-fall;
+      animation-timing-function: cubic-bezier(0.2, 0.8, 0.2, 1);
+      animation-fill-mode: forwards;
+      opacity: 0;
+    }
+    .coin.retreat {
+      animation-name: coin-retreat;
+      animation-duration: 0.9s;
+      animation-timing-function: ease-in;
+      animation-fill-mode: forwards;
+    }
+    .coin::before {
+      content: "¥";
+      position: absolute;
+      inset: 0;
+      display: grid;
+      place-items: center;
+      color: rgba(122, 76, 0, 0.92);
+      font-size: 15px;
+      font-weight: 700;
+      font-family: Georgia, serif;
+    }
+    @keyframes coin-fall {
+      0% {
+        transform: translate3d(0, 0, 0) rotate(0deg) scale(0.82);
+        opacity: 0;
+      }
+      8% {
+        opacity: 1;
+      }
+      78% {
+        transform: translate3d(var(--drift-x, 0px), var(--fall-y, 78vh), 0) rotate(var(--spin, 360deg)) scale(1);
+        opacity: 1;
+      }
+      100% {
+        transform: translate3d(var(--drift-x, 0px), var(--fall-y, 78vh), 0) rotate(var(--spin, 360deg)) scale(1);
+        opacity: 1;
+      }
+    }
+    @keyframes coin-retreat {
+      0% {
+        transform: translate3d(var(--drift-x, 0px), var(--fall-y, 78vh), 0) rotate(var(--spin, 360deg)) scale(var(--coin-scale, 1));
+        opacity: 1;
+      }
+      100% {
+        transform: translate3d(var(--drift-x, 0px), calc(var(--fall-y, 78vh) + 180px), 0) rotate(calc(var(--spin, 360deg) + 60deg)) scale(var(--coin-scale, 1));
+        opacity: 0;
+      }
+    }
+    .coin::before {
+      content: var(--coin-mark, "ﾂ･");
+    }
+    @media (max-width: 920px) {
+      .layout { grid-template-columns: 1fr; }
+    }
+</style>
+</head>
+<body>
+<div id="coinLayer" class="coin-layer"></div>
+<div id="balloonLayer" class="balloon-layer"></div>
+<div class="shell">
+<section class="hero">
+<h1>Aooo Milliooonaire</h1>
+<p>Aoooに関する難易度の非常に高い内容で、クエスチョン未知の展開♪</p>
+</section>
+<div class="layout">
+<section class="panel">
+<div class="panel-body">
+<details id="sourceDrawer" class="source-drawer hidden">
+<summary>出題元</summary>
+<div id="meta" class="source-body"></div>
+</details>
+<div id="questionTitle" class="question-title"></div>
+<div id="questionBody" class="question-body"></div>
+<div id="choices" class="choices"></div>
+<div class="hints">
+<div class="section-label">ヒントアイテム</div>
+<button id="hint5050Btn" class="hint-button"><span class="hint-mark">✂️</span>50:50</button>
+<button id="hintPhoneBtn" class="hint-button"><span class="hint-mark">☎️</span>テレフォン</button>
+<button id="hintAudienceBtn" class="hint-button"><span class="hint-mark">👥</span>オーディエンス</button>
+</div>
+<div id="hintOutput" class="hint-card hidden"></div>
+<div id="feedback" class="feedback hidden"></div>
+<div class="actions">
+<button id="nextBtn" class="action-button hidden">次の問題へ</button>
+<button id="restartBtn" class="action-button hidden">最初からやり直す</button>
+</div>
+</div>
+</section>
+<aside class="panel">
+<div class="status-card">
+<h2>進行状況</h2>
+<div id="status"></div>
+</div>
+<div id="ladder" class="ladder"></div>
+</aside>
+</div>
+<footer class="maker-credit">© 2025-2026 クイズ・ミリ○ネア・メーカー by <a href="https://seimusic.info/" target="_blank" rel="noopener noreferrer">SEI</a></footer>
+</div>
+    <script>
+      const quizData = {"meta": {"project_title": "Aooo Milliooonaire", "title": "Aooo Milliooonaire", "description": "Aoooに関する難易度の非常に高い内容で、クエスチョン未知の展開♪", "folder_path": "", "currency_symbol": "$", "currency_position": "prefix", "question_count": 20, "generation_requirements": "Aoooに関する難易度の非常に高い内容で問題を作成してください。Aoooの楽曲やグループの結成エピソードやインタビューに加え、各メンバーの愛すべきキャラクターについてもどんどん問題にしてほしいです。", "generated_at": "2026-07-05T16:07:54", "prize_ladder": [1000, 2000, 3000, 5000, 10000, 20000, 30000, 50000, 100000, 150000, 250000, 500000, 750000, 1000000, 1500000, 2500000, 4000000, 6000000, 8000000, 10000000], "notes": "生成AIでquestionsを完成させてください。"}, "questions": [{"question": "Aoooの読み方として、公式プロフィールや各種記事で示されているものはどれ？", "choices": ["エーオーオーオー", "アオー", "アウー", "アオオオ"], "correct_index": 2, "explanation": "Aoooは「アウー」と読む4人組ロックバンド。表記の「o」が多いので読み違えたくなるが、答えは遠吠えっぽく一息で「アウー」。", "source_basis": "Aoooのプロフィール - 音楽ナタリー / https://natalie.mu/music/artist/129436；Aoooのはじまりを石野理子に聞く - Flying Postman Press / https://flying-postman.com/new_article/2024110612085/", "hint": "アルファベットを1文字ずつ読むのではなく、犬の遠吠えのニュアンスに近い読み方です。", "phone_a_friend": "友人「はいはい、これは落としたらAoooの“o”が一個減るやつです。読みは“アウー”。“エーオーオーオー”だったらMCが息継ぎで倒れます。犬の遠吠えっぽく、短く、かわいく、でもロックに。Bでお願いします、ワンじゃなくてアウー！」", "phone_persona": "ライブハウス通いの幼なじみ・ミナ。初見殺しの読み方に強い。", "phone_style": "即答型。言い切った後に軽く茶化す。", "audience_reaction": "客席から「あー、そう読むのか！」という納得のざわめき。前列が小さく遠吠えを我慢している。", "host_comment": "まずは発音の門番を突破。Aoooの入口、きれいに開きました。", "audience_poll": [11, 9, 74, 6], "difficulty_components": {"retrieval_effort": 1, "reasoning_steps": 1, "distractor_similarity": 1, "cross_reference_need": 1}, "difficulty_score": 4}, {"question": "Aoooのメンバーと主な担当パートの組み合わせとして正しいものはどれ？", "choices": ["石野理子＝Ba、すりぃ＝Dr、やまもとひかる＝Vo、ツミキ＝Gt", "石野理子＝Dr、すりぃ＝Vo、やまもとひかる＝Gt、ツミキ＝Ba", "石野理子＝Gt、すりぃ＝Ba、やまもとひかる＝Dr、ツミキ＝Vo", "石野理子＝Vo、すりぃ＝Gt、やまもとひかる＝Ba、ツミキ＝Dr"], "correct_index": 3, "explanation": "基本編成は石野理子がボーカル、すりぃがギター、やまもとひかるがベース、ツミキがドラム。個々の活動では歌や制作も行うが、Aoooではこの布陣が核になる。", "source_basis": "【ライブレポート】Aooo、初のワンマンライブで1stアルバムのリリースとメジャーデビューを発表 – THE FIRST TIMES / https://www.thefirsttimes.jp/report/0000485820/；主題歌情報 解禁！ - NEWS | アニメ「グロウアップショウ」公式サイト / https://growupshow.com/news/?id=70610", "hint": "“歌の顔・ギターのすりぃ・低音のひかる・ドラムのツミキ”で整理します。", "phone_a_friend": "友人「これはバンドの座席表です！ 石野さんが前で歌い、すりぃさんがギター、ひかるさんがベース、ツミキさんがドラム。逆にすると、Aoooじゃなくて椅子取りゲームになります。Aで行きましょう。迷ったらステージを想像、ベースはひかるさん！」", "phone_persona": "音楽教室の先生・高橋さん。担当楽器の記憶力が妙に強い。", "phone_style": "整列確認型。ステージ配置で説明する。", "audience_reaction": "会場は安心の拍手。ベース推しの一角から「ひかるー！」と小さな声援。", "host_comment": "基礎中の基礎ですが、ここを外すと後半で迷子です。", "audience_poll": [10, 12, 9, 69], "difficulty_components": {"retrieval_effort": 1, "reasoning_steps": 1, "distractor_similarity": 2, "cross_reference_need": 1}, "difficulty_score": 5}, {"question": "バンド名「Aooo」の由来として正しいものはどれ？", "choices": ["初ライブ会場の頭文字を並べたもの", "4人の血液型がA型、O型、O型、O型であること", "最初のデモ4曲の頭文字を並べたもの", "石野理子の出身地と3人の出身地の方角を表したもの"], "correct_index": 1, "explanation": "Aoooはメンバー4人の血液型に由来する。石野理子がA型、残る3人がO型という組み合わせから、Aと3つのoで「Aooo」になった。", "source_basis": "Aooo初ライブでバンド名の由来明かす、Awkmiuは東阪ツアー開催を発表 - ぴあ音楽 / https://lp.p.pia.jp/article/news/289849/index.html；Aoooのはじまりを石野理子に聞く - Flying Postman Press / https://flying-postman.com/new_article/2024110612085/", "hint": "血液型の並びをアルファベットにすると、そのままバンド名になります。", "phone_a_friend": "友人「名前問題きた！ “Aooo”はAとOとOとO、つまり血液型です。石野さんだけA型、ほか3人がO型。最初のデモでも会場でもなく、血が騒ぐ由来です。Bです。ここで間違えると輸血じゃなくて輸“曲”が必要になります！」", "phone_persona": "Aooo初期から追っている先輩ファン・犬飼さん。名前由来トークにやたら強い。", "phone_style": "由来回収型。語呂とエピソードで押し切る。", "audience_reaction": "「なるほど！」という拍手と、客席の血液型チェックがひそかに始まる。", "host_comment": "バンド名の謎が解けました。答えまで血が通っています。", "audience_poll": [12, 71, 9, 8], "difficulty_components": {"retrieval_effort": 2, "reasoning_steps": 1, "distractor_similarity": 2, "cross_reference_need": 1}, "difficulty_score": 6}, {"question": "Aoooの初ライブに関する説明として【誤っているもの】はどれ？", "choices": ["2023年9月16日にShibuya eggmanで行われた", "Awkmiu主催の「Gift Shop」にゲスト出演した", "最初に披露した曲はMAISONdes feat. 花譜, ツミキ名義の「トウキョウ・シャンディ・ランデヴ」だった", "東京ガーデンシアターでの単独公演「Bazoooka」が初ライブだった"], "correct_index": 3, "explanation": "初ライブは2023年9月16日、Shibuya eggmanでのAwkmiu主催「Gift Shop」ゲスト出演。東京ガーデンシアターの「Bazoooka」は後年の大規模ワンマンであり、初ライブではない。", "source_basis": "Aooo初ライブでバンド名の由来明かす、Awkmiuは東阪ツアー開催を発表 - ぴあ音楽 / https://lp.p.pia.jp/article/news/289849/index.html；【ライブレポート】Aooo、初のワンマンライブで1stアルバムのリリースとメジャーデビューを発表 – THE FIRST TIMES / https://www.thefirsttimes.jp/report/0000485820/", "hint": "初ライブは大きなホールではなく、渋谷eggmanでの対バンイベントです。", "phone_a_friend": "友人「落ち着いて、これは“誤っているもの”です！ 初ライブは2023年9月16日、Shibuya eggman、AwkmiuのGift Shop。東京ガーデンシアターはずっと後の大舞台。初手からガーデンシアターだったら成長曲線が新幹線どころかロケットです。Dが違います！」", "phone_persona": "ライブ年表を手帳に書く会社員・郁さん。日付だけは絶対に外さない。", "phone_style": "消去法型。正しい3つを積み上げて最後を落とす。", "audience_reaction": "「あ、否定問題だ！」と会場が一瞬ざわつくが、正解確信の拍手が広がる。", "host_comment": "否定問題、きっちり拾いました。初ライブは卵、eggmanです。", "audience_poll": [22, 17, 13, 48], "difficulty_components": {"retrieval_effort": 2, "reasoning_steps": 2, "distractor_similarity": 2, "cross_reference_need": 2}, "difficulty_score": 8}, {"question": "石野理子が語ったAooo結成の経緯として最も近いものはどれ？", "choices": ["石野理子がソロライブで3人を直接スカウトした", "ツミキとやまもとひかるが打ち上げで意気投合し、すりぃに声をかけ、ボーカル候補として石野理子に話が来た", "すりぃの配信企画で4人が抽選で選ばれた", "Sony Musicの新レーベル発足時に、最初から企業主導でメンバーが固定された"], "correct_index": 1, "explanation": "石野理子のインタビューでは、ツミキとやまもとひかるがあるライブの打ち上げで意気投合し、ツミキがすりぃに声をかけ、3人が集まった段階で石野がボーカル候補になった流れが語られている。", "source_basis": "Aoooのはじまりを石野理子に聞く - Flying Postman Press / https://flying-postman.com/new_article/2024110612085/", "hint": "始まりは“打ち上げで意気投合”。いきなり石野さん主導でも企業主導でもありません。", "phone_a_friend": "友人「これはドラマの第1話です。ツミキさんとひかるさんが打ち上げで“バンドやりたい”となり、すりぃさんに声がかかり、ボーカルとして石野さんの名前が上がった。配信抽選でも会社の組閣でもない、打ち上げ発のロック化学反応。B、Bです！」", "phone_persona": "音楽記事をスクラップする書店員・真帆さん。結成秘話が好物。", "phone_style": "物語整理型。時系列を短く再現する。", "audience_reaction": "客席から「打ち上げ強い！」という笑いと拍手。", "host_comment": "結成秘話は打ち上げから。乾杯の泡がバンドになりました。", "audience_poll": [14, 63, 11, 12], "difficulty_components": {"retrieval_effort": 2, "reasoning_steps": 2, "distractor_similarity": 2, "cross_reference_need": 2}, "difficulty_score": 8}, {"question": "Aooo初のオリジナル曲「アパシー」の制作エピソードとして正しいものはどれ？", "choices": ["最初から全パートが完成したデモを外部作家が持ち込んだ", "犬の遠吠えに近いバンド名から、遠吠えっぽいギター音を試し、ホワイトボードにコードを書いて話し合いながら作った", "初ライブ後に観客投票で曲名だけ決まり、音源化時に初めて作曲された", "赤い公園時代の未発表曲をそのままAooo名義にした"], "correct_index": 1, "explanation": "「アパシー」は初ライブに向けて作られたオリジナル曲。石野理子は、Aoooが犬の遠吠えに近いところから遠吠えっぽいギター音を鳴らし、コードをホワイトボードに書きながら話し合って作ったと語っている。", "source_basis": "Aoooのはじまりを石野理子に聞く - Flying Postman Press / https://flying-postman.com/new_article/2024110612085/", "hint": "曲の出発点は、バンド名の響きとスタジオでの共同作業です。", "phone_a_friend": "友人「アパシーは“持ち込み完成品”じゃありません。Aoooって遠吠えっぽいよね、じゃあギターも遠吠えっぽく……そこからホワイトボードにコードを書いて、みんなで作った曲。まさにスタジオの青春鍋です。A！ 外部作家ではなく、現場でグツグツです！」", "phone_persona": "バンド練習スタジオの店長・佐伯さん。ホワイトボードのコード進行に胸が熱くなるタイプ。", "phone_style": "現場再現型。スタジオの空気で思い出させる。", "audience_reaction": "会場に「遠吠えギター」という言葉が刺さり、笑い混じりの拍手。", "host_comment": "Aoooの名が鳴って、曲が生まれた。美しい初期衝動です。", "audience_poll": [12, 66, 10, 12], "difficulty_components": {"retrieval_effort": 3, "reasoning_steps": 2, "distractor_similarity": 2, "cross_reference_need": 2}, "difficulty_score": 9}, {"question": "石野理子がメンバーの印象を語った際、「陽」のイメージを持つメンバーとして挙げた組み合わせはどれ？", "choices": ["石野理子とツミキ", "石野理子とすりぃ", "やまもとひかるとすりぃ", "やまもとひかるとツミキ"], "correct_index": 2, "explanation": "石野理子は、陽のイメージを持つメンバーとしてベースのやまもとひかるとギターのすりぃを挙げ、石野自身とツミキを少し陰や憂いのあるイメージと語っている。", "source_basis": "Aoooのはじまりを石野理子に聞く - Flying Postman Press / https://flying-postman.com/new_article/2024110612085/", "hint": "ムードメーカーとして現場を明るくしている2人、という文脈です。", "phone_a_friend": "友人「陽チームは、ひかるさんとすりぃさん！ 現場を明るくするムードメーカー側です。石野さんとツミキさんは少し陰、憂いのほう。太陽と月が2対2で並ぶ感じ。Bですね。Aooo、気象配置までバンドです！」", "phone_persona": "心理テスト好きの同僚・玲奈さん。メンバー評の陰陽に妙に詳しい。", "phone_style": "対比整理型。陽／陰の2軸で即判断。", "audience_reaction": "「ひかるさんとすりぃさん、わかる！」という共感のざわめき。", "host_comment": "キャラクター問題もクリア。バンドの明るさ担当、見えました。", "audience_poll": [15, 14, 58, 13], "difficulty_components": {"retrieval_effort": 3, "reasoning_steps": 2, "distractor_similarity": 3, "cross_reference_need": 2}, "difficulty_score": 10}, {"question": "ベース・マガジンのインタビューで、やまもとひかるが語った「3人がプレイヤーに徹する」意図に最も近いものはどれ？", "choices": ["ボーカル曲を作らずインストバンドにする予定だったため", "Aoooではメンバー全員が作詞作曲を禁止されていたため", "ライブでクリックを使わないため、楽器担当を固定しないと成立しなかったため", "全員が個人活動では歌っているが、もともと楽器に特化した人たちなので、Aoooではプレイに専念する場にしたかった"], "correct_index": 3, "explanation": "やまもとひかるは、個人活動ではそれぞれが歌っている一方で、もともと楽器に特化した人たちだからこそ、Aoooではプレイに専念する場にしたほうが活動の棲み分けになると語っている。", "source_basis": "“バンドマン＝やまもとひかる（Aooo）”が語るベーシストとしての深化 | ベース・マガジン / https://bassmagazine.jp/player/interview-aooo202411/", "hint": "“歌えるけれど、Aoooではあえて楽器に専念”という発想です。", "phone_a_friend": "友人「ここ、地味に難しいです。みんな個人活動では歌える。でも本質的に楽器に特化した人たちだから、Aoooではプレイヤーに徹するのが面白い、棲み分けにもなる。インスト化でも作詞作曲禁止でもありません。Aです。歌える人たちがあえて鳴らす、これが強い！」", "phone_persona": "ベーシスト専門誌を定期購読する後輩・カイト。低音目線の証言を覚えている。", "phone_style": "引用要約型。インタビューの意図を噛み砕く。", "audience_reaction": "玄人っぽい問題に客席がうなる。ベース側の席が誇らしげに拍手。", "host_comment": "“歌えるからこそ弾く”。Aoooの贅沢な矛盾です。", "audience_poll": [11, 15, 13, 61], "difficulty_components": {"retrieval_effort": 3, "reasoning_steps": 3, "distractor_similarity": 2, "cross_reference_need": 3}, "difficulty_score": 11}, {"question": "デモ音源CD「Demooo」の収録曲とクレジットに関する説明として【誤っているもの】はどれ？", "choices": ["「青い煙」は作詞・作曲：ツミキ", "「アパシー」は作詞：石野理子、作曲：Aooo", "「イエロートイ」は作詞・作曲：ツミキ", "「リピート」は作詞・作曲：すりぃ"], "correct_index": 0, "explanation": "「Demooo」の「青い煙」は、作詞が石野理子、作曲がやまもとひかる。ツミキの作詞・作曲は「イエロートイ」である。", "source_basis": "Aooo Demo CD「Demooo」全曲トレーラー / https://www.youtube.com/watch?v=fTIAGiIjc0U；Aooo公式XのDemooo告知 / https://x.com/Aooo_band/status/1753330357372641657", "hint": "「青い煙」は石野理子×やまもとひかるの組み合わせです。", "phone_a_friend": "友人「否定問題です！ アパシーは石野詞・Aooo曲、イエロートイはツミキ、リピートはすりぃ。青い煙だけは石野詞・やまもと曲。だから“青い煙＝ツミキ作詞作曲”が違います。D！ ここで煙に巻かれたら、電話越しに消火器持って走ります！」", "phone_persona": "会場限定CDを大事に保管する友人・ナオ。クレジットの暗記がほぼ家宝。", "phone_style": "クレジット照合型。1曲ずつ検品する。", "audience_reaction": "難問にどよめき。会場限定CD勢が小さくガッツポーズ。", "host_comment": "煙に巻かれず正解。クレジット勝負、制しました。", "audience_poll": [45, 17, 20, 18], "difficulty_components": {"retrieval_effort": 4, "reasoning_steps": 3, "distractor_similarity": 4, "cross_reference_need": 3}, "difficulty_score": 14}, {"question": "1stアルバム「Aooo」から、2024年9月17日に先行配信された5曲の組み合わせとして正しいものはどれ？", "choices": ["サラダボウル、魔法はスパイス、BAQN、フラジャイル・ナイト、スターサイン", "REZO、ポラリス、Yankeee、Geeek、CRAZZZY", "アパシー、エイプリル、ユメユキ、CALL、DAYS!", "サラダボウル、イエロートイ、アパシー、青い煙、リピート"], "correct_index": 3, "explanation": "1stアルバムから先行配信されたのは、すりぃ作詞作曲のリード曲「サラダボウル」に、「Demooo」収録の「イエロートイ」「アパシー」「青い煙」「リピート」を加えた5曲。", "source_basis": "【ライブレポート】Aooo、初のワンマンライブで1stアルバムのリリースとメジャーデビューを発表 – THE FIRST TIMES / https://www.thefirsttimes.jp/report/0000485820/", "hint": "リード曲「サラダボウル」と、Demooo由来の4曲の組み合わせです。", "phone_a_friend": "友人「これは時系列の罠です。FooocusやRooomの曲を混ぜた選択肢は未来から来た刺客。先行配信はサラダボウル＋Demoooの4曲、つまりイエロートイ、アパシー、青い煙、リピート。Aです。未来曲に連れて行かれないでください！」", "phone_persona": "配信開始日に夜更かししたファン・ミツルさん。0時リリースに強い。", "phone_style": "時系列防衛型。後年曲を弾いて正解に寄せる。", "audience_reaction": "「Rooom曲が混ざってる！」と気づいた観客から拍手。", "host_comment": "時系列の地雷を回避。ここから賞金も跳ねます。", "audience_poll": [18, 16, 9, 57], "difficulty_components": {"retrieval_effort": 4, "reasoning_steps": 3, "distractor_similarity": 4, "cross_reference_need": 3}, "difficulty_score": 14}, {"question": "初ワンマン「OneOneOne」の本編後、アンコールで披露され、1stアルバム発表後の締めくくりになった曲はどれ？", "choices": ["アパシー", "トウキョウ・シャンディ・ランデヴ", "サラダボウル", "イエロートイ"], "correct_index": 2, "explanation": "THE FIRST TIMESのライブレポートでは、アンコールで1stアルバムの発売とツアー開催を発表した後、ラストにアルバムから新曲「サラダボウル」を披露したと記録されている。", "source_basis": "【ライブレポート】Aooo、初のワンマンライブで1stアルバムのリリースとメジャーデビューを発表 – THE FIRST TIMES / https://www.thefirsttimes.jp/report/0000485820/", "hint": "本編1曲目は「アパシー」。発表後の最後は、リード曲側です。", "phone_a_friend": "友人「OneOneOneのラスト、発表のあとに鳴ったのはサラダボウル！ アパシーは本編の開幕側です。締めにサラダ、健康的すぎるアンコールですが、ロックの栄養は満点。Bでお願いします。ここで野菜不足になるわけにはいきません！」", "phone_persona": "ライブレポを何度も読んだ友人・椎名さん。セットリストの順番に強い。", "phone_style": "セットリスト型。開幕と締めを対比する。", "audience_reaction": "アンコールの記憶が蘇り、客席が温かい拍手に包まれる。", "host_comment": "サラダボウルで締めるワンマン。栄養バランスも賞金も良好です。", "audience_poll": [21, 12, 55, 12], "difficulty_components": {"retrieval_effort": 4, "reasoning_steps": 3, "distractor_similarity": 3, "cross_reference_need": 3}, "difficulty_score": 13}, {"question": "1st EP「Fooocus」の収録内容について【誤っているもの】はどれ？", "choices": ["全4曲が収録され、メンバー全員が作詞作曲を行った作品と案内された", "「魔法はスパイス」は作詞・作曲：すりぃ", "「フラジャイル・ナイト」は作詞・作曲：すりぃ", "「BAQN」は作詞・作曲：ツミキ"], "correct_index": 2, "explanation": "「フラジャイル・ナイト」は作詞：石野理子、作曲：やまもとひかる。作詞・作曲がすりぃなのは「魔法はスパイス」である。", "source_basis": "4/16(水)に1st EP「Fooocus」発売決定！ | Aooo | ソニーミュージックオフィシャルサイト / https://www.sonymusic.co.jp/artist/Aooo/info/571968", "hint": "「フラジャイル・ナイト」は石野理子×やまもとひかるの曲です。", "phone_a_friend": "友人「否定問題です！ Fooocusは全4曲で、魔法はスパイスはすりぃさん、BAQNはツミキさん。フラジャイル・ナイトは石野さん作詞、ひかるさん作曲。だから“フラジャイル＝すりぃ作詞作曲”がアウト。Dです。タイトル通りこわれやすい選択肢でした！」", "phone_persona": "EPの帯コメントまで読む友人・あやめさん。収録曲のクレジット厨。", "phone_style": "誤記発見型。似たクレジットを見比べる。", "audience_reaction": "「また否定！」と会場が身構え、正解後に大きな拍手。", "host_comment": "フラジャイルな罠を踏まずに通過。お見事です。", "audience_poll": [18, 17, 46, 19], "difficulty_components": {"retrieval_effort": 4, "reasoning_steps": 3, "distractor_similarity": 4, "cross_reference_need": 3}, "difficulty_score": 14}, {"question": "「フラジャイル・ナイト」について、Sony Music公式の紹介として正しいものはどれ？", "choices": ["石野理子が作詞、やまもとひかるが作曲した、春の空気をまとった切なさが漂うラブソング", "ツミキが作詞作曲した、黒電話のイントロが特徴のコール＆レスポンス曲", "すりぃが作詞作曲した、タオルを回すために作られたライブ曲", "4人全員が作詞作曲し、東京ガーデンシアターで初披露された節目の曲"], "correct_index": 0, "explanation": "Sony Music公式は「フラジャイル・ナイト」を、石野理子作詞、やまもとひかる作曲の楽曲で、春の空気をまとった切なさが漂うラブソングと紹介している。", "source_basis": "4/16(水)に1st EP「Fooocus」発売決定！ | Aooo | ソニーミュージックオフィシャルサイト / https://www.sonymusic.co.jp/artist/Aooo/info/571968", "hint": "“春の空気”と“石野詞・ひかる曲”が鍵です。", "phone_a_friend": "友人「これは情景で覚えましょう。春、切なさ、ラブソング。作詞は石野さん、作曲はひかるさん。黒電話はCALL、タオルはブルーライド、全員作詞作曲はスターサイン方向。つまりAです。春風に乗って、選択肢が一枚だけ正解の匂いを出してます！」", "phone_persona": "季節の歌詞に敏感な友人・沙羅さん。春曲センサーが鋭い。", "phone_style": "連想分類型。別曲エピソードを切り分ける。", "audience_reaction": "客席が「ああ、CALLじゃないのね」と納得して拍手。", "host_comment": "季節感まで含めた正解。春の夜風が吹きました。", "audience_poll": [52, 17, 14, 17], "difficulty_components": {"retrieval_effort": 4, "reasoning_steps": 3, "distractor_similarity": 4, "cross_reference_need": 4}, "difficulty_score": 15}, {"question": "2ndアルバム「Rooom」の公式収録曲順で、10曲目に置かれている曲はどれ？", "choices": ["クエスチョン", "CALL", "Portrait", "魔法はスパイス"], "correct_index": 0, "explanation": "Sony Music公式の「Rooom」収録曲リストでは、08「CALL」、09「CRAZZZY」、10「クエスチョン」、11「Portrait」、12「魔法はスパイス」、13「スターサイン」の順で掲載されている。", "source_basis": "2nd Album「Rooom」収録曲を公開！ | Aooo | ソニーミュージックオフィシャルサイト / https://www.sonymusic.co.jp/artist/Aooo/info/583664", "hint": "終盤の並びは CALL → CRAZZZY → クエスチョン → Portrait です。", "phone_a_friend": "友人「曲順クイズ！ Rooomの後半、CALLが8、CRAZZZYが9、クエスチョンが10、Portraitが11。だから10曲目はクエスチョン。Bです。ここで“クエスチョン”を答えるの、クイズ番組としてメタすぎますが、正解は正解です！」", "phone_persona": "アルバムを曲順で聴く主義の友人・周平さん。シャッフル再生を信じない。", "phone_style": "曲順暗記型。前後の並びで固定する。", "audience_reaction": "タイトルがタイトルだけに、会場が軽く笑ってから拍手。", "host_comment": "クエスチョンの答えがクエスチョン。クイズの神様、仕事してます。", "audience_poll": [51, 17, 18, 14], "difficulty_components": {"retrieval_effort": 5, "reasoning_steps": 3, "distractor_similarity": 4, "cross_reference_need": 4}, "difficulty_score": 16}, {"question": "Billboard JAPANのインタビューで、やまもとひかるが2ndアルバム名「Rooom」の由来として語った内容に最も近いものはどれ？", "choices": ["録音した部屋番号が3つのoを含んでいたから", "楽曲の成り立ちやラインナップがプレイルーム＝遊び場のようで、Aoooは遊ぶように音楽をやっているから", "メンバー4人の自宅の部屋を順番につないで制作したから", "初ライブ会場Shibuya eggmanの楽屋名から取ったから"], "correct_index": 1, "explanation": "やまもとひかるは、1曲1曲の成り立ちやラインナップがプレイルーム＝遊び場のようだと感じ、Aoooは遊ぶように音楽をやっていることから「Rooom」というタイトルをつけたと語っている。", "source_basis": "＜インタビュー＞Aooo 2ndアルバム「Rooom」へ至る軌跡 | Billboard JAPAN / https://www.billboard-japan.com/special/detail/5307", "hint": "“Room”ではなく“Rooom”。遊び場、プレイルームの連想が鍵です。", "phone_a_friend": "友人「Rooomの“部屋”はただの部屋番号ではありません。ひかるさんが、曲たちの集まりをプレイルーム、遊び場みたいだと言ったんです。Aoooは遊ぶように音楽をやっている。だからB。自宅4部屋ツアーではありません、でも見たい！」", "phone_persona": "タイトル考察が趣味のデザイナー・若月さん。余分なoに意味を見つけがち。", "phone_style": "比喩読解型。タイトルの背景を解く。", "audience_reaction": "「プレイルームか！」と会場がざわめき、じわっと拍手。", "host_comment": "タイトルの部屋に入りました。中はかなり楽しそうです。", "audience_poll": [13, 55, 19, 13], "difficulty_components": {"retrieval_effort": 5, "reasoning_steps": 4, "distractor_similarity": 4, "cross_reference_need": 4}, "difficulty_score": 17}, {"question": "「スターサイン」の制作手順に関する説明として【誤っているもの】はどれ？", "choices": ["最初に石野理子がサビを書き、それを軸に他メンバーがブロックごとに書いた", "ブロックの割り振りはツアーの打ち上げでじゃんけんして決めた", "1Aをやまもとひかる、1A’をすりぃ、1Bをツミキが担当した", "最初にツミキが全曲を書き上げ、ほかの3人は歌詞を変更しなかった"], "correct_index": 3, "explanation": "「スターサイン」は石野理子がサビを書き、それを軸に3人がブロックごとに同時進行で書いた。割り振りはじゃんけんで、1A＝やまもと、1A’＝すりぃ、1B＝ツミキ。ツミキが全曲を単独で書き上げたわけではない。", "source_basis": "＜インタビュー＞Aooo 2ndアルバム「Rooom」へ至る軌跡 | Billboard JAPAN / https://www.billboard-japan.com/special/detail/5307", "hint": "この曲は4人で作詞作曲した節目の曲。単独制作ではありません。", "phone_a_friend": "友人「否定問題、しかもスターサイン！ 石野さんのサビが軸、割り振りは打ち上げじゃんけん、1Aひかるさん、1A’すりぃさん、1Bツミキさん。だから“ツミキ単独で全曲”が誤りです。D！ 星座は星ひとつじゃ作れません、4人でつないでこそです！」", "phone_persona": "打ち上げのじゃんけん話が好きな友人・北斗さん。星座名にも反応が早い。", "phone_style": "共同制作確認型。4人参加の構造から誤りを見抜く。", "audience_reaction": "会場が「星座は星ひとつじゃない」に反応して拍手。", "host_comment": "スターサインの共同制作、きれいに結べました。", "audience_poll": [16, 19, 20, 45], "difficulty_components": {"retrieval_effort": 5, "reasoning_steps": 4, "distractor_similarity": 5, "cross_reference_need": 4}, "difficulty_score": 18}, {"question": "Billboard JAPANの「CALL」制作エピソードとして正しいものはどれ？", "choices": ["「BOWWOW」ツアーの犬の鳴き声から、全員でタオル曲として制作した", "石野理子の映画鑑賞ノートをもとに、すりぃが全パートを弾き語りで録った", "「RINGRING」ツアーで披露したいという発想から、ツミキの個人スタジオでやまもとひかると話し、黒電話の感じをイントロのリフにしようとして生まれた", "東京ガーデンシアター終演後、観客の拍手だけをサンプリングして作ったインスト曲だった"], "correct_index": 2, "explanation": "ツミキは「CALL」について、「RINGRING」ツアーで披露したいところから作り始め、サビのコール＆レスポンスも想定しつつ、個人スタジオでやまもとひかると電話の動画を見て黒電話の感じをイントロのリフにしようと話したと語っている。", "source_basis": "＜インタビュー＞Aooo 2ndアルバム「Rooom」へ至る軌跡 | Billboard JAPAN / https://www.billboard-japan.com/special/detail/5307", "hint": "RINGRING、電話、黒電話イントロ。この3点セットで考えます。", "phone_a_friend": "友人「CALLは電話です、黒電話です、RINGRINGです！ ツミキさんの個人スタジオでひかるさんと電話動画を見て、“黒電話っぽいリフ”をイントロにした流れ。Aです。観客の拍手サンプリングもロマンありますが、今回は電話線をたぐってください！」", "phone_persona": "昭和家電好きの音楽仲間・森田さん。黒電話という単語で急に元気になる。", "phone_style": "キーワード連結型。RINGRINGからCALLへつなぐ。", "audience_reaction": "黒電話のイメージに会場が笑い、イントロが脳内再生されるような拍手。", "host_comment": "電話線、つながりました。もしもし、正解です。", "audience_poll": [17, 15, 54, 14], "difficulty_components": {"retrieval_effort": 5, "reasoning_steps": 4, "distractor_similarity": 5, "cross_reference_need": 4}, "difficulty_score": 18}, {"question": "Aooo「DAYS!」に関する公式情報として正しいものはどれ？", "choices": ["アニメ「グロウアップショウ ～ひまわりのサーカス団～」のエンディングテーマで、作詞・作曲はツミキ、編曲はAooo", "アニメ「ウィッチウォッチ」のオープニングテーマで、作詞・作曲はすりぃ、編曲はNOMELON NOLEMON", "Aooo初のインストゥルメンタル曲で、主題歌タイアップはない", "2024年の「Demooo」に収録済みで、作詞は石野理子、作曲はやまもとひかる"], "correct_index": 0, "explanation": "「DAYS!」はオリジナルTVアニメ「グロウアップショウ ～ひまわりのサーカス団～」のエンディングテーマ。公式情報では、作詞・作曲はツミキ、編曲はAoooとされている。", "source_basis": "新曲「DAYS!」がオリジナルTVアニメ「グロウアップショウ」EDテーマに決定！ | Aooo | ソニーミュージックオフィシャルサイト / https://www.sonymusic.co.jp/artist/Aooo/info/584209；主題歌情報 解禁！ - NEWS | アニメ「グロウアップショウ」公式サイト / https://growupshow.com/news/?id=70610", "hint": "OPではなくED。作詞・作曲はツミキ、編曲はAoooです。", "phone_a_friend": "友人「最新寄りです！ DAYS!はグロウアップショウのED。作詞作曲はツミキさん、編曲はAooo。OPはNOMELON NOLEMONのユラリユレルです。Aで行きましょう。DAYS!なのに夜24時開始のアニメ、そこもなかなかロックです！」", "phone_persona": "アニメ主題歌も追う友人・柚木さん。OP/EDの取り違えに厳しい。", "phone_style": "最新情報照合型。主題歌・担当・編曲を一気に確認する。", "audience_reaction": "最新情報に客席が前のめり。正解後に「おおー」と拍手。", "host_comment": "最新タイアップ問題を突破。日付感覚も冴えています。", "audience_poll": [58, 18, 11, 13], "difficulty_components": {"retrieval_effort": 5, "reasoning_steps": 4, "distractor_similarity": 4, "cross_reference_need": 5}, "difficulty_score": 18}, {"question": "2026年7月3日発表のAooo「DAYS!」シングル詳細として正しいものはどれ？", "choices": ["CDには「DAYS!」と「ユラリユレル (Aooo ver.)」が収録され、購入者応募のNOMELON NOLEMON × Aoooスペシャルイベントが案内された", "CDには「スターサイン」と「サラダボウル (NOMELON NOLEMON ver.)」だけが収録され、イベント応募券は封入されない", "表題曲は「CALL」で、Blu-rayには「BOWWOW」ツアー全編が収録される", "先行配信は2026年6月3日で、CD発売は行われない配信限定シングルだった"], "correct_index": 0, "explanation": "2026年7月3日の公式告知では、Aooo「DAYS!」に「ユラリユレル (Aooo ver.)」も収録されること、9月16日開催のNOMELON NOLEMON × Aoooスペシャルイベントの応募券が封入されることが案内されている。", "source_basis": "NOMELON NOLEMONとの対バンイベント開催決定！ | Aooo | ソニーミュージックオフィシャルサイト / https://www.sonymusic.co.jp/artist/Aooo/info/584820", "hint": "相互カバーがポイント。「DAYS!」側には「ユラリユレル (Aooo ver.)」が入ります。", "phone_a_friend": "友人「ここは超細かい！ DAYS!のCDにはDAYS!と、NOMELON NOLEMON側OPのカバー“ユラリユレル (Aooo ver.)”。さらに購入者向けのスペシャルイベント応募券。Aです。相互カバー、イベント、9月16日。この3つがそろったら勝ちです！」", "phone_persona": "リリース告知を即スクショする友人・トモ。特典と応募券の鬼。", "phone_style": "詳細照合型。収録曲とイベント条件を同時に確認する。", "audience_reaction": "客席が「細かっ！」とどよめき、正解で大きな拍手。", "host_comment": "告知の小さな文字まで読んでいる者の勝利です。", "audience_poll": [50, 20, 16, 14], "difficulty_components": {"retrieval_effort": 5, "reasoning_steps": 5, "distractor_similarity": 5, "cross_reference_need": 5}, "difficulty_score": 20}, {"question": "2026年6月時点のAooo公式プロフィール的情報を横断した説明として、正しいものだけをすべて含む組み合わせはどれ？", "choices": ["「Rooom」は2025年4月16日発売、「DAYS!」は「ウィッチウォッチ」OP、武道館公演は2024年9月16日に開催済み", "「Rooom」は2026年6月3日発売、「DAYS!」は「グロウアップショウ」ED、さらに2026年11月22日に日本武道館ワンマン「Budoookan」が予定されている", "「Rooom」は全4曲EP、「DAYS!」はNOMELON NOLEMON名義、Aoooの海外単独公演はまだ発表されていない", "「Rooom」は1stアルバム、「DAYS!」は「Demooo」収録曲、武道館公演名は「BOWWOW」"], "correct_index": 1, "explanation": "「Rooom」は2026年6月3日リリースの2ndアルバム。「DAYS!」は「グロウアップショウ」のエンディングテーマで、アニメ公式プロフィールには2026年11月22日の日本武道館ワンマン「Budoookan」開催も記載されている。", "source_basis": "2nd Album「Rooom」収録曲を公開！ | Aooo | ソニーミュージックオフィシャルサイト / https://www.sonymusic.co.jp/artist/Aooo/info/583664；主題歌情報 解禁！ - NEWS | アニメ「グロウアップショウ」公式サイト / https://growupshow.com/news/?id=70610；新曲「DAYS!」がオリジナルTVアニメ「グロウアップショウ」EDテーマに決定！ | Aooo | ソニーミュージックオフィシャルサイト / https://www.sonymusic.co.jp/artist/Aooo/info/584209", "hint": "2ndアルバム、最新アニメED、武道館予定を横断する総まとめです。", "phone_a_friend": "友人「最終問題っぽい総合戦です！ Rooomは2026年6月3日の2ndアルバム。DAYS!はグロウアップショウのED。そしてプロフィールには11月22日、日本武道館Budoookan。全部そろっているのはAだけ。ほかは時系列がサラダボウルどころかミキサー状態です！」", "phone_persona": "全情報を年表化するラスボス友人・小野寺さん。Excelでバンドを追うタイプ。", "phone_style": "横断総合型。リリース、タイアップ、ライブ予定を一気に照合する。", "audience_reaction": "会場が固唾をのむ。正解の瞬間、拍手とどよめきが一気に爆発する。", "host_comment": "最終問題突破。Aoooの部屋を全部開けて、ミリオネア到達です。", "audience_poll": [22, 47, 16, 15], "difficulty_components": {"retrieval_effort": 5, "reasoning_steps": 5, "distractor_similarity": 5, "cross_reference_need": 5}, "difficulty_score": 20}]};
+      const letters = ['A', 'B', 'C', 'D'];
+      const questions = quizData.questions || [];
+      const prizeLadder = (quizData.meta && quizData.meta.prize_ladder) || [];
+      const difficultyMax = questions.reduce((acc, question) => {
+        if (!question) return acc;
+        const score = question.difficulty_score;
+        return typeof score === 'number' && Number.isFinite(score) ? Math.max(acc, score) : acc;
+      }, 0);
+      const currencySymbol =
+        quizData.meta && typeof quizData.meta.currency_symbol === 'string' && quizData.meta.currency_symbol.trim()
+          ? quizData.meta.currency_symbol.trim()
+          : '¥';
+      const currencyPosition =
+        quizData.meta && quizData.meta.currency_position === 'suffix' ? 'suffix' : 'prefix';
+
+    let currentIndex = 0;
+    let feedback = null;
+    let gameOver = false;
+    let won = false;
+    let usedHints = [];
+    let hiddenBy5050 = [];
+    let celebrationTimers = [];
+    let lastSelectedIndex = null;
+    let phoneTimerId = null;
+    let phoneSecondsLeft = 0;
+
+    const metaEl = document.getElementById('meta');
+    const sourceDrawerEl = document.getElementById('sourceDrawer');
+    const questionTitleEl = document.getElementById('questionTitle');
+    const questionBodyEl = document.getElementById('questionBody');
+    const choicesEl = document.getElementById('choices');
+    const hintOutputEl = document.getElementById('hintOutput');
+    const feedbackEl = document.getElementById('feedback');
+    const nextBtn = document.getElementById('nextBtn');
+    const restartBtn = document.getElementById('restartBtn');
+    const statusEl = document.getElementById('status');
+    const ladderEl = document.getElementById('ladder');
+    const hint5050Btn = document.getElementById('hint5050Btn');
+    const hintPhoneBtn = document.getElementById('hintPhoneBtn');
+    const hintAudienceBtn = document.getElementById('hintAudienceBtn');
+    const coinLayerEl = document.getElementById('coinLayer');
+    const balloonLayerEl = document.getElementById('balloonLayer');
+
+    function clamp(value, min, max) {
+      return Math.min(max, Math.max(min, value));
+    }
+
+    function lerp(a, b, t) {
+      return a + (b - a) * t;
+    }
+
+    function difficulty01(question, index) {
+      if (question && typeof question.difficulty_score === 'number' && Number.isFinite(question.difficulty_score) && difficultyMax > 0) {
+        return clamp(question.difficulty_score / difficultyMax, 0, 1);
+      }
+      const denom = Math.max(1, questions.length - 1);
+      return clamp(index / denom, 0, 1);
+    }
+
+    function normalizeToHundred(values) {
+      const safe = values.map(value => (typeof value === 'number' && Number.isFinite(value) ? Math.max(0, value) : 0));
+      const floored = safe.map(value => Math.floor(value));
+      let sum = floored.reduce((acc, value) => acc + value, 0);
+      const fractions = safe.map((value, index) => ({ index, frac: value - floored[index] }));
+      fractions.sort((a, b) => b.frac - a.frac);
+      let remaining = 100 - sum;
+      let cursor = 0;
+      while (remaining > 0 && cursor < fractions.length) {
+        floored[fractions[cursor].index] += 1;
+        remaining -= 1;
+        cursor += 1;
+        if (cursor >= fractions.length) cursor = 0;
+      }
+      while (remaining < 0) {
+        const idx = floored.findIndex(value => value > 0);
+        if (idx === -1) break;
+        floored[idx] -= 1;
+        remaining += 1;
+      }
+      sum = floored.reduce((acc, value) => acc + value, 0);
+      if (sum !== 100) {
+        const diff = 100 - sum;
+        floored[0] = Math.max(0, floored[0] + diff);
+      }
+      return floored;
+    }
+
+    function generateAudiencePoll(question) {
+      const d01 = difficulty01(question, currentIndex);
+      const available = [0, 1, 2, 3].filter(index => !hiddenBy5050.includes(index));
+
+      let basePoll = null;
+      if (question && Array.isArray(question.audience_poll) && question.audience_poll.length === 4) {
+        const normalized = question.audience_poll.map(value => (typeof value === 'number' && Number.isFinite(value) ? value : 0));
+        const sum = normalized.reduce((acc, value) => acc + value, 0);
+        if (sum > 0) {
+          basePoll = normalized.map(value => (value / sum) * 100);
+        }
+      }
+
+      if (!basePoll) {
+        basePoll = [0, 0, 0, 0];
+        const correctBase = lerp(74, 34, d01);
+        const remainder = 100 - correctBase;
+        basePoll[question.correct_index] = correctBase;
+        const wrongIndexes = [0, 1, 2, 3].filter(index => index !== question.correct_index);
+        const splits = d01 < 0.3 ? [0.58, 0.27, 0.15] : d01 < 0.7 ? [0.42, 0.33, 0.25] : [0.36, 0.34, 0.30];
+        wrongIndexes.forEach((idx, splitIndex) => {
+          basePoll[idx] = remainder * splits[splitIndex];
+        });
+      }
+
+      const alpha = lerp(1.32, 0.66, d01);
+      let weights = basePoll.map(value => Math.max(0.0001, value / 100));
+      weights = weights.map((weight, index) => (hiddenBy5050.includes(index) ? 0 : Math.pow(weight, alpha)));
+      const totalWeight = weights.reduce((acc, value) => acc + value, 0) || 1;
+      let poll = weights.map(weight => (weight / totalWeight) * 100);
+
+      const wrongChance = clamp((d01 - 0.78) / 0.22, 0, 1) * 0.42;
+      if (available.length >= 2 && Math.random() < wrongChance) {
+        const wrongIndexes = available.filter(index => index !== question.correct_index);
+        const wrongIndex = wrongIndexes[Math.floor(Math.random() * wrongIndexes.length)];
+        const correctIndex = question.correct_index;
+        const correctValue = poll[correctIndex];
+        const wrongValue = poll[wrongIndex];
+        if (correctValue > wrongValue) {
+          const boostedWrong = (correctValue * 0.82) + (wrongValue * 0.18);
+          const loweredCorrect = (correctValue + wrongValue) - boostedWrong;
+          poll[wrongIndex] = boostedWrong;
+          poll[correctIndex] = Math.max(0, loweredCorrect);
+        }
+      }
+
+      poll = normalizeToHundred(poll);
+      hiddenBy5050.forEach(index => {
+        poll[index] = 0;
+      });
+      const sum = poll.reduce((acc, value) => acc + value, 0);
+      if (sum !== 100) {
+        const availableIndexes = [0, 1, 2, 3].filter(index => !hiddenBy5050.includes(index));
+        if (availableIndexes.length) {
+          poll[availableIndexes[0]] = Math.max(0, poll[availableIndexes[0]] + (100 - sum));
+        }
+      }
+      return poll;
+    }
+
+    function audienceComment(poll) {
+      const available = [0, 1, 2, 3].filter(index => !hiddenBy5050.includes(index));
+      const ranked = available.slice().sort((a, b) => poll[b] - poll[a]);
+      const top = ranked[0];
+      const second = ranked[1];
+      const topValue = poll[top];
+      const secondValue = typeof second === 'number' ? poll[second] : 0;
+      const gap = topValue - secondValue;
+      if (available.length === 1) return '会場も選択肢が絞られています。';
+      if (topValue >= 65 && gap >= 20) return `会場はほぼ「${letters[top]}」で固まっています。`;
+      if (topValue >= 45 && gap >= 8) return `「${letters[top]}」優勢ですが、「${letters[second]}」も追っています。`;
+      if (topValue >= 40) return '会場もかなり割れています…（僅差です）';
+      return '会場は大混戦です…（ほぼ横並び）';
+    }
+
+    function audienceReaction(question, poll) {
+      if (question && typeof question.audience_reaction === 'string' && question.audience_reaction.trim()) {
+        return question.audience_reaction.trim();
+      }
+      const sorted = poll.slice().sort((a, b) => b - a);
+      const gap = sorted[0] - sorted[1];
+      if (sorted[0] >= 70) return pickOne(['集計が出た瞬間、会場から大きなどよめきと拍手が起こりました。', '客席のあちこちで「やっぱり！」という声が上がっています。', '会場は自信ありげ。結果を見て力強くうなずく人が目立ちます。']);
+      if (gap <= 5) return pickOne(['数字が出るたびに客席の空気が揺れています。完全に意見が割れました。', '会場から困ったような笑い声。隣同士で相談したくなる接戦です。', '結果を見た観客もざわざわ。誰も決め手を持っていないようです。']);
+      return pickOne(['優勢な選択肢に拍手が集まる一方、別の席から慎重なざわめきも聞こえます。', '会場は少し安心した様子ですが、まだ異論も残っているようです。', '客席には「それだ」という表情と「本当に？」という表情が入り混じっています。']);
+    }
+
+    function hostAudienceComment(question, poll) {
+      if (question && typeof question.host_comment === 'string' && question.host_comment.trim()) {
+        return question.host_comment.trim();
+      }
+      const top = poll.indexOf(Math.max(...poll));
+      const sorted = poll.slice().sort((a, b) => b - a);
+      const gap = sorted[0] - sorted[1];
+      if (gap <= 5) return pickOne(['司会者「これは悩ましい。会場もあなたと同じ顔をしています。」', '司会者「見事に割れました。最後に決めるのは、挑戦者のあなたです。」']);
+      if (sorted[0] >= 65) return pickOne([`司会者「会場はかなり強く${letters[top]}を推しています。信じますか？」`, `司会者「${letters[top]}に大きく傾きました。ただし、会場がいつも正しいとは限りません。」`]);
+      return pickOne([`司会者「${letters[top]}が一歩リード。とはいえ、決定打とまでは言えません。」`, '司会者「参考にはなります。しかし、この数字をどう読むかが勝負です。」']);
+    }
+
+    function pickOne(values) {
+      return values[Math.floor(Math.random() * values.length)];
+    }
+
+    function cssStringLiteral(value) {
+      const s = typeof value === 'string' ? value : '';
+      return '"' + s
+        .replace(/\\/g, '\\\\')
+        .replace(/"/g, '\"')
+        .replace(/\r/g, '')
+        .replace(/\n/g, '\\A ') + '"';
+    }
+
+    function shorten(text, maxLen) {
+      const s = typeof text === 'string' ? text.trim() : '';
+      if (!s) return '';
+      if (s.length <= maxLen) return s;
+      return s.slice(0, Math.max(0, maxLen - 1)).trimEnd() + '…';
+    }
+
+    function phonePersonaFor(question) {
+      if (question && typeof question.phone_persona === 'string' && question.phone_persona.trim()) {
+        return { label: question.phone_persona.trim(), name: question.phone_persona.trim() };
+      }
+      const source = [
+        question && question.question,
+        question && question.source_basis,
+        quizData && quizData.meta && quizData.meta.title,
+        quizData && quizData.meta && quizData.meta.project_title
+      ].filter(Boolean).join(' ');
+      const pools = [
+        { pattern: /英語|英文|語学|文法|単語|国語|文学|漢字/, values: ['英語教師のエミ先生', '言葉マニアの古書店主・栞さん', '同時通訳者のレオさん', '校正者の文さん'] },
+        { pattern: /歴史|戦国|江戸|古代|世界史|日本史|城|武将/, values: ['歴史研究家の時田先生', 'お城巡りが趣味の真壁さん', '古文書解読員の史子さん', '時代劇監修者の陣内さん'] },
+        { pattern: /科学|物理|化学|生物|宇宙|数学|天文|実験/, values: ['理科教師の星野先生', '町の発明家・ひらめき博士', '天文台職員のルナさん', '実験好きの白衣さん'] },
+        { pattern: /音楽|歌|曲|ライブ|コンサート|アルバム|楽器/, values: ['レコード店員の音羽さん', 'ライブ通いのリズムさん', '編曲家のハーモニー先生', '音楽ライターのメロディさん'] },
+        { pattern: /スポーツ|野球|サッカー|テニス|五輪|選手|試合/, values: ['スポーツ実況者の速水さん', 'データ分析好きのスコアさん', '元コーチの勝田さん', 'スタジアム通いの応援団長'] },
+        { pattern: /料理|食|レシピ|菓子|酒|野菜|グルメ/, values: ['料理研究家の味野先生', '商店街の八百屋さん', '食べ歩き王の満腹さん', '喫茶店マスターの香さん'] },
+        { pattern: /映画|ドラマ|漫画|アニメ|ゲーム|芸能|俳優/, values: ['映像評論家のシネマさん', 'サブカル店長のポップさん', '舞台スタッフの幕内さん', 'ゲーム博士のドットさん'] },
+        { pattern: /地理|旅行|国|都市|鉄道|駅|観光/, values: ['旅行添乗員の旅野さん', '地図マニアの方角さん', '鉄道好きのレールさん', '世界一周経験者の巡さん'] }
+      ];
+      const matched = pools.find(pool => pool.pattern.test(source));
+      const general = ['博識な図書館司書・しおりさん', '雑学王の豆田さん', '慎重派の親友・考太郎', '直感派のいとこ・ひらめきさん', 'クイズ研究会の部長'];
+      const label = pickOne(matched ? matched.values : general);
+      return { label, name: label };
+    }
+
+    function generatePhoneCall(question) {
+      const d01 = difficulty01(question, currentIndex);
+      const available = [0, 1, 2, 3].filter(index => !hiddenBy5050.includes(index));
+
+      const baseCorrect = lerp(0.92, 0.52, d01);
+      const choiceBonus = available.length === 2 ? 0.1 : available.length === 3 ? 0.06 : 0;
+      const pCorrect = clamp(baseCorrect + choiceBonus, 0.18, 0.96);
+      const pGivesFinal = clamp(lerp(0.98, 0.68, d01), 0.55, 0.98);
+
+      try {
+        if (typeof window !== 'undefined' && typeof window.millionairePhoneCallAI === 'function') {
+          const aiText = window.millionairePhoneCallAI({
+            question,
+            difficulty01: d01,
+            availableIndexes: available.slice(),
+            letters: letters.slice()
+          });
+          if (typeof aiText === 'string' && aiText.trim()) return aiText.trim();
+        }
+      } catch (e) {}
+
+      const persona = phonePersonaFor(question);
+      const friend = persona.name;
+      const lines = [];
+
+      const questionText = question && typeof question.question === 'string' ? question.question : '';
+      const categoryView =
+        /英語|英文|文法|単語|国語|文学/.test(questionText) ? '言葉の使われ方' :
+        /歴史|戦国|江戸|古代/.test(questionText) ? '時代背景と前後関係' :
+        /科学|物理|化学|生物|宇宙|数学/.test(questionText) ? '原理と条件' :
+        /歌詞|音楽|曲|ライブ|コンサート/.test(questionText) ? '音楽の流れと語感' :
+        /スポーツ|試合|選手/.test(questionText) ? '記録と試合展開' :
+        /料理|食|レシピ/.test(questionText) ? '材料と調理の筋道' :
+        'テーマ固有の文脈';
+
+      const availableLabels = available.map(index => `${letters[index]}「${shorten(question.choices[index], 12)}」`);
+      const correctIndex = question && typeof question.correct_index === 'number' ? question.correct_index : 0;
+      const wrongPool = available.filter(index => index !== correctIndex);
+      const wrongIndex = wrongPool.length ? wrongPool[Math.floor(Math.random() * wrongPool.length)] : correctIndex;
+      const easyMode = d01 < 0.3;
+      const leanIndex =
+        easyMode ? correctIndex :
+        (Math.random() < pCorrect ? correctIndex : wrongIndex);
+      const pairIndex = (leanIndex === correctIndex ? wrongIndex : correctIndex);
+      const pairIsValid = pairIndex !== null && pairIndex !== undefined && pairIndex !== leanIndex && available.includes(pairIndex);
+
+      lines.push(pickOne([
+        `もしもし、${friend}です。いま大丈夫？`,
+        `はい、${friend}です。クイズの電話だね？`,
+        `${friend}です！ 30秒しかないんだよね、急ごう。`,
+        `もしもし！ ${friend}、このテーマなら少し力になれるかも。`
+      ]));
+      const authoredPhone = question && typeof question.phone_a_friend === 'string' ? question.phone_a_friend.trim() : '';
+      if (authoredPhone && authoredPhone !== question.hint && Math.random() < 0.7) {
+        lines.push(shorten(authoredPhone, 90));
+      }
+
+      const hesitationPool = [
+        'うーん…',
+        'えっと…',
+        'ちょっと待って…',
+        'あれ…？',
+        'いや、待てよ…',
+        '一回落ち着く…',
+        '表面だけ読むと危ない気がする…',
+        'ここ、ひっかけの匂いする…',
+        '逆を選ばせに来てない？',
+        'うわ、記憶の引き出しが足りない…'
+      ];
+      const pushHesitations = (count) => {
+        const n = Math.max(0, Math.min(count, hesitationPool.length));
+        for (let i = 0; i < n; i += 1) {
+          const pick = hesitationPool.splice(Math.floor(Math.random() * hesitationPool.length), 1)[0];
+          if (pick) lines.push(pick);
+        }
+      };
+
+      const snapIntro = pickOne([
+        'これ、ズバッと言うね。',
+        'うん、これは即答できる。',
+        '大丈夫。ここは迷わない。'
+      ]);
+      const deepIntro = pickOne([
+        'うわ、これは細かいとこ突いてくるね…',
+        '待って、これ相当むずかしい。断言は危ない…',
+        'これは知識だけじゃなくて空気感の再現が要るやつ…'
+      ]);
+      const midIntro = pickOne([
+        '微妙だね…でも絞れる。',
+        '少し迷う。候補を並べるね。',
+        '一回、筋のいい順に見ていく。'
+      ]);
+
+      const stylesEasy = ['snap', 'snap', 'quick_elim'];
+      const stylesMid = ['eliminate', 'two_options', 'trap_guard', 'self_talk', 'compare'];
+      const stylesHard = ['deep_deduce', 'two_options', 'trap_guard', 'self_talk', 'compare', 'eliminate'];
+      const requestedStyle = question && typeof question.phone_style === 'string' ? question.phone_style : '';
+      const authoredStyle =
+        /即答/.test(requestedStyle) ? 'snap' :
+        /消去/.test(requestedStyle) ? 'eliminate' :
+        /二択/.test(requestedStyle) ? 'two_options' :
+        /迷走|独り言/.test(requestedStyle) ? 'self_talk' :
+        /ひらめき|直感/.test(requestedStyle) ? 'trap_guard' :
+        /比較/.test(requestedStyle) ? 'compare' :
+        /熟考|推理/.test(requestedStyle) ? 'deep_deduce' : '';
+      const style = authoredStyle || pickOne(easyMode ? stylesEasy : (d01 > 0.72 ? stylesHard : stylesMid));
+
+      if (style === 'snap') {
+        lines.push(snapIntro);
+        lines.push(`答えは「${letters[leanIndex]}」。`);
+        lines.push(pickOne([
+          '言い回しの自然さがいちばん合う。',
+          `${categoryView}として違和感が少ない方。`,
+          '他の選択肢は“それっぽさ”が強すぎる。'
+        ]));
+      } else if (style === 'quick_elim') {
+        lines.push(snapIntro);
+        if (availableLabels.length) {
+          lines.push(`候補は ${availableLabels.join('、')}。`);
+        }
+        lines.push(`消去法で残るのが「${letters[leanIndex]}」。`);
+        lines.push(pickOne([
+          '引っかけの匂いが薄い。',
+          '語感が一番まっすぐ。',
+          `${categoryView}として無理がない。`
+        ]));
+      } else if (style === 'two_options') {
+        lines.push(d01 > 0.7 ? deepIntro : midIntro);
+        if (pairIsValid) {
+          lines.push(`いま「${letters[leanIndex]}」と「${letters[pairIndex]}」の二択で迷ってる。`);
+          lines.push('どっちも筋が通るけど、最後の一歩が違うんだよね…。');
+          pushHesitations(Math.round(lerp(1, 4, d01)));
+          lines.push(`いったんは「${letters[leanIndex]}」寄り。`);
+        } else {
+          lines.push(midIntro);
+          lines.push(`いったん「${letters[leanIndex]}」寄りかな。`);
+        }
+      } else if (style === 'eliminate') {
+        lines.push(d01 > 0.7 ? deepIntro : midIntro);
+        if (availableLabels.length) {
+          lines.push(`まずは ${availableLabels.join('、')} を見比べる。`);
+        }
+        lines.push(pickOne([
+          `ここは${categoryView}の“自然さ”で切っていく。`,
+          '“知ってる情報”より、“その場で言いそうか”で切る。',
+          '過剰に説明っぽいのは外したい。'
+        ]));
+        pushHesitations(Math.round(lerp(0, 4, d01)));
+        lines.push(`残るのは「${letters[leanIndex]}」。`);
+      } else if (style === 'compare') {
+        lines.push(d01 > 0.7 ? deepIntro : midIntro);
+        lines.push(pickOne([
+          '選択肢の粒度を揃えて見てみる。',
+          'ここ、選択肢同士のニュアンス差で落とし穴作ってる。',
+          '言葉の温度感が合うかで見たい。'
+        ]));
+        if (pairIsValid) {
+          lines.push(`「${letters[leanIndex]}」は自然だけど、「${letters[pairIndex]}」も捨てがたい。`);
+        }
+        pushHesitations(Math.round(lerp(1, 4, d01)));
+        lines.push(`最終的には「${letters[leanIndex]}」に寄せる。`);
+      } else if (style === 'trap_guard') {
+        lines.push(d01 > 0.7 ? deepIntro : midIntro);
+        lines.push(pickOne([
+          'これ、わざと“それっぽい”の混ぜてるよね。',
+          '直感で選ぶと外すタイプの設問に見える。',
+          '強い言葉ほど罠になりがち。'
+        ]));
+        pushHesitations(Math.round(lerp(1, 4, d01)));
+        lines.push(`罠を避けるなら「${letters[leanIndex]}」が無難。`);
+      } else if (style === 'self_talk') {
+        lines.push(d01 > 0.7 ? deepIntro : midIntro);
+        lines.push(pickOne([
+          '最初の印象は…いや、違う。もう一回。',
+          '一瞬で決めたくなるけど、それが罠かもしれない。',
+          '分かった気がしたけど、根拠が薄い。整理する。'
+        ]));
+        pushHesitations(Math.round(lerp(1, 4, d01)));
+        lines.push(`いまのところ「${letters[leanIndex]}」が一番筋がいい。`);
+      } else if (style === 'deep_deduce') {
+        lines.push(deepIntro);
+        lines.push(pickOne([
+          `丸暗記というより、${categoryView}を再現できるかの勝負だね…`,
+          '知識勝負じゃなくて、“その場の運び”を思い出すタイプ…',
+          '情報量が多い問題ほど、結論は案外シンプルなところに落ちる…'
+        ]));
+        pushHesitations(Math.round(lerp(2, 5, d01)));
+        if (pairIsValid) {
+          lines.push(`最後に迷うのは「${letters[leanIndex]}」と「${letters[pairIndex]}」。片方は正しいはず。`);
+        }
+        lines.push(`押すなら「${letters[leanIndex]}」。`);
+      }
+
+      const dramaticBeats = [
+        'あっ、ちょっと待って！ 今、頭の中の資料室で司書さんが全力疾走してる！',
+        'いま家の猫が選択肢の上を歩いたけど、その答えは採用しないで！',
+        '記憶の扉が開きそう…開かない…いや、半開き！ そこから見ると答えが見える！',
+        '手元のメモをひっくり返したら買い物リストだった！ でも逆に頭が整理できた！',
+        'ここでBGMが盛り上がる場面だよね。私の心拍数だけはもう最終問題！',
+        '落ち着いて。深呼吸。吸って、吐いて…って、電話の残り時間まで吐き出しそう！',
+        `専門家として言うと、${categoryView}が鍵。友人として言うと、ここは腹をくくろう！`,
+        '今の直感と十秒前の直感が会議中。議長権限でそろそろ結論を出す！'
+      ];
+      const beatCount = d01 > 0.68 ? 3 : 2;
+      for (let beatIndex = 0; beatIndex < beatCount; beatIndex += 1) {
+        const beat = dramaticBeats.splice(Math.floor(Math.random() * dramaticBeats.length), 1)[0];
+        if (beat) lines.push(beat);
+      }
+
+      const alwaysFinal = easyMode;
+      if (alwaysFinal || Math.random() < pGivesFinal) {
+        const tail =
+          d01 > 0.82 ? '…怖いけど、筋で押す！' :
+          d01 > 0.62 ? '…自信は強くないけど、それで行って。' :
+          d01 > 0.4 ? 'それで大丈夫だと思う。' :
+          '行ける。';
+        if (!lines.some(line => line.includes(`答えは「${letters[leanIndex]}」`))) {
+          lines.push(`最終回答は「${letters[leanIndex]}」。${tail}`);
+        } else {
+          lines.push(tail);
+        }
+      } else {
+        lines.push(pickOne([
+          'ごめん、ここから先は断言できない…！',
+          'かなり絞ったけど、最後の一手が怖い…！',
+          '二択まで来たけど、決め打ちはできない…！'
+        ]));
+      }
+
+      if (d01 > 0.7) {
+        lines.push(pickOne([
+          '時間ないよね？ 今残ってる筋のいいほうで決めて！',
+          '迷ってる時間がない！ いま言った線で行って！',
+          '焦るけど、筋を信じて押して！'
+        ]));
+      }
+
+      const maxChars = 520;
+      const fullText = lines.join('\n');
+      if (fullText.length <= maxChars) {
+        return fullText;
+      }
+
+      const truncated = fullText.slice(0, maxChars).replace(/\s+$/g, '') + '…';
+      return truncated;
+    }
+
+    function currentQuestion() {
+      return questions[Math.min(currentIndex, Math.max(questions.length - 1, 0))];
+    }
+
+    function formatPrize(value) {
+      const formatted = new Intl.NumberFormat('ja-JP').format(value);
+      if (!currencySymbol) return formatted;
+      return currencyPosition === 'suffix'
+        ? `${formatted}${currencySymbol}`
+        : `${currencySymbol}${formatted}`;
+    }
+
+    function renderMeta() {
+      const path = quizData.meta && quizData.meta.folder_path ? `${quizData.meta.folder_path}` : '';
+      metaEl.textContent = path;
+      sourceDrawerEl.classList.toggle('hidden', !path);
+    }
+
+    function renderStatus() {
+      const clearedCount = feedback && feedback.correct ? currentIndex + 1 : currentIndex;
+      const prize = clearedCount > 0 ? prizeLadder[Math.min(clearedCount - 1, prizeLadder.length - 1)] : 0;
+      let message = '挑戦中です。';
+      if (gameOver) message = '不正解でした。';
+      if (won) message = '全問正解です。';
+      statusEl.innerHTML = `
+<div>現在: ${Math.min(currentIndex + 1, questions.length)} / ${questions.length}</div>
+<div>獲得賞金: ${formatPrize(prize || 0)}</div>
+<div>${message}</div>
+      `;
+    }
+
+    function renderLadder() {
+      ladderEl.innerHTML = '';
+      prizeLadder.slice().reverse().forEach((prize, reverseIndex) => {
+        const actualIndex = prizeLadder.length - reverseIndex - 1;
+        const item = document.createElement('div');
+        item.className = 'ladder-item' + (actualIndex === currentIndex ? ' active' : '');
+        item.textContent = `Q${String(actualIndex + 1).padStart(2, '0')}  ${formatPrize(prize)}`;
+        ladderEl.appendChild(item);
+      });
+    }
+
+    function renderQuestion() {
+      const question = currentQuestion();
+      if (!question) {
+        questionTitleEl.textContent = '問題がありません';
+        questionBodyEl.textContent = 'クイズデータを確認してください。';
+        choicesEl.innerHTML = '';
+        return;
+      }
+
+      questionTitleEl.textContent = `第${currentIndex + 1}問 / 賞金 ${formatPrize(prizeLadder[currentIndex] || 0)}`;
+      questionBodyEl.textContent = question.question;
+      choicesEl.innerHTML = '';
+
+      question.choices.forEach((choice, index) => {
+        const button = document.createElement('button');
+        button.className = 'choice';
+        button.disabled = Boolean(feedback) || gameOver || won || hiddenBy5050.includes(index);
+        button.innerHTML = `<span class="choice-label">${letters[index]}</span><span>${choice}</span>`;
+        button.onclick = () => answer(index);
+        if (feedback) {
+          if (!feedback.correct && index === question.correct_index) {
+            button.classList.add('final-correct');
+          }
+          if (index === lastSelectedIndex) {
+            if (feedback.correct) {
+              button.classList.add('blink-correct');
+              button.addEventListener('animationend', () => {
+                button.classList.remove('blink-correct');
+                button.classList.add('final-correct');
+              }, { once: true });
+            } else {
+              button.classList.add('blink-wrong');
+              button.addEventListener('animationend', () => {
+                button.classList.remove('blink-wrong');
+                button.classList.add('final-wrong');
+              }, { once: true });
+            }
+          }
+        }
+        if (hiddenBy5050.includes(index)) {
+          button.classList.add('eliminated');
+        }
+        choicesEl.appendChild(button);
+      });
+    }
+
+    function renderFeedback() {
+      if (!feedback) {
+        feedbackEl.className = 'feedback hidden';
+        feedbackEl.innerHTML = '';
+        nextBtn.classList.add('hidden');
+        restartBtn.classList.add('hidden');
+        return;
+      }
+
+      feedbackEl.className = 'feedback ' + (feedback.correct ? 'ok' : 'ng');
+      feedbackEl.innerHTML = `
+<div><strong>${feedback.correct ? '正解' : '不正解'}</strong></div>
+<div style="margin-top:8px;"><strong>解説:</strong> ${feedback.explanation}</div>
+<div style="margin-top:8px;"><strong>根拠:</strong> ${feedback.source_basis}</div>
+      `;
+      nextBtn.classList.toggle('hidden', !feedback.correct || won);
+      restartBtn.classList.toggle('hidden', !gameOver && !won);
+    }
+
+    function renderHintButtons() {
+      const disabled = Boolean(feedback) || gameOver || won;
+      hint5050Btn.disabled = disabled || usedHints.includes('5050');
+      hintPhoneBtn.disabled = disabled || usedHints.includes('phone');
+      hintAudienceBtn.disabled = disabled || usedHints.includes('audience');
+    }
+
+    function showHint(html) {
+      hintOutputEl.classList.remove('hidden');
+      hintOutputEl.innerHTML = html;
+    }
+
+    function escapeHtmlText(value) {
+      return String(value || '')
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;')
+        .replace(/'/g, '&#039;');
+    }
+
+    function clearPhoneTimer() {
+      if (phoneTimerId !== null) {
+        window.clearInterval(phoneTimerId);
+        phoneTimerId = null;
+      }
+      phoneSecondsLeft = 0;
+    }
+
+    function startPhoneCountdown(question, callText) {
+      clearPhoneTimer();
+      phoneSecondsLeft = 30;
+      const persona = phonePersonaFor(question);
+      showHint(`
+<div class="phone-head"><strong>テレフォン：${escapeHtmlText(persona.label)}</strong><span id="phoneTimer" class="phone-timer">残り30秒</span></div>
+<div id="phoneDialogue" class="phone-dialogue">${escapeHtmlText(callText)}</div>
+<div class="footer-note">30秒を過ぎると電話が切れ、会話内容は消去されます。</div>`);
+      phoneTimerId = window.setInterval(() => {
+        phoneSecondsLeft -= 1;
+        const timer = document.getElementById('phoneTimer');
+        if (timer) {
+          timer.textContent = `残り${Math.max(0, phoneSecondsLeft)}秒`;
+          timer.classList.toggle('urgent', phoneSecondsLeft <= 10);
+        }
+        if (phoneSecondsLeft <= 0) {
+          clearPhoneTimer();
+          hintOutputEl.innerHTML = '<strong>テレフォン</strong><div style="margin-top:12px;">（ブツッ）…ツー、ツー、ツー…</div><div class="footer-note">30秒が経過したため電話が切れ、会話内容は消去されました。</div>';
+        }
+      }, 1000);
+    }
+
+    function hideHint() {
+      clearPhoneTimer();
+      hintOutputEl.classList.add('hidden');
+      hintOutputEl.innerHTML = '';
+    }
+
+    function answer(selectedIndex) {
+      const question = currentQuestion();
+      const correct = selectedIndex === question.correct_index;
+      lastSelectedIndex = selectedIndex;
+      feedback = {
+        correct,
+        explanation: question.explanation,
+        source_basis: question.source_basis
+      };
+      if (correct) {
+        won = currentIndex >= questions.length - 1;
+        if (won) {
+          launchCoins();
+          launchBalloons();
+        }
+      } else {
+        gameOver = true;
+      }
+      refresh();
+    }
+
+    function launchBalloons() {
+      balloonLayerEl.innerHTML = '';
+      const colors = ['#f36f6f', '#6ac8ff', '#f3cd75', '#7fe0a3', '#d48cff', '#ff9f5a'];
+      for (let index = 0; index < 36; index += 1) {
+        const balloon = document.createElement('div');
+        balloon.className = 'balloon';
+        const left = Math.random() * 100;
+        const delay = Math.random() * 1.6;
+        const duration = 4.8 + Math.random() * 2.6;
+        const drift = -90 + Math.random() * 180;
+        const spin = -18 + Math.random() * 36;
+        const scale = 0.82 + Math.random() * 0.7;
+        balloon.style.left = `${left}vw`;
+        balloon.style.background = colors[index % colors.length];
+        balloon.style.animationDuration = `${duration}s`;
+        balloon.style.animationDelay = `${delay}s`;
+        balloon.style.setProperty('--drift', `${drift}px`);
+        balloon.style.setProperty('--spin', `${spin}deg`);
+        balloon.style.transform = `scale(${scale})`;
+        balloon.addEventListener('animationend', () => balloon.remove());
+        balloonLayerEl.appendChild(balloon);
+      }
+    }
+
+    function launchCoins() {
+      clearCelebrationTimers();
+      coinLayerEl.innerHTML = '';
+      const coinCount = 900;
+      const viewportWidth = window.innerWidth;
+      const maxColumns = Math.max(26, Math.min(62, Math.floor(viewportWidth / 28)));
+      const minColumns = Math.max(6, Math.floor(maxColumns * 0.18));
+      const rowStep = 22;
+      const slots = [];
+
+      for (let row = 0; slots.length < coinCount; row += 1) {
+        const columnsThisRow = Math.max(minColumns, maxColumns - (row * 2));
+        const spanWidth = columnsThisRow * 28;
+        const startX = (viewportWidth - spanWidth) / 2;
+        for (let column = 0; column < columnsThisRow && slots.length < coinCount; column += 1) {
+          slots.push({ row, column, columnsThisRow, startX });
+        }
+        if (columnsThisRow === minColumns && slots.length >= coinCount) {
+          break;
+        }
+      }
+
+      for (let index = 0; index < coinCount; index += 1) {
+        const coin = document.createElement('div');
+        coin.className = 'coin';
+        const slot = slots[index];
+        const row = slot.row;
+        const column = slot.column;
+        const size = 26 + Math.random() * 14;
+        const jitterX = -5 + Math.random() * 10;
+        const baseX = slot.startX + (column * 28) + jitterX - (size / 2);
+        const delay = Math.random() * 1.8;
+        const duration = 2.1 + Math.random() * 1.6;
+        const driftX = -16 + Math.random() * 32;
+        const restOffset = 18 + (row * rowStep) + (Math.random() * 6);
+        const fallY = 'calc(100vh - ' + restOffset + 'px)';
+        const spin = -540 + Math.random() * 1080;
+        const scale = 0.8 + Math.random() * 0.6;
+        coin.style.left = `${Math.max(-12, Math.min(viewportWidth - size + 12, baseX))}px`;
+        coin.style.animationDelay = `${delay}s`;
+        coin.style.animationDuration = `${duration}s`;
+        coin.style.setProperty('--drift-x', `${driftX}px`);
+        coin.style.setProperty('--fall-y', fallY);
+        coin.style.setProperty('--spin', `${spin}deg`);
+        coin.style.setProperty('--coin-scale', `${scale}`);
+        coin.style.setProperty('--coin-mark', cssStringLiteral(currencySymbol || ''));
+        coin.style.width = `${size}px`;
+        coin.style.height = coin.style.width;
+        coin.style.transform = `scale(${scale})`;
+        coin.style.zIndex = String(1000 - row);
+        coinLayerEl.appendChild(coin);
+
+        const settleMs = Math.round((delay + duration) * 1000);
+        const retreatDelayMs = 1400 + (row * 90);
+        const retreatTimer = window.setTimeout(() => {
+          coin.classList.add('retreat');
+        }, settleMs + retreatDelayMs);
+        celebrationTimers.push(retreatTimer);
+
+        const removeTimer = window.setTimeout(() => {
+          coin.remove();
+        }, settleMs + retreatDelayMs + 1200);
+        celebrationTimers.push(removeTimer);
+      }
+
+      const finalRows = slots.length ? slots[slots.length - 1].row + 1 : 0;
+      const layerClearTimer = window.setTimeout(() => {
+        coinLayerEl.innerHTML = '';
+      }, 6200 + (finalRows * 90));
+      celebrationTimers.push(layerClearTimer);
+    }
+
+    function use5050() {
+      clearPhoneTimer();
+      const question = currentQuestion();
+      const wrongIndexes = [0, 1, 2, 3].filter(index => index !== question.correct_index);
+      hiddenBy5050 = wrongIndexes.slice(0, 2);
+      usedHints.push('5050');
+      showHint('<strong>50:50</strong><div style="margin-top:8px;">正解以外の選択肢を2つまで絞りました。</div>');
+      refresh();
+    }
+
+    function usePhone() {
+      const question = currentQuestion();
+      usedHints.push('phone');
+      const callText = generatePhoneCall(question);
+      startPhoneCountdown(question, callText);
+      refresh();
+    }
+
+    function useAudience() {
+      clearPhoneTimer();
+      const question = currentQuestion();
+      const poll = generateAudiencePoll(question);
+      const comment = audienceComment(poll);
+      const reaction = audienceReaction(question, poll);
+      const hostComment = hostAudienceComment(question, poll);
+      const rows = poll.map((value, index) => `
+<div class="poll-row">
+<div class="poll-head"><span>${letters[index]}</span><span>${value}%</span></div>
+<div class="poll-bar"><span style="width:${value}%"></span></div>
+</div>
+      `).join('');
+      usedHints.push('audience');
+      showHint(`<strong>オーディエンス</strong><div class="footer-note">${escapeHtmlText(comment)}</div>${rows}<div class="audience-reaction"><strong>会場の反応:</strong> ${escapeHtmlText(reaction)}</div><div class="host-comment"><strong>司会者:</strong> ${escapeHtmlText(hostComment)}</div>`);
+      refresh();
+    }
+
+    function refresh() {
+      renderMeta();
+      renderStatus();
+      renderLadder();
+      renderQuestion();
+      renderFeedback();
+      renderHintButtons();
+    }
+
+    nextBtn.onclick = () => {
+      currentIndex += 1;
+      feedback = null;
+      hiddenBy5050 = [];
+      hideHint();
+      refresh();
+    };
+
+    restartBtn.onclick = () => {
+      currentIndex = 0;
+      feedback = null;
+      gameOver = false;
+      won = false;
+      hiddenBy5050 = [];
+      usedHints = [];
+      clearCelebrationTimers();
+      coinLayerEl.innerHTML = '';
+      balloonLayerEl.innerHTML = '';
+      hideHint();
+      refresh();
+    };
+
+    function clearCelebrationTimers() {
+      celebrationTimers.forEach(timerId => window.clearTimeout(timerId));
+      celebrationTimers = [];
+    }
+
+    hint5050Btn.onclick = use5050;
+    hintPhoneBtn.onclick = usePhone;
+    hintAudienceBtn.onclick = useAudience;
+
+    refresh();
+</script>
+</body>
+</html>
