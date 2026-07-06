@@ -1,0 +1,1330 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>高校英語・テスト対策テスト</title>
+<style>
+    :root {
+      --bg-1: #07131f;
+      --bg-2: #0e3154;
+      --panel: rgba(7, 18, 33, 0.86);
+      --panel-strong: rgba(4, 11, 20, 0.92);
+      --gold: #f3cd75;
+      --sky: #6ac8ff;
+      --text: #f4f7fb;
+      --muted: #c6d8eb;
+      --line: rgba(255, 255, 255, 0.12);
+      --ok: #2ba672;
+      --ng: #d86b6b;
+      --shadow: 0 24px 60px rgba(0, 0, 0, 0.35);
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      min-height: 100vh;
+      color: var(--text);
+      font-family: "BIZ UDPMincho", "Yu Mincho", "Hiragino Mincho ProN", serif;
+      background:
+        radial-gradient(circle at top left, rgba(106, 200, 255, 0.22), transparent 34%),
+        radial-gradient(circle at 85% 15%, rgba(243, 205, 117, 0.15), transparent 28%),
+        linear-gradient(180deg, var(--bg-1), var(--bg-2));
+    }
+    .shell {
+      width: min(1180px, calc(100% - 32px));
+      margin: 0 auto;
+      padding: 28px 0 36px;
+    }
+    .hero {
+      padding: 24px 26px;
+      border: 1px solid rgba(243, 205, 117, 0.22);
+      border-radius: 24px;
+      background: linear-gradient(180deg, rgba(255,255,255,0.05), rgba(255,255,255,0.02));
+      box-shadow: var(--shadow);
+      backdrop-filter: blur(12px);
+    }
+    .hero h1 {
+      margin: 0;
+      font-size: clamp(1.8rem, 2vw + 1.2rem, 3rem);
+      letter-spacing: 0.08em;
+      color: var(--gold);
+    }
+    .hero p {
+      margin: 10px 0 0;
+      color: var(--muted);
+      line-height: 1.7;
+    }
+    .layout {
+      display: grid;
+      grid-template-columns: minmax(0, 2fr) minmax(280px, 1fr);
+      gap: 20px;
+      margin-top: 20px;
+    }
+    .panel {
+      background: var(--panel);
+      border: 1px solid var(--line);
+      border-radius: 24px;
+      box-shadow: var(--shadow);
+      overflow: hidden;
+    }
+    .panel-body {
+      padding: 24px;
+    }
+    .source-drawer {
+      margin-bottom: 18px;
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      border-radius: 16px;
+      background: rgba(255, 255, 255, 0.03);
+      overflow: hidden;
+    }
+    .source-drawer summary {
+      list-style: none;
+      cursor: pointer;
+      padding: 14px 16px;
+      color: var(--sky);
+      font-size: 0.9rem;
+      letter-spacing: 0.06em;
+    }
+    .source-drawer summary::-webkit-details-marker {
+      display: none;
+    }
+    .source-drawer summary::after {
+      content: "開く";
+      float: right;
+      color: var(--muted);
+      letter-spacing: 0;
+    }
+    .source-drawer[open] summary::after {
+      content: "閉じる";
+    }
+    .source-body {
+      padding: 0 16px 16px;
+      color: var(--muted);
+      line-height: 1.7;
+      word-break: break-all;
+    }
+    .question-title {
+      margin: 14px 0 6px;
+      font-size: clamp(1.2rem, 1rem + 1vw, 1.8rem);
+      color: var(--gold);
+    }
+    .question-body {
+      margin-top: 18px;
+      font-size: clamp(1.12rem, 0.96rem + 0.6vw, 1.46rem);
+      line-height: 1.85;
+      white-space: pre-wrap;
+    }
+    .choices {
+      display: grid;
+      gap: 12px;
+      margin-top: 22px;
+    }
+    .choice {
+      border: 1px solid rgba(255,255,255,0.12);
+      border-radius: 16px;
+      background: linear-gradient(180deg, rgba(41, 93, 147, 0.95), rgba(18, 49, 83, 0.95));
+      color: var(--text);
+      text-align: left;
+      padding: 15px 16px;
+      font: inherit;
+      cursor: pointer;
+      transition: transform 160ms ease, border-color 160ms ease, opacity 160ms ease;
+    }
+    .choice.final-correct {
+      box-shadow: 0 0 0 3px rgba(34, 197, 94, 0.92) inset;
+    }
+    .choice.final-wrong {
+      box-shadow: 0 0 0 3px rgba(239, 68, 68, 0.9) inset;
+    }
+    .choice.blink-correct {
+      animation: choice-blink-correct 0.4s ease-in-out 0s 3;
+    }
+    .choice.blink-wrong {
+      animation: choice-blink-wrong 0.4s ease-in-out 0s 3;
+    }
+    @keyframes choice-blink-correct {
+      0% { box-shadow: 0 0 0 0 rgba(34, 197, 94, 0) inset; }
+      22% { box-shadow: 0 0 0 4px rgba(34, 197, 94, 0.95) inset; }
+      78% { box-shadow: 0 0 0 4px rgba(34, 197, 94, 0.95) inset; }
+      100% { box-shadow: 0 0 0 0 rgba(34, 197, 94, 0) inset; }
+    }
+    @keyframes choice-blink-wrong {
+      0% { box-shadow: 0 0 0 0 rgba(239, 68, 68, 0) inset; }
+      22% { box-shadow: 0 0 0 4px rgba(239, 68, 68, 0.95) inset; }
+      78% { box-shadow: 0 0 0 4px rgba(239, 68, 68, 0.95) inset; }
+      100% { box-shadow: 0 0 0 0 rgba(239, 68, 68, 0) inset; }
+    }
+    .choice:hover:enabled {
+      transform: translateY(-1px);
+      border-color: rgba(243, 205, 117, 0.45);
+    }
+    .choice:disabled {
+      opacity: 1;
+      cursor: default;
+    }
+    .choice.eliminated {
+      opacity: 0.36;
+      filter: grayscale(1);
+      cursor: default;
+    }
+    .choice-label {
+      display: inline-block;
+      width: 2.1em;
+      color: var(--gold);
+      font-weight: 700;
+    }
+    .feedback, .hint-card {
+      margin-top: 18px;
+      padding: 16px 18px;
+      border-radius: 18px;
+      background: rgba(255,255,255,0.04);
+      border: 1px solid rgba(255,255,255,0.08);
+      line-height: 1.7;
+    }
+    .feedback.ok { border-color: rgba(43, 166, 114, 0.72); }
+    .feedback.ng { border-color: rgba(216, 107, 107, 0.72); }
+    .feedback.hidden, .hint-card.hidden, .hidden { display: none; }
+    .actions, .hints {
+      display: grid;
+      gap: 10px;
+      margin-top: 20px;
+    }
+    .section-label {
+      margin: 2px 0 4px;
+      color: var(--gold);
+      font-size: 0.98rem;
+      letter-spacing: 0.08em;
+    }
+    .action-button, .hint-button {
+      border: 1px solid rgba(243, 205, 117, 0.18);
+      border-radius: 16px;
+      padding: 14px 16px;
+      background: var(--panel-strong);
+      color: var(--text);
+      font: inherit;
+      cursor: pointer;
+    }
+    .hint-mark {
+      display: inline-block;
+      margin-right: 0.42em;
+      font-size: 1.05em;
+      line-height: 1;
+      vertical-align: -0.02em;
+    }
+    .action-button:hover:enabled, .hint-button:hover:enabled {
+      border-color: rgba(243, 205, 117, 0.45);
+    }
+    .action-button:disabled, .hint-button:disabled {
+      opacity: 0.58;
+      cursor: default;
+    }
+    .status-card {
+      padding: 22px;
+      background: linear-gradient(180deg, rgba(243,205,117,0.12), rgba(255,255,255,0.02));
+      border-bottom: 1px solid var(--line);
+    }
+    .status-card h2 {
+      margin: 0 0 12px;
+      color: var(--gold);
+      font-size: 1.1rem;
+    }
+    .status-card div {
+      margin-top: 8px;
+      color: var(--muted);
+    }
+    .ladder {
+      padding: 16px;
+    }
+    .ladder-item {
+      border-radius: 14px;
+      padding: 10px 12px;
+      margin-top: 8px;
+      border: 1px solid transparent;
+      background: rgba(255,255,255,0.04);
+      color: var(--muted);
+    }
+    .ladder-item.active {
+      color: var(--text);
+      border-color: rgba(243, 205, 117, 0.62);
+      background: linear-gradient(90deg, rgba(243,205,117,0.22), rgba(106,200,255,0.08));
+    }
+    .poll-row { margin-top: 10px; }
+    .poll-head {
+      display: flex;
+      justify-content: space-between;
+      gap: 12px;
+      font-size: 0.95rem;
+      color: var(--muted);
+    }
+    .poll-bar {
+      height: 10px;
+      margin-top: 5px;
+      border-radius: 999px;
+      background: rgba(255,255,255,0.08);
+      overflow: hidden;
+    }
+    .poll-bar > span {
+      display: block;
+      height: 100%;
+      background: linear-gradient(90deg, #6ac8ff, #f3cd75);
+    }
+    .footer-note {
+      margin-top: 12px;
+      font-size: 0.88rem;
+      color: var(--muted);
+    }
+    .phone-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+    .phone-timer {
+      min-width: 5.2em;
+      padding: 5px 10px;
+      border-radius: 999px;
+      color: var(--gold);
+      background: rgba(243, 205, 117, 0.1);
+      border: 1px solid rgba(243, 205, 117, 0.28);
+      font-family: Consolas, monospace;
+      text-align: center;
+    }
+    .phone-timer.urgent {
+      color: #ffabab;
+      border-color: rgba(255, 120, 120, 0.55);
+      animation: phone-pulse 0.7s ease-in-out infinite alternate;
+    }
+    .phone-dialogue {
+      margin-top: 12px;
+      white-space: pre-wrap;
+      line-height: 1.8;
+    }
+    .audience-reaction, .host-comment {
+      margin-top: 13px;
+      padding: 11px 13px;
+      border-radius: 13px;
+      background: rgba(255,255,255,0.04);
+      color: var(--muted);
+    }
+    .host-comment { border-left: 3px solid var(--gold); }
+    @keyframes phone-pulse { from { opacity: 1; } to { opacity: 0.55; } }
+    .maker-credit {
+      margin-top: 22px;
+      padding: 14px 16px;
+      color: var(--muted);
+      text-align: center;
+      font-size: 0.9rem;
+    }
+    .maker-credit a { color: var(--sky); text-decoration: none; }
+    .maker-credit a:hover { text-decoration: underline; }
+    .balloon-layer {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      overflow: hidden;
+      z-index: 999;
+    }
+    .coin-layer {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      overflow: hidden;
+      z-index: 998;
+    }
+    .balloon {
+      position: absolute;
+      bottom: -120px;
+      width: 44px;
+      height: 58px;
+      border-radius: 50% 50% 46% 46%;
+      opacity: 0.9;
+      animation-name: balloon-rise;
+      animation-timing-function: linear;
+      animation-fill-mode: forwards;
+      box-shadow: inset -6px -10px 0 rgba(0, 0, 0, 0.08);
+    }
+    .balloon::before {
+      content: "";
+      position: absolute;
+      left: 50%;
+      bottom: -82px;
+      width: 2px;
+      height: 72px;
+      background: rgba(255, 255, 255, 0.75);
+      transform: translateX(-50%);
+    }
+    .balloon::after {
+      content: "";
+      position: absolute;
+      left: 50%;
+      bottom: -8px;
+      width: 10px;
+      height: 10px;
+      background: inherit;
+      transform: translateX(-50%) rotate(45deg);
+    }
+    @keyframes balloon-rise {
+      0% {
+        transform: translate3d(0, 0, 0) rotate(0deg);
+        opacity: 0;
+      }
+      10% {
+        opacity: 0.95;
+      }
+      100% {
+        transform: translate3d(var(--drift, 0px), -125vh, 0) rotate(var(--spin, 12deg));
+        opacity: 0;
+      }
+    }
+    .coin {
+      position: absolute;
+      top: -90px;
+      width: 30px;
+      height: 30px;
+      border-radius: 50%;
+      background: radial-gradient(circle at 30% 30%, #fff6b8, #f3cd75 45%, #c88b17 78%, #9b6506 100%);
+      border: 2px solid rgba(255, 241, 167, 0.85);
+      box-shadow:
+        inset 0 0 0 2px rgba(255, 238, 162, 0.35),
+        0 8px 18px rgba(0, 0, 0, 0.24);
+      animation-name: coin-fall;
+      animation-timing-function: cubic-bezier(0.2, 0.8, 0.2, 1);
+      animation-fill-mode: forwards;
+      opacity: 0;
+    }
+    .coin.retreat {
+      animation-name: coin-retreat;
+      animation-duration: 0.9s;
+      animation-timing-function: ease-in;
+      animation-fill-mode: forwards;
+    }
+    .coin::before {
+      content: "¥";
+      position: absolute;
+      inset: 0;
+      display: grid;
+      place-items: center;
+      color: rgba(122, 76, 0, 0.92);
+      font-size: 15px;
+      font-weight: 700;
+      font-family: Georgia, serif;
+    }
+    @keyframes coin-fall {
+      0% {
+        transform: translate3d(0, 0, 0) rotate(0deg) scale(0.82);
+        opacity: 0;
+      }
+      8% {
+        opacity: 1;
+      }
+      78% {
+        transform: translate3d(var(--drift-x, 0px), var(--fall-y, 78vh), 0) rotate(var(--spin, 360deg)) scale(1);
+        opacity: 1;
+      }
+      100% {
+        transform: translate3d(var(--drift-x, 0px), var(--fall-y, 78vh), 0) rotate(var(--spin, 360deg)) scale(1);
+        opacity: 1;
+      }
+    }
+    @keyframes coin-retreat {
+      0% {
+        transform: translate3d(var(--drift-x, 0px), var(--fall-y, 78vh), 0) rotate(var(--spin, 360deg)) scale(var(--coin-scale, 1));
+        opacity: 1;
+      }
+      100% {
+        transform: translate3d(var(--drift-x, 0px), calc(var(--fall-y, 78vh) + 180px), 0) rotate(calc(var(--spin, 360deg) + 60deg)) scale(var(--coin-scale, 1));
+        opacity: 0;
+      }
+    }
+    .coin::before {
+      content: var(--coin-mark, "ﾂ･");
+    }
+    @media (max-width: 920px) {
+      .layout { grid-template-columns: 1fr; }
+    }
+</style>
+</head>
+<body>
+<div id="coinLayer" class="coin-layer"></div>
+<div id="balloonLayer" class="balloon-layer"></div>
+<div class="shell">
+<section class="hero">
+<h1>高校英語・テスト対策テスト</h1>
+<p>高校英語・テスト対策テストです。</p>
+</section>
+<div class="layout">
+<section class="panel">
+<div class="panel-body">
+<details id="sourceDrawer" class="source-drawer hidden">
+<summary>出題元</summary>
+<div id="meta" class="source-body"></div>
+</details>
+<div id="questionTitle" class="question-title"></div>
+<div id="questionBody" class="question-body"></div>
+<div id="choices" class="choices"></div>
+<div class="hints">
+<div class="section-label">ヒントアイテム</div>
+<button id="hint5050Btn" class="hint-button"><span class="hint-mark">✂️</span>50:50</button>
+<button id="hintPhoneBtn" class="hint-button"><span class="hint-mark">☎️</span>テレフォン</button>
+<button id="hintAudienceBtn" class="hint-button"><span class="hint-mark">👥</span>オーディエンス</button>
+</div>
+<div id="hintOutput" class="hint-card hidden"></div>
+<div id="feedback" class="feedback hidden"></div>
+<div class="actions">
+<button id="nextBtn" class="action-button hidden">次の問題へ</button>
+<button id="restartBtn" class="action-button hidden">最初からやり直す</button>
+</div>
+</div>
+</section>
+<aside class="panel">
+<div class="status-card">
+<h2>進行状況</h2>
+<div id="status"></div>
+</div>
+<div id="ladder" class="ladder"></div>
+</aside>
+</div>
+<footer class="maker-credit">© 2025-2026 クイズ・ミリ○ネア・メーカー by <a href="https://seimusic.info/" target="_blank" rel="noopener noreferrer">SEI</a></footer>
+</div>
+    <script>
+      const quizData = {"meta": {"project_title": "高校英語・テスト対策テスト", "title": "高校英語・テスト対策テスト", "description": "高校英語・テスト対策テストです。", "folder_path": "高校英語・テスト対策テスト", "currency_symbol": "$", "currency_position": "prefix", "question_count": 20, "generation_requirements": "もともとの問題文をそのまま利用して、インプット資料と同じ難易度の問題や同じ趣旨の問題を作成してください。ただし、全く同じ問題にはせず、試験対策となるようにしてください。", "generated_at": "2026-07-07T19:00:00", "prize_ladder": [1000, 2000, 3000, 5000, 10000, 20000, 30000, 50000, 100000, 150000, 250000, 500000, 750000, 1000000, 1500000, 2500000, 4000000, 6000000, 8000000, 10000000], "notes": "本文付きの読解問題として再作成。各問の冒頭に解答に必要な本文を掲載。"}, "questions": [{"question": "【本文】\nQuiz: Differences between men and women because of their brain structure. Check the statements that you think are true.\n\n□ Women are more talkative than men.\n□ Men are better drivers than women.\n□ Women are better than men at finding things in the refrigerator.\n□ Men are better at mathematics than women.\n\nNow for the answers. These statements are actually all false. Some argue that men and women behave differently because of the differences in their brain structure. However, that idea is now considered to be a “neuromyth.” In 2007, the OECD (Organisation for Economic Co-operation and Development) publicly announced that this idea and several other “neuromyths” had no scientific evidence to support them. If you checked even one box, it is likely that you believe at least some of these neuromyths.\n\n【設問】\n本文のクイズで『女性が男性より得意だ』として挙げられている内容はどれですか。", "choices": ["数学の問題を解くこと", "冷蔵庫の中の物を見つけること", "車を運転すること", "宇宙について説明すること"], "correct_index": 1, "explanation": "クイズの選択肢には Women are better than men at finding things in the refrigerator. とあり、『女性は冷蔵庫の中の物を見つけるのが男性より得意』という内容です。", "source_basis": "materials/original/高校英語・テスト対策テスト/高校英語・テスト対策テスト.txt: Step 2 ① neuromyth passage, refrigerator statement", "hint": "Women are better than men at ... の後ろを確認します。", "phone_a_friend": "挑戦者『もしもし、30秒！本文の海でおぼれそう！』\n佐々木先生『落ち着いて、浮き輪は本文中のキーワードです。refrigerator の文がそのまま答え が見えます。』\n挑戦者『ほかの選択肢は？』\n佐々木先生『女性が得意とされているのは finding things in the refrigerator です。ここは変な深読みをすると英語の森で迷子、しかも出口が文法問題です。』\n挑戦者『つまり？』\n佐々木先生『その答えで行ってください。チャイムが鳴る前に着地！』", "phone_persona": "文法に厳しい英語教師・佐々木先生", "phone_style": "根拠文を先に押さえる堅実型", "audience_reaction": "会場が『本文にちゃんと書いてある！』とざわめき、数人がうなずきながら拍手しています。", "host_comment": "本文の一文をつかんだ者が、このステージを制します。", "audience_poll": [18, 57, 15, 10], "difficulty_components": {"retrieval_effort": 1, "reasoning_steps": 1, "distractor_similarity": 2, "cross_reference_need": 1}, "difficulty_score": 5}, {"question": "【本文】\nQuiz: Differences between men and women because of their brain structure. Check the statements that you think are true.\n\n□ Women are more talkative than men.\n□ Men are better drivers than women.\n□ Women are better than men at finding things in the refrigerator.\n□ Men are better at mathematics than women.\n\nNow for the answers. These statements are actually all false. Some argue that men and women behave differently because of the differences in their brain structure. However, that idea is now considered to be a “neuromyth.” In 2007, the OECD (Organisation for Economic Co-operation and Development) publicly announced that this idea and several other “neuromyths” had no scientific evidence to support them. If you checked even one box, it is likely that you believe at least some of these neuromyths.\n\n【設問】\n本文の内容として【誤っているもの】はどれですか。", "choices": ["クイズの4つの文は、本文ではすべて false だとされている", "男女の行動差を脳の構造差で説明する考えは neuromyth とされている", "OECDは2007年に、その考えには科学的根拠がないと公表した", "本文は、1つでもチェックした人は科学的証拠を完全に理解していると述べている"], "correct_index": 3, "explanation": "本文は、1つでもチェックしたなら少なくとも一部の neuromyths を信じている可能性が高い、と述べています。科学的証拠を完全に理解しているとは言っていません。", "source_basis": "materials/original/高校英語・テスト対策テスト/高校英語・テスト対策テスト.txt: Step 2 ① final sentence and OECD sentence", "hint": "最後の If you checked even one box... の内容を確認します。", "phone_a_friend": "挑戦者『もしもし、30秒！本文の海でおぼれそう！』\nミカ先輩『落ち着いて、浮き輪は本文中のキーワードです。最後の文は『信じている可能性』 が見えます。』\n挑戦者『ほかの選択肢は？』\nミカ先輩『完全に理解している、は本文と逆方向です。ここは変な深読みをすると英語の森で迷子、しかも出口が文法問題です。』\n挑戦者『つまり？』\nミカ先輩『その答えで行ってください。チャイムが鳴る前に着地！』", "phone_persona": "長文読解が得意な塾講師・ミカ先輩", "phone_style": "消去法で詰める冷静型", "audience_reaction": "会場が『本文にちゃんと書いてある！』とざわめき、数人がうなずきながら拍手しています。", "host_comment": "本文の一文をつかんだ者が、このステージを制します。", "audience_poll": [20, 18, 16, 46], "difficulty_components": {"retrieval_effort": 2, "reasoning_steps": 2, "distractor_similarity": 3, "cross_reference_need": 1}, "difficulty_score": 8}, {"question": "【本文】\nThere was a time when people were fascinated by these myths. Why Men Don’t Listen and Women Can’t Read Maps, published in 2001, was an international best-seller. In this book, ( ① ) the title suggests, authors Allan and Barbara Pease explain that misunderstandings between men and women occur because men and women have different basic natures due to differences between male and female brains. Because of the influence of this book and the media, it was generally accepted that “men and women think and behave differently.” However, many researchers nowadays consider this to be untrue.\n\nWhy do neuromyths spread? For example, why do many people believe the claim that “women can’t read maps”? This originates from spatial reasoning test results. Spatial reasoning is said to be the biggest difference between men and women. See the figure below. If we compare the results of these tests, we see that men tend to score higher on average. However, we can also see that around 30% of women score higher than the average man. In other words, the differences between the individual results, regardless of gender, are far greater than the differences between males and females. Nonetheless, the results are overgeneralized, and the idea that “women can’t read maps” is the prevailing belief in the general public.\n\n【設問】\n空所（①）に入れるのに最も適切な語はどれですか。", "choices": ["with", "as", "during", "but"], "correct_index": 1, "explanation": "as the title suggests で『タイトルが示すように』という意味になります。文全体の流れにも合います。", "source_basis": "materials/original/高校英語・テスト対策テスト/高校英語・テスト対策テスト.txt: Step 2 ② first paragraph, blank ①", "hint": "『タイトルが示すように』の定型表現を考えます。", "phone_a_friend": "挑戦者『もしもし、30秒！本文の海でおぼれそう！』\nリョウ『落ち着いて、浮き輪は本文中のキーワードです。as the title suggests が定型表現 が見えます。』\n挑戦者『ほかの選択肢は？』\nリョウ『with/during/but では『タイトルが示すように』になりません。ここは変な深読みをすると英語の森で迷子、しかも出口が文法問題です。』\n挑戦者『つまり？』\nリョウ『その答えで行ってください。チャイムが鳴る前に着地！』", "phone_persona": "暗記カード職人の同級生・リョウ", "phone_style": "キーワード連想型", "audience_reaction": "会場が『本文にちゃんと書いてある！』とざわめき、数人がうなずきながら拍手しています。", "host_comment": "本文の一文をつかんだ者が、このステージを制します。", "audience_poll": [17, 61, 11, 11], "difficulty_components": {"retrieval_effort": 1, "reasoning_steps": 2, "distractor_similarity": 2, "cross_reference_need": 1}, "difficulty_score": 6}, {"question": "【本文】\nThere was a time when people were fascinated by these myths. Why Men Don’t Listen and Women Can’t Read Maps, published in 2001, was an international best-seller. In this book, ( ① ) the title suggests, authors Allan and Barbara Pease explain that misunderstandings between men and women occur because men and women have different basic natures due to differences between male and female brains. Because of the influence of this book and the media, it was generally accepted that “men and women think and behave differently.” However, many researchers nowadays consider this to be untrue.\n\nWhy do neuromyths spread? For example, why do many people believe the claim that “women can’t read maps”? This originates from spatial reasoning test results. Spatial reasoning is said to be the biggest difference between men and women. See the figure below. If we compare the results of these tests, we see that men tend to score higher on average. However, we can also see that around 30% of women score higher than the average man. In other words, the differences between the individual results, regardless of gender, are far greater than the differences between males and females. Nonetheless, the results are overgeneralized, and the idea that “women can’t read maps” is the prevailing belief in the general public.\n\n【設問】\nAllan と Barbara Pease は、男女間の誤解が起こる理由をどのように説明していますか。", "choices": ["男女の脳の違いにより、男女には異なる基本的性質があるから", "男女は同じ本を読まないことが多いから", "空間認識テストの平均点が完全に同じだから", "OECDが男女の会話を禁止したから"], "correct_index": 0, "explanation": "本文では、男女の脳の違いによって men and women have different basic natures なので misunderstandings が起こる、と Pease 夫妻が説明したとあります。", "source_basis": "materials/original/高校英語・テスト対策テスト/高校英語・テスト対策テスト.txt: Step 2 ② first paragraph, Pease explanation", "hint": "because 以下を確認します。", "phone_a_friend": "挑戦者『もしもし、30秒！本文の海でおぼれそう！』\nナオミさん『落ち着いて、浮き輪は本文中のキーワードです。because men and women have different basic natures が見えます。』\n挑戦者『ほかの選択肢は？』\nナオミさん『本・テスト・OECDは理由として述べられていません。ここは変な深読みをすると英語の森で迷子、しかも出口が文法問題です。』\n挑戦者『つまり？』\nナオミさん『その答えで行ってください。チャイムが鳴る前に着地！』", "phone_persona": "留学経験のある叔母・ナオミさん", "phone_style": "英文の流れで読む直感型", "audience_reaction": "会場が『本文にちゃんと書いてある！』とざわめき、数人がうなずきながら拍手しています。", "host_comment": "本文の一文をつかんだ者が、このステージを制します。", "audience_poll": [55, 17, 16, 12], "difficulty_components": {"retrieval_effort": 2, "reasoning_steps": 2, "distractor_similarity": 2, "cross_reference_need": 1}, "difficulty_score": 7}, {"question": "【本文】\nThere was a time when people were fascinated by these myths. Why Men Don’t Listen and Women Can’t Read Maps, published in 2001, was an international best-seller. In this book, ( ① ) the title suggests, authors Allan and Barbara Pease explain that misunderstandings between men and women occur because men and women have different basic natures due to differences between male and female brains. Because of the influence of this book and the media, it was generally accepted that “men and women think and behave differently.” However, many researchers nowadays consider this to be untrue.\n\nWhy do neuromyths spread? For example, why do many people believe the claim that “women can’t read maps”? This originates from spatial reasoning test results. Spatial reasoning is said to be the biggest difference between men and women. See the figure below. If we compare the results of these tests, we see that men tend to score higher on average. However, we can also see that around 30% of women score higher than the average man. In other words, the differences between the individual results, regardless of gender, are far greater than the differences between males and females. Nonetheless, the results are overgeneralized, and the idea that “women can’t read maps” is the prevailing belief in the general public.\n\n【設問】\n空間認識テストの結果について、本文が強調していることはどれですか。", "choices": ["すべての男性がすべての女性より高得点を取る", "女性は平均的な男性を上回ることが決してない", "男女差よりも、性別に関係ない個人差の方がはるかに大きい", "テスト結果から『女性は地図が読めない』と確定できる"], "correct_index": 2, "explanation": "本文は、女性の約30%が平均的な男性より高得点であり、gender に関係ない個人差の方が男女差よりはるかに大きいと述べています。", "source_basis": "materials/original/高校英語・テスト対策テスト/高校英語・テスト対策テスト.txt: Step 2 ② second paragraph, around 30% and individual differences", "hint": "around 30% of women と In other words の文が鍵です。", "phone_a_friend": "挑戦者『もしもし、30秒！本文の海でおぼれそう！』\nタカさん『落ち着いて、浮き輪は本文中のキーワードです。individual results が far greater が見えます。』\n挑戦者『ほかの選択肢は？』\nタカさん『全員・決して・確定、の強すぎる表現は本文に合いません。ここは変な深読みをすると英語の森で迷子、しかも出口が文法問題です。』\n挑戦者『つまり？』\nタカさん『その答えで行ってください。チャイムが鳴る前に着地！』", "phone_persona": "図解好きの先輩PM・タカさん", "phone_style": "構造化して判断する分析型", "audience_reaction": "会場が『本文にちゃんと書いてある！』とざわめき、数人がうなずきながら拍手しています。", "host_comment": "本文の一文をつかんだ者が、このステージを制します。", "audience_poll": [12, 13, 62, 13], "difficulty_components": {"retrieval_effort": 2, "reasoning_steps": 2, "distractor_similarity": 3, "cross_reference_need": 1}, "difficulty_score": 8}, {"question": "【本文】\nThere was a time when people were fascinated by these myths. Why Men Don’t Listen and Women Can’t Read Maps, published in 2001, was an international best-seller. In this book, ( ① ) the title suggests, authors Allan and Barbara Pease explain that misunderstandings between men and women occur because men and women have different basic natures due to differences between male and female brains. Because of the influence of this book and the media, it was generally accepted that “men and women think and behave differently.” However, many researchers nowadays consider this to be untrue.\n\nWhy do neuromyths spread? For example, why do many people believe the claim that “women can’t read maps”? This originates from spatial reasoning test results. Spatial reasoning is said to be the biggest difference between men and women. See the figure below. If we compare the results of these tests, we see that men tend to score higher on average. However, we can also see that around 30% of women score higher than the average man. In other words, the differences between the individual results, regardless of gender, are far greater than the differences between males and females. Nonetheless, the results are overgeneralized, and the idea that “women can’t read maps” is the prevailing belief in the general public.\n\n【設問】\n本文の内容として【誤っているもの】はどれですか。", "choices": ["『女性は地図が読めない』という考えは、空間認識テストの結果に由来するとされている", "本文は、過度な一般化によって neuromyths が完全に消えたと述べている", "男性は平均では空間認識テストの点が高い傾向がある", "テスト結果は一般化されすぎて、一般の人々の信念になっている"], "correct_index": 1, "explanation": "本文は、結果が overgeneralized されて『女性は地図が読めない』という考えが一般に広がっていると述べています。消えたのではなく、広がっています。", "source_basis": "materials/original/高校英語・テスト対策テスト/高校英語・テスト対策テスト.txt: Step 2 ② second paragraph, overgeneralized and prevailing belief", "hint": "nonetheless 以降に注目します。", "phone_a_friend": "挑戦者『もしもし、30秒！本文の海でおぼれそう！』\nケン『落ち着いて、浮き輪は本文中のキーワードです。prevailing belief は『広く行き渡った信念』 が見えます。』\n挑戦者『ほかの選択肢は？』\nケン『完全に消えた、は本文の方向と反対です。ここは変な深読みをすると英語の森で迷子、しかも出口が文法問題です。』\n挑戦者『つまり？』\nケン『その答えで行ってください。チャイムが鳴る前に着地！』", "phone_persona": "英単語アプリに住んでいそうな友人・ケン", "phone_style": "語義から攻める即答型", "audience_reaction": "会場が『本文にちゃんと書いてある！』とざわめき、数人がうなずきながら拍手しています。", "host_comment": "本文の一文をつかんだ者が、このステージを制します。", "audience_poll": [22, 40, 20, 18], "difficulty_components": {"retrieval_effort": 2, "reasoning_steps": 3, "distractor_similarity": 3, "cross_reference_need": 1}, "difficulty_score": 9}, {"question": "【本文】\nWhy have so many myths such as the “male brain” and “female brain” been accepted as common knowledge?\n\nThis widespread phenomenon occurs with many popular ideas that have no scientific basis, such as “blood type determines personality.” The reason is that it is in our nature to think “everyone believes it, so it must be true.” We are inclined to trust the general consensus.\n\nAnother reason is that we have biased ideas such as “this is how a man should be” and “this is how a woman should be.” They might be ( and been / growing up / have / heard / something / taught / we / while ). Such ideas cause “confirmation bias,” which means we unconsciously choose information or evidence that confirms our preconceptions. We even ignore information that contradicts it. As a result, we will assume information that we want to believe is correct (such as how the brain works), even if we are not totally sure about it.\n\nOur perceptions of “how men and women should be” have been ( ③ ) throughout the course of human history, through cultural values ( ④ ) into generation after generation. As a society, we should ( ⑤ ) the existence of confirmation biases and identify any myth we believe in. This is the first step to ( ⑥ ) a society where everyone is equal.\n\n【設問】\n本文中の general consensus に最も近い意味はどれですか。", "choices": ["個人だけが密かに持っている空想", "科学的に完全証明された実験結果", "多くの人に共有されている一般的な合意・見方", "政府が罰則つきで定めた法律"], "correct_index": 2, "explanation": "general consensus は『一般的な合意・総意』です。前の everyone believes it という内容を受けています。", "source_basis": "materials/original/高校英語・テスト対策テスト/高校英語・テスト対策テスト.txt: Step 2 ③ second paragraph, general consensus", "hint": "直前の everyone believes it を手がかりにします。", "phone_a_friend": "挑戦者『もしもし、30秒！本文の海でおぼれそう！』\n佐々木先生『落ち着いて、浮き輪は本文中のキーワードです。everyone believes it と同じ流れ が見えます。』\n挑戦者『ほかの選択肢は？』\n佐々木先生『法律や科学的証明ではなく、人々の総意です。ここは変な深読みをすると英語の森で迷子、しかも出口が文法問題です。』\n挑戦者『つまり？』\n佐々木先生『その答えで行ってください。チャイムが鳴る前に着地！』", "phone_persona": "文法に厳しい英語教師・佐々木先生", "phone_style": "根拠文を先に押さえる堅実型", "audience_reaction": "会場が『本文にちゃんと書いてある！』とざわめき、数人がうなずきながら拍手しています。", "host_comment": "本文の一文をつかんだ者が、このステージを制します。", "audience_poll": [13, 15, 59, 13], "difficulty_components": {"retrieval_effort": 1, "reasoning_steps": 2, "distractor_similarity": 2, "cross_reference_need": 1}, "difficulty_score": 6}, {"question": "【本文】\nWhy have so many myths such as the “male brain” and “female brain” been accepted as common knowledge?\n\nThis widespread phenomenon occurs with many popular ideas that have no scientific basis, such as “blood type determines personality.” The reason is that it is in our nature to think “everyone believes it, so it must be true.” We are inclined to trust the general consensus.\n\nAnother reason is that we have biased ideas such as “this is how a man should be” and “this is how a woman should be.” They might be ( and been / growing up / have / heard / something / taught / we / while ). Such ideas cause “confirmation bias,” which means we unconsciously choose information or evidence that confirms our preconceptions. We even ignore information that contradicts it. As a result, we will assume information that we want to believe is correct (such as how the brain works), even if we are not totally sure about it.\n\nOur perceptions of “how men and women should be” have been ( ③ ) throughout the course of human history, through cultural values ( ④ ) into generation after generation. As a society, we should ( ⑤ ) the existence of confirmation biases and identify any myth we believe in. This is the first step to ( ⑥ ) a society where everyone is equal.\n\n【設問】\n日本語『それらは、私たちが成長する過程で聞いたり教えられたりしたことかもしれない。』に合う並べ替えとして最も適切なものはどれですか。", "choices": ["something have we heard and taught been while growing up", "something we have heard and been taught while growing up", "heard and been something we have taught while growing up", "while growing up have something heard and we been taught"], "correct_index": 1, "explanation": "They might be something we have heard and been taught while growing up. が自然な語順です。something を後ろから we have heard and been taught while growing up が説明します。", "source_basis": "materials/original/高校英語・テスト対策テスト/高校英語・テスト対策テスト.txt: Step 2 ③ third paragraph, word-order item", "hint": "something の後ろに関係詞省略の説明が続く形です。", "phone_a_friend": "挑戦者『もしもし、30秒！本文の海でおぼれそう！』\nミカ先輩『落ち着いて、浮き輪は本文中のキーワードです。something + 主語 + have heard and been taught が見えます。』\n挑戦者『ほかの選択肢は？』\nミカ先輩『have の位置と been taught のまとまりが勝負です。ここは変な深読みをすると英語の森で迷子、しかも出口が文法問題です。』\n挑戦者『つまり？』\nミカ先輩『その答えで行ってください。チャイムが鳴る前に着地！』", "phone_persona": "長文読解が得意な塾講師・ミカ先輩", "phone_style": "消去法で詰める冷静型", "audience_reaction": "会場が『本文にちゃんと書いてある！』とざわめき、数人がうなずきながら拍手しています。", "host_comment": "本文の一文をつかんだ者が、このステージを制します。", "audience_poll": [12, 64, 13, 11], "difficulty_components": {"retrieval_effort": 3, "reasoning_steps": 3, "distractor_similarity": 4, "cross_reference_need": 1}, "difficulty_score": 11}, {"question": "【本文】\nWhy have so many myths such as the “male brain” and “female brain” been accepted as common knowledge?\n\nThis widespread phenomenon occurs with many popular ideas that have no scientific basis, such as “blood type determines personality.” The reason is that it is in our nature to think “everyone believes it, so it must be true.” We are inclined to trust the general consensus.\n\nAnother reason is that we have biased ideas such as “this is how a man should be” and “this is how a woman should be.” They might be ( and been / growing up / have / heard / something / taught / we / while ). Such ideas cause “confirmation bias,” which means we unconsciously choose information or evidence that confirms our preconceptions. We even ignore information that contradicts it. As a result, we will assume information that we want to believe is correct (such as how the brain works), even if we are not totally sure about it.\n\nOur perceptions of “how men and women should be” have been ( ③ ) throughout the course of human history, through cultural values ( ④ ) into generation after generation. As a society, we should ( ⑤ ) the existence of confirmation biases and identify any myth we believe in. This is the first step to ( ⑥ ) a society where everyone is equal.\n\n【設問】\nconfirmation bias の説明として最も適切なものはどれですか。", "choices": ["自分の先入観を裏づける情報や証拠を無意識に選ぶこと", "見たことのない世界を脳が暗闇で作り出すこと", "職業名から -ess をすべて取り除く法律のこと", "平均点だけを計算して個人差を一切見ない統計手法"], "correct_index": 0, "explanation": "本文は confirmation bias を、preconceptions を確認する情報や証拠を無意識に選び、矛盾する情報を無視することだと説明しています。", "source_basis": "materials/original/高校英語・テスト対策テスト/高校英語・テスト対策テスト.txt: Step 2 ③ third paragraph, definition of confirmation bias", "hint": "which means の後ろが定義です。", "phone_a_friend": "挑戦者『もしもし、30秒！本文の海でおぼれそう！』\nリョウ『落ち着いて、浮き輪は本文中のキーワードです。which means 以下が定義 が見えます。』\n挑戦者『ほかの選択肢は？』\nリョウ『脳や職業名ではなく、先入観と情報選択の話です。ここは変な深読みをすると英語の森で迷子、しかも出口が文法問題です。』\n挑戦者『つまり？』\nリョウ『その答えで行ってください。チャイムが鳴る前に着地！』", "phone_persona": "暗記カード職人の同級生・リョウ", "phone_style": "キーワード連想型", "audience_reaction": "会場が『本文にちゃんと書いてある！』とざわめき、数人がうなずきながら拍手しています。", "host_comment": "本文の一文をつかんだ者が、このステージを制します。", "audience_poll": [58, 14, 13, 15], "difficulty_components": {"retrieval_effort": 2, "reasoning_steps": 2, "distractor_similarity": 3, "cross_reference_need": 1}, "difficulty_score": 8}, {"question": "【本文】\nWhy have so many myths such as the “male brain” and “female brain” been accepted as common knowledge?\n\nThis widespread phenomenon occurs with many popular ideas that have no scientific basis, such as “blood type determines personality.” The reason is that it is in our nature to think “everyone believes it, so it must be true.” We are inclined to trust the general consensus.\n\nAnother reason is that we have biased ideas such as “this is how a man should be” and “this is how a woman should be.” They might be ( and been / growing up / have / heard / something / taught / we / while ). Such ideas cause “confirmation bias,” which means we unconsciously choose information or evidence that confirms our preconceptions. We even ignore information that contradicts it. As a result, we will assume information that we want to believe is correct (such as how the brain works), even if we are not totally sure about it.\n\nOur perceptions of “how men and women should be” have been ( ③ ) throughout the course of human history, through cultural values ( ④ ) into generation after generation. As a society, we should ( ⑤ ) the existence of confirmation biases and identify any myth we believe in. This is the first step to ( ⑥ ) a society where everyone is equal.\n\n【設問】\n空所（③）〜（⑥）に入る語形の組み合わせとして最も適切なものはどれですか。", "choices": ["③ forming / ④ acknowledge / ⑤ instilled / ⑥ formed", "③ instill / ④ form / ⑤ realizing / ⑥ acknowledged", "③ looked / ④ realized / ⑤ form / ⑥ instilling", "③ formed / ④ instilled / ⑤ acknowledge / ⑥ forming"], "correct_index": 3, "explanation": "perceptions have been formed、values instilled into generation、should acknowledge、the first step to forming a society が文法・意味の両面で自然です。", "source_basis": "materials/original/高校英語・テスト対策テスト/高校英語・テスト対策テスト.txt: Step 2 ③ final paragraph, blanks ③-⑥", "hint": "受動態 have been、過去分詞、should の後ろ、step to + 動名詞を確認します。", "phone_a_friend": "挑戦者『もしもし、30秒！本文の海でおぼれそう！』\nナオミさん『落ち着いて、浮き輪は本文中のキーワードです。formed / instilled / acknowledge / forming が見えます。』\n挑戦者『ほかの選択肢は？』\nナオミさん『have been と should と step to の形でかなり絞れます。ここは変な深読みをすると英語の森で迷子、しかも出口が文法問題です。』\n挑戦者『つまり？』\nナオミさん『その答えで行ってください。チャイムが鳴る前に着地！』", "phone_persona": "留学経験のある叔母・ナオミさん", "phone_style": "英文の流れで読む直感型", "audience_reaction": "会場が『本文にちゃんと書いてある！』とざわめき、数人がうなずきながら拍手しています。", "host_comment": "本文の一文をつかんだ者が、このステージを制します。", "audience_poll": [18, 15, 15, 52], "difficulty_components": {"retrieval_effort": 3, "reasoning_steps": 4, "distractor_similarity": 4, "cross_reference_need": 1}, "difficulty_score": 12}, {"question": "【本文】\nThe most extraordinary thing in the universe is inside your head. You could travel through every inch of outer space and very possibly nowhere ( ① ) the three pounds of spongy mass between your ears.\n\nFor an object of pure wonder, the human brain is extraordinarily unprepossessing. It is, for one thing, 75-80 per cent water, with the rest split mostly between fat and protein. Pretty amazing that three such mundane substances can come together in a way that ( ② ) and all the rest.\n\nIf you were to lift your brain out of your skull, you would almost certainly be surprised at how soft it is. The consistency of the brain has been variously likened to tofu, soft butter or a slightly overcooked blancmange.\n\nThe great paradox of the brain is that everything you know about the world is provided to you by an organ that has itself never seen that world. The brain exists in silence and darkness, like a dungeoned prisoner. It has no pain receptors, literally no feelings. It has never ( ③ ).\n\nTo your brain, the world is just a stream of electrical pulses, like taps of Morse code. And out of this bare and neutral information it creates for you — quite literally creates — a vibrant, three-dimensional, sensually engaging universe. Your brain is you. Everything else is just plumbing and scaffolding.\n\nJust sitting quietly, doing nothing at all, your brain churns through more information in thirty seconds than even the Hubble Space Telescope could process in thirty years. A morsel of cortex one cubic millimetre in size — about the size of a grain of sand — could hold 2,000 terabytes of information, enough to store all the movies ever made, trailers included, or about 1.2 billion copies of a book of 500 pages.\n\nAltogether, the human brain is estimated to hold something in the order of 200 exabytes of information, roughly equal to ‘the entire digital content of today’s world’, according to the journal Nature Neuroscience. If that is not the most extraordinary thing in the universe, then we certainly have some wonders yet to find.\n\nThe brain is often depicted as a hungry organ. It makes up just 2 per cent of our body weight, but uses 20 per cent of our energy. In newborn infants it’s no less than 65 per cent. That’s partly why babies sleep all the time — their growing brains exhaust them — and why they have a lot of body fat, to use as an energy reserve when needed.\n\nYour muscles actually use even more of your energy — about a quarter — but you have a lot of muscle; per unit of matter, the brain is by far the most expensive of our organs. But it is also marvellously efficient. Your brain ( ④ ) — about the same as you get in a blueberry muffin. Try running your laptop for 24 hours on a muffin and see how much you get.\n\n【設問】\n空所（①）に入る意味として最も自然なものはどれですか。", "choices": ["脳ほど驚くべきものは、おそらくどこにも見つからない", "宇宙のどこかで必ず脳の重さを量ることになる", "耳の間にあるものは外宇宙には存在しない", "脳は外宇宙を1インチずつ移動できる"], "correct_index": 0, "explanation": "You could travel through every inch of outer space and very possibly nowhere ... the three pounds... は、脳ほど extraordinary なものはどこにもないだろう、という導入です。", "source_basis": "materials/original/高校英語・テスト対策テスト/高校英語・テスト対策テスト.txt: Step 3 first paragraph, blank ① context", "hint": "The most extraordinary thing ... inside your head とのつながりを見ます。", "phone_a_friend": "挑戦者『もしもし、30秒！本文の海でおぼれそう！』\nタカさん『落ち着いて、浮き輪は本文中のキーワードです。冒頭の extraordinary thing とつながる が見えます。』\n挑戦者『ほかの選択肢は？』\nタカさん『脳の重さを量る話ではなく、驚くべきものの比較です。ここは変な深読みをすると英語の森で迷子、しかも出口が文法問題です。』\n挑戦者『つまり？』\nタカさん『その答えで行ってください。チャイムが鳴る前に着地！』", "phone_persona": "図解好きの先輩PM・タカさん", "phone_style": "構造化して判断する分析型", "audience_reaction": "会場が『本文にちゃんと書いてある！』とざわめき、数人がうなずきながら拍手しています。", "host_comment": "本文の一文をつかんだ者が、このステージを制します。", "audience_poll": [47, 18, 20, 15], "difficulty_components": {"retrieval_effort": 3, "reasoning_steps": 4, "distractor_similarity": 3, "cross_reference_need": 2}, "difficulty_score": 12}, {"question": "【本文】\nThe most extraordinary thing in the universe is inside your head. You could travel through every inch of outer space and very possibly nowhere ( ① ) the three pounds of spongy mass between your ears.\n\nFor an object of pure wonder, the human brain is extraordinarily unprepossessing. It is, for one thing, 75-80 per cent water, with the rest split mostly between fat and protein. Pretty amazing that three such mundane substances can come together in a way that ( ② ) and all the rest.\n\nIf you were to lift your brain out of your skull, you would almost certainly be surprised at how soft it is. The consistency of the brain has been variously likened to tofu, soft butter or a slightly overcooked blancmange.\n\nThe great paradox of the brain is that everything you know about the world is provided to you by an organ that has itself never seen that world. The brain exists in silence and darkness, like a dungeoned prisoner. It has no pain receptors, literally no feelings. It has never ( ③ ).\n\nTo your brain, the world is just a stream of electrical pulses, like taps of Morse code. And out of this bare and neutral information it creates for you — quite literally creates — a vibrant, three-dimensional, sensually engaging universe. Your brain is you. Everything else is just plumbing and scaffolding.\n\nJust sitting quietly, doing nothing at all, your brain churns through more information in thirty seconds than even the Hubble Space Telescope could process in thirty years. A morsel of cortex one cubic millimetre in size — about the size of a grain of sand — could hold 2,000 terabytes of information, enough to store all the movies ever made, trailers included, or about 1.2 billion copies of a book of 500 pages.\n\nAltogether, the human brain is estimated to hold something in the order of 200 exabytes of information, roughly equal to ‘the entire digital content of today’s world’, according to the journal Nature Neuroscience. If that is not the most extraordinary thing in the universe, then we certainly have some wonders yet to find.\n\nThe brain is often depicted as a hungry organ. It makes up just 2 per cent of our body weight, but uses 20 per cent of our energy. In newborn infants it’s no less than 65 per cent. That’s partly why babies sleep all the time — their growing brains exhaust them — and why they have a lot of body fat, to use as an energy reserve when needed.\n\nYour muscles actually use even more of your energy — about a quarter — but you have a lot of muscle; per unit of matter, the brain is by far the most expensive of our organs. But it is also marvellously efficient. Your brain ( ④ ) — about the same as you get in a blueberry muffin. Try running your laptop for 24 hours on a muffin and see how much you get.\n\n【設問】\n本文の『脳の大きな逆説』として述べられている内容はどれですか。", "choices": ["脳は痛みを感じるので世界を直接理解できる", "脳は主に金属とガラスでできている", "世界について知ることは、世界を見たことのない器官によって与えられている", "脳は体重の半分を占めているがエネルギーを使わない"], "correct_index": 2, "explanation": "The great paradox of the brain is that everything you know about the world is provided to you by an organ that has itself never seen that world. とあります。", "source_basis": "materials/original/高校英語・テスト対策テスト/高校英語・テスト対策テスト.txt: Step 3 fourth paragraph, great paradox sentence", "hint": "The great paradox of the brain is that... の後ろをそのまま押さえます。", "phone_a_friend": "挑戦者『もしもし、30秒！本文の海でおぼれそう！』\nケン『落ち着いて、浮き輪は本文中のキーワードです。organ that has itself never seen that world が見えます。』\n挑戦者『ほかの選択肢は？』\nケン『痛み・金属・体重半分は本文と違います。ここは変な深読みをすると英語の森で迷子、しかも出口が文法問題です。』\n挑戦者『つまり？』\nケン『その答えで行ってください。チャイムが鳴る前に着地！』", "phone_persona": "英単語アプリに住んでいそうな友人・ケン", "phone_style": "語義から攻める即答型", "audience_reaction": "会場が『本文にちゃんと書いてある！』とざわめき、数人がうなずきながら拍手しています。", "host_comment": "本文の一文をつかんだ者が、このステージを制します。", "audience_poll": [13, 12, 63, 12], "difficulty_components": {"retrieval_effort": 2, "reasoning_steps": 3, "distractor_similarity": 2, "cross_reference_need": 1}, "difficulty_score": 8}, {"question": "【本文】\nThe most extraordinary thing in the universe is inside your head. You could travel through every inch of outer space and very possibly nowhere ( ① ) the three pounds of spongy mass between your ears.\n\nFor an object of pure wonder, the human brain is extraordinarily unprepossessing. It is, for one thing, 75-80 per cent water, with the rest split mostly between fat and protein. Pretty amazing that three such mundane substances can come together in a way that ( ② ) and all the rest.\n\nIf you were to lift your brain out of your skull, you would almost certainly be surprised at how soft it is. The consistency of the brain has been variously likened to tofu, soft butter or a slightly overcooked blancmange.\n\nThe great paradox of the brain is that everything you know about the world is provided to you by an organ that has itself never seen that world. The brain exists in silence and darkness, like a dungeoned prisoner. It has no pain receptors, literally no feelings. It has never ( ③ ).\n\nTo your brain, the world is just a stream of electrical pulses, like taps of Morse code. And out of this bare and neutral information it creates for you — quite literally creates — a vibrant, three-dimensional, sensually engaging universe. Your brain is you. Everything else is just plumbing and scaffolding.\n\nJust sitting quietly, doing nothing at all, your brain churns through more information in thirty seconds than even the Hubble Space Telescope could process in thirty years. A morsel of cortex one cubic millimetre in size — about the size of a grain of sand — could hold 2,000 terabytes of information, enough to store all the movies ever made, trailers included, or about 1.2 billion copies of a book of 500 pages.\n\nAltogether, the human brain is estimated to hold something in the order of 200 exabytes of information, roughly equal to ‘the entire digital content of today’s world’, according to the journal Nature Neuroscience. If that is not the most extraordinary thing in the universe, then we certainly have some wonders yet to find.\n\nThe brain is often depicted as a hungry organ. It makes up just 2 per cent of our body weight, but uses 20 per cent of our energy. In newborn infants it’s no less than 65 per cent. That’s partly why babies sleep all the time — their growing brains exhaust them — and why they have a lot of body fat, to use as an energy reserve when needed.\n\nYour muscles actually use even more of your energy — about a quarter — but you have a lot of muscle; per unit of matter, the brain is by far the most expensive of our organs. But it is also marvellously efficient. Your brain ( ④ ) — about the same as you get in a blueberry muffin. Try running your laptop for 24 hours on a muffin and see how much you get.\n\n【設問】\n本文の内容として【誤っているもの】はどれですか。", "choices": ["脳は静かで暗い場所に存在する、とたとえられている", "脳にとって世界は電気パルスの流れのようなものだと説明されている", "砂粒ほどの皮質に膨大な情報が入る可能性があると述べられている", "脳は30年かけてもハッブル宇宙望遠鏡の30秒分の情報を処理できないと述べられている"], "correct_index": 3, "explanation": "本文は逆で、脳は30秒で、ハッブル宇宙望遠鏡が30年で処理できる量より多くの情報を処理すると述べています。", "source_basis": "materials/original/高校英語・テスト対策テスト/高校英語・テスト対策テスト.txt: Step 3 sixth paragraph, brain vs Hubble comparison", "hint": "thirty seconds と thirty years の主語を取り違えないことが大事です。", "phone_a_friend": "挑戦者『もしもし、30秒！本文の海でおぼれそう！』\n佐々木先生『落ち着いて、浮き輪は本文中のキーワードです。脳が30秒、Hubble が30年 が見えます。』\n挑戦者『ほかの選択肢は？』\n佐々木先生『主語を逆にしたひっかけです。宇宙望遠鏡もびっくりの反転トラップです。ここは変な深読みをすると英語の森で迷子、しかも出口が文法問題です。』\n挑戦者『つまり？』\n佐々木先生『その答えで行ってください。チャイムが鳴る前に着地！』", "phone_persona": "文法に厳しい英語教師・佐々木先生", "phone_style": "根拠文を先に押さえる堅実型", "audience_reaction": "会場が『本文にちゃんと書いてある！』とざわめき、数人がうなずきながら拍手しています。", "host_comment": "本文の一文をつかんだ者が、このステージを制します。", "audience_poll": [18, 19, 16, 47], "difficulty_components": {"retrieval_effort": 3, "reasoning_steps": 4, "distractor_similarity": 4, "cross_reference_need": 1}, "difficulty_score": 12}, {"question": "【本文】\nThe most extraordinary thing in the universe is inside your head. You could travel through every inch of outer space and very possibly nowhere ( ① ) the three pounds of spongy mass between your ears.\n\nFor an object of pure wonder, the human brain is extraordinarily unprepossessing. It is, for one thing, 75-80 per cent water, with the rest split mostly between fat and protein. Pretty amazing that three such mundane substances can come together in a way that ( ② ) and all the rest.\n\nIf you were to lift your brain out of your skull, you would almost certainly be surprised at how soft it is. The consistency of the brain has been variously likened to tofu, soft butter or a slightly overcooked blancmange.\n\nThe great paradox of the brain is that everything you know about the world is provided to you by an organ that has itself never seen that world. The brain exists in silence and darkness, like a dungeoned prisoner. It has no pain receptors, literally no feelings. It has never ( ③ ).\n\nTo your brain, the world is just a stream of electrical pulses, like taps of Morse code. And out of this bare and neutral information it creates for you — quite literally creates — a vibrant, three-dimensional, sensually engaging universe. Your brain is you. Everything else is just plumbing and scaffolding.\n\nJust sitting quietly, doing nothing at all, your brain churns through more information in thirty seconds than even the Hubble Space Telescope could process in thirty years. A morsel of cortex one cubic millimetre in size — about the size of a grain of sand — could hold 2,000 terabytes of information, enough to store all the movies ever made, trailers included, or about 1.2 billion copies of a book of 500 pages.\n\nAltogether, the human brain is estimated to hold something in the order of 200 exabytes of information, roughly equal to ‘the entire digital content of today’s world’, according to the journal Nature Neuroscience. If that is not the most extraordinary thing in the universe, then we certainly have some wonders yet to find.\n\nThe brain is often depicted as a hungry organ. It makes up just 2 per cent of our body weight, but uses 20 per cent of our energy. In newborn infants it’s no less than 65 per cent. That’s partly why babies sleep all the time — their growing brains exhaust them — and why they have a lot of body fat, to use as an energy reserve when needed.\n\nYour muscles actually use even more of your energy — about a quarter — but you have a lot of muscle; per unit of matter, the brain is by far the most expensive of our organs. But it is also marvellously efficient. Your brain ( ④ ) — about the same as you get in a blueberry muffin. Try running your laptop for 24 hours on a muffin and see how much you get.\n\n【設問】\n脳のエネルギー使用について、本文の内容に合うものはどれですか。", "choices": ["脳は体重の約2%だが、エネルギーの約20%を使う", "脳は体重の20%で、エネルギーを2%しか使わない", "新生児の脳はエネルギーをまったく使わない", "筋肉は体内に少ないので、合計では脳より必ず少ないエネルギーしか使わない"], "correct_index": 0, "explanation": "The brain ... makes up just 2 per cent of our body weight, but uses 20 per cent of our energy. と明記されています。", "source_basis": "materials/original/高校英語・テスト対策テスト/高校英語・テスト対策テスト.txt: Step 3 eighth paragraph, brain weight and energy", "hint": "2 per cent と 20 per cent の対応を確認します。", "phone_a_friend": "挑戦者『もしもし、30秒！本文の海でおぼれそう！』\nミカ先輩『落ち着いて、浮き輪は本文中のキーワードです。2% of body weight / 20% of energy が見えます。』\n挑戦者『ほかの選択肢は？』\nミカ先輩『数字を入れ替えた選択肢に注意です。ここは変な深読みをすると英語の森で迷子、しかも出口が文法問題です。』\n挑戦者『つまり？』\nミカ先輩『その答えで行ってください。チャイムが鳴る前に着地！』", "phone_persona": "長文読解が得意な塾講師・ミカ先輩", "phone_style": "消去法で詰める冷静型", "audience_reaction": "会場が『本文にちゃんと書いてある！』とざわめき、数人がうなずきながら拍手しています。", "host_comment": "本文の一文をつかんだ者が、このステージを制します。", "audience_poll": [66, 12, 10, 12], "difficulty_components": {"retrieval_effort": 2, "reasoning_steps": 2, "distractor_similarity": 3, "cross_reference_need": 1}, "difficulty_score": 8}, {"question": "【本文】\nIn recent years, the way we describe people has changed a lot. Not so long ago, many jobs had two names, depending on whether they were done by a man or a woman.\n\nThese days, most of the “-ess” names have disappeared as a result of a huge social movement to make men and women equal in the workplace. We’ll still often hear ‘actress’, ‘waitress’, and a few others, but it’s a long time ( ② ) I’ve heard female poets and sculptors called ‘poetesses’ and ‘sculptresses’. They’re just plain ‘poets’ and ‘sculptors’ now.\n\nOn aeroplanes the cabin crew are ‘flight attendants’, and in police stations we find only ‘police officers’.\n\nSometimes we come across difficulties when we try to talk about certain groups of people.\n\nWhat should we call old people? The ‘aged’, the ‘elderly’, ‘senior citizens’, or something else?\n\nWhat should we call people who have to use a wheelchair? ‘Handicapped’, ‘disabled’, ‘differently abled’, ‘physically challenged’ or something else?\n\nWhat should we call people who are fat? Should we call them ‘overweight’, ‘differently sized’, ‘plus-sized’, or something else?\n\nShops that sell clothes have real problems with this.\n\n【設問】\n本文によると、以前は多くの職業名に2つの名前があった理由はどれですか。", "choices": ["その仕事をする人が男性か女性かによって名前が分かれていたから", "職場によって給料の単位が違っていたから", "飛行機と警察署でだけ使う名前が決められていたから", "詩人と彫刻家が必ず同じ職業だったから"], "correct_index": 0, "explanation": "many jobs had two names, depending on whether they were done by a man or a woman とあります。", "source_basis": "materials/original/高校英語・テスト対策テスト/高校英語・テスト対策テスト.txt: L05 workbook Step 2 ① first paragraph", "hint": "depending on whether they were done by a man or a woman が答えです。", "phone_a_friend": "挑戦者『もしもし、30秒！本文の海でおぼれそう！』\nリョウ『落ち着いて、浮き輪は本文中のキーワードです。depending on whether ... man or woman が見えます。』\n挑戦者『ほかの選択肢は？』\nリョウ『職業名が性別で分かれていた話です。ここは変な深読みをすると英語の森で迷子、しかも出口が文法問題です。』\n挑戦者『つまり？』\nリョウ『その答えで行ってください。チャイムが鳴る前に着地！』", "phone_persona": "暗記カード職人の同級生・リョウ", "phone_style": "キーワード連想型", "audience_reaction": "会場が『本文にちゃんと書いてある！』とざわめき、数人がうなずきながら拍手しています。", "host_comment": "本文の一文をつかんだ者が、このステージを制します。", "audience_poll": [68, 11, 11, 10], "difficulty_components": {"retrieval_effort": 1, "reasoning_steps": 2, "distractor_similarity": 2, "cross_reference_need": 1}, "difficulty_score": 6}, {"question": "【本文】\nIn recent years, the way we describe people has changed a lot. Not so long ago, many jobs had two names, depending on whether they were done by a man or a woman.\n\nThese days, most of the “-ess” names have disappeared as a result of a huge social movement to make men and women equal in the workplace. We’ll still often hear ‘actress’, ‘waitress’, and a few others, but it’s a long time ( ② ) I’ve heard female poets and sculptors called ‘poetesses’ and ‘sculptresses’. They’re just plain ‘poets’ and ‘sculptors’ now.\n\nOn aeroplanes the cabin crew are ‘flight attendants’, and in police stations we find only ‘police officers’.\n\nSometimes we come across difficulties when we try to talk about certain groups of people.\n\nWhat should we call old people? The ‘aged’, the ‘elderly’, ‘senior citizens’, or something else?\n\nWhat should we call people who have to use a wheelchair? ‘Handicapped’, ‘disabled’, ‘differently abled’, ‘physically challenged’ or something else?\n\nWhat should we call people who are fat? Should we call them ‘overweight’, ‘differently sized’, ‘plus-sized’, or something else?\n\nShops that sell clothes have real problems with this.\n\n【設問】\n空所（②）に入れるのに最も適切な語はどれですか。", "choices": ["for", "until", "since", "if"], "correct_index": 2, "explanation": "It’s a long time since I’ve heard ... で『〜を聞いてから長い時間がたつ』という意味になります。", "source_basis": "materials/original/高校英語・テスト対策テスト/高校英語・テスト対策テスト.txt: L05 workbook Step 2 ① second paragraph, blank ②", "hint": "It’s a long time since ... の形を確認します。", "phone_a_friend": "挑戦者『もしもし、30秒！本文の海でおぼれそう！』\nナオミさん『落ち着いて、浮き輪は本文中のキーワードです。It’s a long time since ... が見えます。』\n挑戦者『ほかの選択肢は？』\nナオミさん『for は期間を直接置くときに使いますが、ここは節が続きます。ここは変な深読みをすると英語の森で迷子、しかも出口が文法問題です。』\n挑戦者『つまり？』\nナオミさん『その答えで行ってください。チャイムが鳴る前に着地！』", "phone_persona": "留学経験のある叔母・ナオミさん", "phone_style": "英文の流れで読む直感型", "audience_reaction": "会場が『本文にちゃんと書いてある！』とざわめき、数人がうなずきながら拍手しています。", "host_comment": "本文の一文をつかんだ者が、このステージを制します。", "audience_poll": [18, 12, 60, 10], "difficulty_components": {"retrieval_effort": 1, "reasoning_steps": 2, "distractor_similarity": 2, "cross_reference_need": 1}, "difficulty_score": 6}, {"question": "【本文】\nIn the US, people worried for years about how best to describe black people. The word ‘negro’ was felt to be offensive, ( ① ) was a phrase like ‘the blacks’. Eventually the name ‘African-American’ became popular, and it is still widespread now. But there’s no guarantee that today’s popular name will still be here in 10 years’ time.\n\nGovernments, employers, and other social groups sometimes try to sort out the problem by favouring one name and banning another. ‘That’s the name everyone should use’, they say. And if we don’t use it, we can get into trouble. We might be fined or lose our jobs if we don’t use the ‘correct’ names.\n\nThis is why we see the phrase ‘politically correct’ used so much these days. To say that a name is politically correct (or ‘PC’ for short) means that it’s the official name for something. It also means that this name is supposed to give no offence to the people it refers to.\n\nPolitical correctness was a good idea to start with. But unfortunately, people started imagining that they were offending someone when in fact they weren’t. And some went out of their way to avoid using words which actually weren’t offensive at all.\n\nBecause they were scared they might be criticised, they invented ways of talking which were very bizarre and people just laughed at them. It still happens today. We hear comedians joking about people with false teeth being ‘dentally challenged’, for example.\n\n【設問】\n空所（①）に入れるのに最も適切な語はどれですか。", "choices": ["that", "what", "as", "by"], "correct_index": 2, "explanation": "A was felt to be offensive, as was B. で『Aが不快だと感じられ、Bもそうだった』という構文です。", "source_basis": "materials/original/高校英語・テスト対策テスト/高校英語・テスト対策テスト.txt: L05 workbook Step 2 ② first paragraph, blank ①", "hint": "as was a phrase like ... の倒置に注目します。", "phone_a_friend": "挑戦者『もしもし、30秒！本文の海でおぼれそう！』\nタカさん『落ち着いて、浮き輪は本文中のキーワードです。as was B = Bもそうだった が見えます。』\n挑戦者『ほかの選択肢は？』\nタカさん『was が続くので that/what/by では形が崩れます。ここは変な深読みをすると英語の森で迷子、しかも出口が文法問題です。』\n挑戦者『つまり？』\nタカさん『その答えで行ってください。チャイムが鳴る前に着地！』", "phone_persona": "図解好きの先輩PM・タカさん", "phone_style": "構造化して判断する分析型", "audience_reaction": "会場が『本文にちゃんと書いてある！』とざわめき、数人がうなずきながら拍手しています。", "host_comment": "本文の一文をつかんだ者が、このステージを制します。", "audience_poll": [21, 14, 51, 14], "difficulty_components": {"retrieval_effort": 2, "reasoning_steps": 4, "distractor_similarity": 3, "cross_reference_need": 1}, "difficulty_score": 10}, {"question": "【本文】\nIn the US, people worried for years about how best to describe black people. The word ‘negro’ was felt to be offensive, ( ① ) was a phrase like ‘the blacks’. Eventually the name ‘African-American’ became popular, and it is still widespread now. But there’s no guarantee that today’s popular name will still be here in 10 years’ time.\n\nGovernments, employers, and other social groups sometimes try to sort out the problem by favouring one name and banning another. ‘That’s the name everyone should use’, they say. And if we don’t use it, we can get into trouble. We might be fined or lose our jobs if we don’t use the ‘correct’ names.\n\nThis is why we see the phrase ‘politically correct’ used so much these days. To say that a name is politically correct (or ‘PC’ for short) means that it’s the official name for something. It also means that this name is supposed to give no offence to the people it refers to.\n\nPolitical correctness was a good idea to start with. But unfortunately, people started imagining that they were offending someone when in fact they weren’t. And some went out of their way to avoid using words which actually weren’t offensive at all.\n\nBecause they were scared they might be criticised, they invented ways of talking which were very bizarre and people just laughed at them. It still happens today. We hear comedians joking about people with false teeth being ‘dentally challenged’, for example.\n\n【設問】\npolitically correct の説明として【誤っているもの】はどれですか。", "choices": ["それはあるものを表す公式の名称という意味を持つ", "PC とは、どんな語でも必ず冗談として使うべきだという意味である", "その名称が指す人々に不快感を与えないはずだという意味もある", "PC は politically correct の短縮表現として示されている"], "correct_index": 1, "explanation": "本文では PC は official name であり、give no offence を意図する名称だと説明されています。『どんな語でも冗談として使うべき』とは述べていません。", "source_basis": "materials/original/高校英語・テスト対策テスト/高校英語・テスト対策テスト.txt: L05 workbook Step 2 ② third paragraph, politically correct definition", "hint": "To say that a name is politically correct means... を見ます。", "phone_a_friend": "挑戦者『もしもし、30秒！本文の海でおぼれそう！』\nケン『落ち着いて、浮き輪は本文中のキーワードです。official name / give no offence が見えます。』\n挑戦者『ほかの選択肢は？』\nケン『冗談の話は comedians の例で、PC の定義ではありません。ここは変な深読みをすると英語の森で迷子、しかも出口が文法問題です。』\n挑戦者『つまり？』\nケン『その答えで行ってください。チャイムが鳴る前に着地！』", "phone_persona": "英単語アプリに住んでいそうな友人・ケン", "phone_style": "語義から攻める即答型", "audience_reaction": "会場が『本文にちゃんと書いてある！』とざわめき、数人がうなずきながら拍手しています。", "host_comment": "本文の一文をつかんだ者が、このステージを制します。", "audience_poll": [18, 50, 17, 15], "difficulty_components": {"retrieval_effort": 2, "reasoning_steps": 3, "distractor_similarity": 3, "cross_reference_need": 1}, "difficulty_score": 9}, {"question": "【本文】\nMany people think that the PC movement has gone too far in making us sensitive to words that are in fact quite innocent.\n\nWhen the word ‘black’ (meaning a person with black skin) was first thought to be insulting, many stories came out of the US about people who tried to avoid using it in any circumstance. They were scared of asking for a ‘black coffee’, so they asked for ‘coffee ( ② ) milk’ instead. Teachers were scared to talk about ‘blackboards’.\n\nEvery now and then we read about such things in the papers. The proposals often cause a quarrel, because many people think they’re ridiculous.\n\nAnd now I get greetings cards at Christmas which say, ‘Happy Holidays’, not ‘Happy Christmas’. I imagine the senders chose them because they were worried I might be offended if I received a card celebrating a Christian festival. That’s a real shame.\n\nI know people who belong to all sorts of religions — Christians, Hindus, Jews, Muslims — and who send each other greetings cards when the time comes to celebrate their different festivals. They delight in the diversity.\n\nI know people with no religious background at all who are just as delighted to send or receive a card around the time of a festival. That’s how it should be, to my mind.\n\nI hope the day never comes ( ④ ) all cards say only ‘Happy Holidays’.\n\nWhether that happens or not won’t be ( ⑤ ) to me. It’s ( ⑤ ) to the next generation to decide whether political correctness has gone too far. That means you.\n\n【設問】\n空所（②）に入れるのに最も適切な語はどれですか。", "choices": ["with", "in", "on", "without"], "correct_index": 3, "explanation": "black coffee は通常『ミルクなしのコーヒー』なので、black という語を避けて coffee without milk と言った、という流れです。", "source_basis": "materials/original/高校英語・テスト対策テスト/高校英語・テスト対策テスト.txt: L05 workbook Step 2 ③ second paragraph, blank ②", "hint": "black coffee の言い換えを考えます。", "phone_a_friend": "挑戦者『もしもし、30秒！本文の海でおぼれそう！』\n佐々木先生『落ち着いて、浮き輪は本文中のキーワードです。black coffee = coffee without milk が見えます。』\n挑戦者『ほかの選択肢は？』\n佐々木先生『with milk だと意味が変わってカフェオレ寄りになります。ここは変な深読みをすると英語の森で迷子、しかも出口が文法問題です。』\n挑戦者『つまり？』\n佐々木先生『その答えで行ってください。チャイムが鳴る前に着地！』", "phone_persona": "文法に厳しい英語教師・佐々木先生", "phone_style": "根拠文を先に押さえる堅実型", "audience_reaction": "会場が『本文にちゃんと書いてある！』とざわめき、数人がうなずきながら拍手しています。", "host_comment": "本文の一文をつかんだ者が、このステージを制します。", "audience_poll": [18, 10, 9, 63], "difficulty_components": {"retrieval_effort": 1, "reasoning_steps": 2, "distractor_similarity": 2, "cross_reference_need": 1}, "difficulty_score": 6}, {"question": "【本文】\nMany people think that the PC movement has gone too far in making us sensitive to words that are in fact quite innocent.\n\nWhen the word ‘black’ (meaning a person with black skin) was first thought to be insulting, many stories came out of the US about people who tried to avoid using it in any circumstance. They were scared of asking for a ‘black coffee’, so they asked for ‘coffee ( ② ) milk’ instead. Teachers were scared to talk about ‘blackboards’.\n\nEvery now and then we read about such things in the papers. The proposals often cause a quarrel, because many people think they’re ridiculous.\n\nAnd now I get greetings cards at Christmas which say, ‘Happy Holidays’, not ‘Happy Christmas’. I imagine the senders chose them because they were worried I might be offended if I received a card celebrating a Christian festival. That’s a real shame.\n\nI know people who belong to all sorts of religions — Christians, Hindus, Jews, Muslims — and who send each other greetings cards when the time comes to celebrate their different festivals. They delight in the diversity.\n\nI know people with no religious background at all who are just as delighted to send or receive a card around the time of a festival. That’s how it should be, to my mind.\n\nI hope the day never comes ( ④ ) all cards say only ‘Happy Holidays’.\n\nWhether that happens or not won’t be ( ⑤ ) to me. It’s ( ⑤ ) to the next generation to decide whether political correctness has gone too far. That means you.\n\n【設問】\n本文の内容として【誤っているもの】はどれですか。", "choices": ["筆者は、多様な宗教の祭りにカードを送り合う人々を知っている", "筆者は、すべてのカードが Happy Holidays だけになる日が来ないことを望んでいる", "PCが行き過ぎたかどうかを決めるのは次の世代だと述べている", "筆者は、宗教的背景のない人は祭りの時期にカードを受け取っても喜ばないと述べている"], "correct_index": 3, "explanation": "本文は、宗教的背景がない人々も祭りの時期にカードを送ったり受け取ったりして喜ぶ、と述べています。", "source_basis": "materials/original/高校英語・テスト対策テスト/高校英語・テスト対策テスト.txt: L05 workbook Step 2 ③ sixth-seventh paragraphs, cards and diversity", "hint": "I know people with no religious background at all... の文を確認します。", "phone_a_friend": "挑戦者『もしもし、30秒！本文の海でおぼれそう！』\nミカ先輩『落ち着いて、浮き輪は本文中のキーワードです。no religious background の人も delighted が見えます。』\n挑戦者『ほかの選択肢は？』\nミカ先輩『喜ばない、ではなく just as delighted です。ここは変な深読みをすると英語の森で迷子、しかも出口が文法問題です。』\n挑戦者『つまり？』\nミカ先輩『その答えで行ってください。チャイムが鳴る前に着地！』", "phone_persona": "長文読解が得意な塾講師・ミカ先輩", "phone_style": "消去法で詰める冷静型", "audience_reaction": "会場が『本文にちゃんと書いてある！』とざわめき、数人がうなずきながら拍手しています。", "host_comment": "本文の一文をつかんだ者が、このステージを制します。", "audience_poll": [18, 19, 16, 47], "difficulty_components": {"retrieval_effort": 2, "reasoning_steps": 3, "distractor_similarity": 3, "cross_reference_need": 1}, "difficulty_score": 9}]};
+      const letters = ['A', 'B', 'C', 'D'];
+      const questions = quizData.questions || [];
+      const prizeLadder = (quizData.meta && quizData.meta.prize_ladder) || [];
+      const difficultyMax = questions.reduce((acc, question) => {
+        if (!question) return acc;
+        const score = question.difficulty_score;
+        return typeof score === 'number' && Number.isFinite(score) ? Math.max(acc, score) : acc;
+      }, 0);
+      const currencySymbol =
+        quizData.meta && typeof quizData.meta.currency_symbol === 'string' && quizData.meta.currency_symbol.trim()
+          ? quizData.meta.currency_symbol.trim()
+          : '¥';
+      const currencyPosition =
+        quizData.meta && quizData.meta.currency_position === 'suffix' ? 'suffix' : 'prefix';
+
+    let currentIndex = 0;
+    let feedback = null;
+    let gameOver = false;
+    let won = false;
+    let usedHints = [];
+    let hiddenBy5050 = [];
+    let celebrationTimers = [];
+    let lastSelectedIndex = null;
+    let phoneTimerId = null;
+    let phoneSecondsLeft = 0;
+
+    const metaEl = document.getElementById('meta');
+    const sourceDrawerEl = document.getElementById('sourceDrawer');
+    const questionTitleEl = document.getElementById('questionTitle');
+    const questionBodyEl = document.getElementById('questionBody');
+    const choicesEl = document.getElementById('choices');
+    const hintOutputEl = document.getElementById('hintOutput');
+    const feedbackEl = document.getElementById('feedback');
+    const nextBtn = document.getElementById('nextBtn');
+    const restartBtn = document.getElementById('restartBtn');
+    const statusEl = document.getElementById('status');
+    const ladderEl = document.getElementById('ladder');
+    const hint5050Btn = document.getElementById('hint5050Btn');
+    const hintPhoneBtn = document.getElementById('hintPhoneBtn');
+    const hintAudienceBtn = document.getElementById('hintAudienceBtn');
+    const coinLayerEl = document.getElementById('coinLayer');
+    const balloonLayerEl = document.getElementById('balloonLayer');
+
+    function clamp(value, min, max) {
+      return Math.min(max, Math.max(min, value));
+    }
+
+    function lerp(a, b, t) {
+      return a + (b - a) * t;
+    }
+
+    function difficulty01(question, index) {
+      if (question && typeof question.difficulty_score === 'number' && Number.isFinite(question.difficulty_score) && difficultyMax > 0) {
+        return clamp(question.difficulty_score / difficultyMax, 0, 1);
+      }
+      const denom = Math.max(1, questions.length - 1);
+      return clamp(index / denom, 0, 1);
+    }
+
+    function normalizeToHundred(values) {
+      const safe = values.map(value => (typeof value === 'number' && Number.isFinite(value) ? Math.max(0, value) : 0));
+      const floored = safe.map(value => Math.floor(value));
+      let sum = floored.reduce((acc, value) => acc + value, 0);
+      const fractions = safe.map((value, index) => ({ index, frac: value - floored[index] }));
+      fractions.sort((a, b) => b.frac - a.frac);
+      let remaining = 100 - sum;
+      let cursor = 0;
+      while (remaining > 0 && cursor < fractions.length) {
+        floored[fractions[cursor].index] += 1;
+        remaining -= 1;
+        cursor += 1;
+        if (cursor >= fractions.length) cursor = 0;
+      }
+      while (remaining < 0) {
+        const idx = floored.findIndex(value => value > 0);
+        if (idx === -1) break;
+        floored[idx] -= 1;
+        remaining += 1;
+      }
+      sum = floored.reduce((acc, value) => acc + value, 0);
+      if (sum !== 100) {
+        const diff = 100 - sum;
+        floored[0] = Math.max(0, floored[0] + diff);
+      }
+      return floored;
+    }
+
+    function generateAudiencePoll(question) {
+      const d01 = difficulty01(question, currentIndex);
+      const available = [0, 1, 2, 3].filter(index => !hiddenBy5050.includes(index));
+
+      let basePoll = null;
+      if (question && Array.isArray(question.audience_poll) && question.audience_poll.length === 4) {
+        const normalized = question.audience_poll.map(value => (typeof value === 'number' && Number.isFinite(value) ? value : 0));
+        const sum = normalized.reduce((acc, value) => acc + value, 0);
+        if (sum > 0) {
+          basePoll = normalized.map(value => (value / sum) * 100);
+        }
+      }
+
+      if (!basePoll) {
+        basePoll = [0, 0, 0, 0];
+        const correctBase = lerp(74, 34, d01);
+        const remainder = 100 - correctBase;
+        basePoll[question.correct_index] = correctBase;
+        const wrongIndexes = [0, 1, 2, 3].filter(index => index !== question.correct_index);
+        const splits = d01 < 0.3 ? [0.58, 0.27, 0.15] : d01 < 0.7 ? [0.42, 0.33, 0.25] : [0.36, 0.34, 0.30];
+        wrongIndexes.forEach((idx, splitIndex) => {
+          basePoll[idx] = remainder * splits[splitIndex];
+        });
+      }
+
+      const alpha = lerp(1.32, 0.66, d01);
+      let weights = basePoll.map(value => Math.max(0.0001, value / 100));
+      weights = weights.map((weight, index) => (hiddenBy5050.includes(index) ? 0 : Math.pow(weight, alpha)));
+      const totalWeight = weights.reduce((acc, value) => acc + value, 0) || 1;
+      let poll = weights.map(weight => (weight / totalWeight) * 100);
+
+      const wrongChance = clamp((d01 - 0.78) / 0.22, 0, 1) * 0.42;
+      if (available.length >= 2 && Math.random() < wrongChance) {
+        const wrongIndexes = available.filter(index => index !== question.correct_index);
+        const wrongIndex = wrongIndexes[Math.floor(Math.random() * wrongIndexes.length)];
+        const correctIndex = question.correct_index;
+        const correctValue = poll[correctIndex];
+        const wrongValue = poll[wrongIndex];
+        if (correctValue > wrongValue) {
+          const boostedWrong = (correctValue * 0.82) + (wrongValue * 0.18);
+          const loweredCorrect = (correctValue + wrongValue) - boostedWrong;
+          poll[wrongIndex] = boostedWrong;
+          poll[correctIndex] = Math.max(0, loweredCorrect);
+        }
+      }
+
+      poll = normalizeToHundred(poll);
+      hiddenBy5050.forEach(index => {
+        poll[index] = 0;
+      });
+      const sum = poll.reduce((acc, value) => acc + value, 0);
+      if (sum !== 100) {
+        const availableIndexes = [0, 1, 2, 3].filter(index => !hiddenBy5050.includes(index));
+        if (availableIndexes.length) {
+          poll[availableIndexes[0]] = Math.max(0, poll[availableIndexes[0]] + (100 - sum));
+        }
+      }
+      return poll;
+    }
+
+    function audienceComment(poll) {
+      const available = [0, 1, 2, 3].filter(index => !hiddenBy5050.includes(index));
+      const ranked = available.slice().sort((a, b) => poll[b] - poll[a]);
+      const top = ranked[0];
+      const second = ranked[1];
+      const topValue = poll[top];
+      const secondValue = typeof second === 'number' ? poll[second] : 0;
+      const gap = topValue - secondValue;
+      if (available.length === 1) return '会場も選択肢が絞られています。';
+      if (topValue >= 65 && gap >= 20) return `会場はほぼ「${letters[top]}」で固まっています。`;
+      if (topValue >= 45 && gap >= 8) return `「${letters[top]}」優勢ですが、「${letters[second]}」も追っています。`;
+      if (topValue >= 40) return '会場もかなり割れています…（僅差です）';
+      return '会場は大混戦です…（ほぼ横並び）';
+    }
+
+    function audienceReaction(question, poll) {
+      if (question && typeof question.audience_reaction === 'string' && question.audience_reaction.trim()) {
+        return question.audience_reaction.trim();
+      }
+      const sorted = poll.slice().sort((a, b) => b - a);
+      const gap = sorted[0] - sorted[1];
+      if (sorted[0] >= 70) return pickOne(['集計が出た瞬間、会場から大きなどよめきと拍手が起こりました。', '客席のあちこちで「やっぱり！」という声が上がっています。', '会場は自信ありげ。結果を見て力強くうなずく人が目立ちます。']);
+      if (gap <= 5) return pickOne(['数字が出るたびに客席の空気が揺れています。完全に意見が割れました。', '会場から困ったような笑い声。隣同士で相談したくなる接戦です。', '結果を見た観客もざわざわ。誰も決め手を持っていないようです。']);
+      return pickOne(['優勢な選択肢に拍手が集まる一方、別の席から慎重なざわめきも聞こえます。', '会場は少し安心した様子ですが、まだ異論も残っているようです。', '客席には「それだ」という表情と「本当に？」という表情が入り混じっています。']);
+    }
+
+    function hostAudienceComment(question, poll) {
+      if (question && typeof question.host_comment === 'string' && question.host_comment.trim()) {
+        return question.host_comment.trim();
+      }
+      const top = poll.indexOf(Math.max(...poll));
+      const sorted = poll.slice().sort((a, b) => b - a);
+      const gap = sorted[0] - sorted[1];
+      if (gap <= 5) return pickOne(['司会者「これは悩ましい。会場もあなたと同じ顔をしています。」', '司会者「見事に割れました。最後に決めるのは、挑戦者のあなたです。」']);
+      if (sorted[0] >= 65) return pickOne([`司会者「会場はかなり強く${letters[top]}を推しています。信じますか？」`, `司会者「${letters[top]}に大きく傾きました。ただし、会場がいつも正しいとは限りません。」`]);
+      return pickOne([`司会者「${letters[top]}が一歩リード。とはいえ、決定打とまでは言えません。」`, '司会者「参考にはなります。しかし、この数字をどう読むかが勝負です。」']);
+    }
+
+    function pickOne(values) {
+      return values[Math.floor(Math.random() * values.length)];
+    }
+
+    function cssStringLiteral(value) {
+      const s = typeof value === 'string' ? value : '';
+      return '"' + s
+        .replace(/\\/g, '\\\\')
+        .replace(/"/g, '\"')
+        .replace(/\r/g, '')
+        .replace(/\n/g, '\\A ') + '"';
+    }
+
+    function shorten(text, maxLen) {
+      const s = typeof text === 'string' ? text.trim() : '';
+      if (!s) return '';
+      if (s.length <= maxLen) return s;
+      return s.slice(0, Math.max(0, maxLen - 1)).trimEnd() + '…';
+    }
+
+    function phonePersonaFor(question) {
+      if (question && typeof question.phone_persona === 'string' && question.phone_persona.trim()) {
+        return { label: question.phone_persona.trim(), name: question.phone_persona.trim() };
+      }
+      const source = [
+        question && question.question,
+        question && question.source_basis,
+        quizData && quizData.meta && quizData.meta.title,
+        quizData && quizData.meta && quizData.meta.project_title
+      ].filter(Boolean).join(' ');
+      const pools = [
+        { pattern: /英語|英文|語学|文法|単語|国語|文学|漢字/, values: ['英語教師のエミ先生', '言葉マニアの古書店主・栞さん', '同時通訳者のレオさん', '校正者の文さん'] },
+        { pattern: /歴史|戦国|江戸|古代|世界史|日本史|城|武将/, values: ['歴史研究家の時田先生', 'お城巡りが趣味の真壁さん', '古文書解読員の史子さん', '時代劇監修者の陣内さん'] },
+        { pattern: /科学|物理|化学|生物|宇宙|数学|天文|実験/, values: ['理科教師の星野先生', '町の発明家・ひらめき博士', '天文台職員のルナさん', '実験好きの白衣さん'] },
+        { pattern: /音楽|歌|曲|ライブ|コンサート|アルバム|楽器/, values: ['レコード店員の音羽さん', 'ライブ通いのリズムさん', '編曲家のハーモニー先生', '音楽ライターのメロディさん'] },
+        { pattern: /スポーツ|野球|サッカー|テニス|五輪|選手|試合/, values: ['スポーツ実況者の速水さん', 'データ分析好きのスコアさん', '元コーチの勝田さん', 'スタジアム通いの応援団長'] },
+        { pattern: /料理|食|レシピ|菓子|酒|野菜|グルメ/, values: ['料理研究家の味野先生', '商店街の八百屋さん', '食べ歩き王の満腹さん', '喫茶店マスターの香さん'] },
+        { pattern: /映画|ドラマ|漫画|アニメ|ゲーム|芸能|俳優/, values: ['映像評論家のシネマさん', 'サブカル店長のポップさん', '舞台スタッフの幕内さん', 'ゲーム博士のドットさん'] },
+        { pattern: /地理|旅行|国|都市|鉄道|駅|観光/, values: ['旅行添乗員の旅野さん', '地図マニアの方角さん', '鉄道好きのレールさん', '世界一周経験者の巡さん'] }
+      ];
+      const matched = pools.find(pool => pool.pattern.test(source));
+      const general = ['博識な図書館司書・しおりさん', '雑学王の豆田さん', '慎重派の親友・考太郎', '直感派のいとこ・ひらめきさん', 'クイズ研究会の部長'];
+      const label = pickOne(matched ? matched.values : general);
+      return { label, name: label };
+    }
+
+    function generatePhoneCall(question) {
+      const d01 = difficulty01(question, currentIndex);
+      const available = [0, 1, 2, 3].filter(index => !hiddenBy5050.includes(index));
+
+      const baseCorrect = lerp(0.92, 0.52, d01);
+      const choiceBonus = available.length === 2 ? 0.1 : available.length === 3 ? 0.06 : 0;
+      const pCorrect = clamp(baseCorrect + choiceBonus, 0.18, 0.96);
+      const pGivesFinal = clamp(lerp(0.98, 0.68, d01), 0.55, 0.98);
+
+      try {
+        if (typeof window !== 'undefined' && typeof window.millionairePhoneCallAI === 'function') {
+          const aiText = window.millionairePhoneCallAI({
+            question,
+            difficulty01: d01,
+            availableIndexes: available.slice(),
+            letters: letters.slice()
+          });
+          if (typeof aiText === 'string' && aiText.trim()) return aiText.trim();
+        }
+      } catch (e) {}
+
+      const persona = phonePersonaFor(question);
+      const friend = persona.name;
+      const lines = [];
+
+      const questionText = question && typeof question.question === 'string' ? question.question : '';
+      const categoryView =
+        /英語|英文|文法|単語|国語|文学/.test(questionText) ? '言葉の使われ方' :
+        /歴史|戦国|江戸|古代/.test(questionText) ? '時代背景と前後関係' :
+        /科学|物理|化学|生物|宇宙|数学/.test(questionText) ? '原理と条件' :
+        /歌詞|音楽|曲|ライブ|コンサート/.test(questionText) ? '音楽の流れと語感' :
+        /スポーツ|試合|選手/.test(questionText) ? '記録と試合展開' :
+        /料理|食|レシピ/.test(questionText) ? '材料と調理の筋道' :
+        'テーマ固有の文脈';
+
+      const availableLabels = available.map(index => `${letters[index]}「${shorten(question.choices[index], 12)}」`);
+      const correctIndex = question && typeof question.correct_index === 'number' ? question.correct_index : 0;
+      const wrongPool = available.filter(index => index !== correctIndex);
+      const wrongIndex = wrongPool.length ? wrongPool[Math.floor(Math.random() * wrongPool.length)] : correctIndex;
+      const easyMode = d01 < 0.3;
+      const leanIndex =
+        easyMode ? correctIndex :
+        (Math.random() < pCorrect ? correctIndex : wrongIndex);
+      const pairIndex = (leanIndex === correctIndex ? wrongIndex : correctIndex);
+      const pairIsValid = pairIndex !== null && pairIndex !== undefined && pairIndex !== leanIndex && available.includes(pairIndex);
+
+      lines.push(pickOne([
+        `もしもし、${friend}です。いま大丈夫？`,
+        `はい、${friend}です。クイズの電話だね？`,
+        `${friend}です！ 30秒しかないんだよね、急ごう。`,
+        `もしもし！ ${friend}、このテーマなら少し力になれるかも。`
+      ]));
+      const authoredPhone = question && typeof question.phone_a_friend === 'string' ? question.phone_a_friend.trim() : '';
+      if (authoredPhone && authoredPhone !== question.hint && Math.random() < 0.7) {
+        lines.push(shorten(authoredPhone, 90));
+      }
+
+      const hesitationPool = [
+        'うーん…',
+        'えっと…',
+        'ちょっと待って…',
+        'あれ…？',
+        'いや、待てよ…',
+        '一回落ち着く…',
+        '表面だけ読むと危ない気がする…',
+        'ここ、ひっかけの匂いする…',
+        '逆を選ばせに来てない？',
+        'うわ、記憶の引き出しが足りない…'
+      ];
+      const pushHesitations = (count) => {
+        const n = Math.max(0, Math.min(count, hesitationPool.length));
+        for (let i = 0; i < n; i += 1) {
+          const pick = hesitationPool.splice(Math.floor(Math.random() * hesitationPool.length), 1)[0];
+          if (pick) lines.push(pick);
+        }
+      };
+
+      const snapIntro = pickOne([
+        'これ、ズバッと言うね。',
+        'うん、これは即答できる。',
+        '大丈夫。ここは迷わない。'
+      ]);
+      const deepIntro = pickOne([
+        'うわ、これは細かいとこ突いてくるね…',
+        '待って、これ相当むずかしい。断言は危ない…',
+        'これは知識だけじゃなくて空気感の再現が要るやつ…'
+      ]);
+      const midIntro = pickOne([
+        '微妙だね…でも絞れる。',
+        '少し迷う。候補を並べるね。',
+        '一回、筋のいい順に見ていく。'
+      ]);
+
+      const stylesEasy = ['snap', 'snap', 'quick_elim'];
+      const stylesMid = ['eliminate', 'two_options', 'trap_guard', 'self_talk', 'compare'];
+      const stylesHard = ['deep_deduce', 'two_options', 'trap_guard', 'self_talk', 'compare', 'eliminate'];
+      const requestedStyle = question && typeof question.phone_style === 'string' ? question.phone_style : '';
+      const authoredStyle =
+        /即答/.test(requestedStyle) ? 'snap' :
+        /消去/.test(requestedStyle) ? 'eliminate' :
+        /二択/.test(requestedStyle) ? 'two_options' :
+        /迷走|独り言/.test(requestedStyle) ? 'self_talk' :
+        /ひらめき|直感/.test(requestedStyle) ? 'trap_guard' :
+        /比較/.test(requestedStyle) ? 'compare' :
+        /熟考|推理/.test(requestedStyle) ? 'deep_deduce' : '';
+      const style = authoredStyle || pickOne(easyMode ? stylesEasy : (d01 > 0.72 ? stylesHard : stylesMid));
+
+      if (style === 'snap') {
+        lines.push(snapIntro);
+        lines.push(`答えは「${letters[leanIndex]}」。`);
+        lines.push(pickOne([
+          '言い回しの自然さがいちばん合う。',
+          `${categoryView}として違和感が少ない方。`,
+          '他の選択肢は“それっぽさ”が強すぎる。'
+        ]));
+      } else if (style === 'quick_elim') {
+        lines.push(snapIntro);
+        if (availableLabels.length) {
+          lines.push(`候補は ${availableLabels.join('、')}。`);
+        }
+        lines.push(`消去法で残るのが「${letters[leanIndex]}」。`);
+        lines.push(pickOne([
+          '引っかけの匂いが薄い。',
+          '語感が一番まっすぐ。',
+          `${categoryView}として無理がない。`
+        ]));
+      } else if (style === 'two_options') {
+        lines.push(d01 > 0.7 ? deepIntro : midIntro);
+        if (pairIsValid) {
+          lines.push(`いま「${letters[leanIndex]}」と「${letters[pairIndex]}」の二択で迷ってる。`);
+          lines.push('どっちも筋が通るけど、最後の一歩が違うんだよね…。');
+          pushHesitations(Math.round(lerp(1, 4, d01)));
+          lines.push(`いったんは「${letters[leanIndex]}」寄り。`);
+        } else {
+          lines.push(midIntro);
+          lines.push(`いったん「${letters[leanIndex]}」寄りかな。`);
+        }
+      } else if (style === 'eliminate') {
+        lines.push(d01 > 0.7 ? deepIntro : midIntro);
+        if (availableLabels.length) {
+          lines.push(`まずは ${availableLabels.join('、')} を見比べる。`);
+        }
+        lines.push(pickOne([
+          `ここは${categoryView}の“自然さ”で切っていく。`,
+          '“知ってる情報”より、“その場で言いそうか”で切る。',
+          '過剰に説明っぽいのは外したい。'
+        ]));
+        pushHesitations(Math.round(lerp(0, 4, d01)));
+        lines.push(`残るのは「${letters[leanIndex]}」。`);
+      } else if (style === 'compare') {
+        lines.push(d01 > 0.7 ? deepIntro : midIntro);
+        lines.push(pickOne([
+          '選択肢の粒度を揃えて見てみる。',
+          'ここ、選択肢同士のニュアンス差で落とし穴作ってる。',
+          '言葉の温度感が合うかで見たい。'
+        ]));
+        if (pairIsValid) {
+          lines.push(`「${letters[leanIndex]}」は自然だけど、「${letters[pairIndex]}」も捨てがたい。`);
+        }
+        pushHesitations(Math.round(lerp(1, 4, d01)));
+        lines.push(`最終的には「${letters[leanIndex]}」に寄せる。`);
+      } else if (style === 'trap_guard') {
+        lines.push(d01 > 0.7 ? deepIntro : midIntro);
+        lines.push(pickOne([
+          'これ、わざと“それっぽい”の混ぜてるよね。',
+          '直感で選ぶと外すタイプの設問に見える。',
+          '強い言葉ほど罠になりがち。'
+        ]));
+        pushHesitations(Math.round(lerp(1, 4, d01)));
+        lines.push(`罠を避けるなら「${letters[leanIndex]}」が無難。`);
+      } else if (style === 'self_talk') {
+        lines.push(d01 > 0.7 ? deepIntro : midIntro);
+        lines.push(pickOne([
+          '最初の印象は…いや、違う。もう一回。',
+          '一瞬で決めたくなるけど、それが罠かもしれない。',
+          '分かった気がしたけど、根拠が薄い。整理する。'
+        ]));
+        pushHesitations(Math.round(lerp(1, 4, d01)));
+        lines.push(`いまのところ「${letters[leanIndex]}」が一番筋がいい。`);
+      } else if (style === 'deep_deduce') {
+        lines.push(deepIntro);
+        lines.push(pickOne([
+          `丸暗記というより、${categoryView}を再現できるかの勝負だね…`,
+          '知識勝負じゃなくて、“その場の運び”を思い出すタイプ…',
+          '情報量が多い問題ほど、結論は案外シンプルなところに落ちる…'
+        ]));
+        pushHesitations(Math.round(lerp(2, 5, d01)));
+        if (pairIsValid) {
+          lines.push(`最後に迷うのは「${letters[leanIndex]}」と「${letters[pairIndex]}」。片方は正しいはず。`);
+        }
+        lines.push(`押すなら「${letters[leanIndex]}」。`);
+      }
+
+      const dramaticBeats = [
+        'あっ、ちょっと待って！ 今、頭の中の資料室で司書さんが全力疾走してる！',
+        'いま家の猫が選択肢の上を歩いたけど、その答えは採用しないで！',
+        '記憶の扉が開きそう…開かない…いや、半開き！ そこから見ると答えが見える！',
+        '手元のメモをひっくり返したら買い物リストだった！ でも逆に頭が整理できた！',
+        'ここでBGMが盛り上がる場面だよね。私の心拍数だけはもう最終問題！',
+        '落ち着いて。深呼吸。吸って、吐いて…って、電話の残り時間まで吐き出しそう！',
+        `専門家として言うと、${categoryView}が鍵。友人として言うと、ここは腹をくくろう！`,
+        '今の直感と十秒前の直感が会議中。議長権限でそろそろ結論を出す！'
+      ];
+      const beatCount = d01 > 0.68 ? 3 : 2;
+      for (let beatIndex = 0; beatIndex < beatCount; beatIndex += 1) {
+        const beat = dramaticBeats.splice(Math.floor(Math.random() * dramaticBeats.length), 1)[0];
+        if (beat) lines.push(beat);
+      }
+
+      const alwaysFinal = easyMode;
+      if (alwaysFinal || Math.random() < pGivesFinal) {
+        const tail =
+          d01 > 0.82 ? '…怖いけど、筋で押す！' :
+          d01 > 0.62 ? '…自信は強くないけど、それで行って。' :
+          d01 > 0.4 ? 'それで大丈夫だと思う。' :
+          '行ける。';
+        if (!lines.some(line => line.includes(`答えは「${letters[leanIndex]}」`))) {
+          lines.push(`最終回答は「${letters[leanIndex]}」。${tail}`);
+        } else {
+          lines.push(tail);
+        }
+      } else {
+        lines.push(pickOne([
+          'ごめん、ここから先は断言できない…！',
+          'かなり絞ったけど、最後の一手が怖い…！',
+          '二択まで来たけど、決め打ちはできない…！'
+        ]));
+      }
+
+      if (d01 > 0.7) {
+        lines.push(pickOne([
+          '時間ないよね？ 今残ってる筋のいいほうで決めて！',
+          '迷ってる時間がない！ いま言った線で行って！',
+          '焦るけど、筋を信じて押して！'
+        ]));
+      }
+
+      const maxChars = 520;
+      const fullText = lines.join('\n');
+      if (fullText.length <= maxChars) {
+        return fullText;
+      }
+
+      const truncated = fullText.slice(0, maxChars).replace(/\s+$/g, '') + '…';
+      return truncated;
+    }
+
+    function currentQuestion() {
+      return questions[Math.min(currentIndex, Math.max(questions.length - 1, 0))];
+    }
+
+    function formatPrize(value) {
+      const formatted = new Intl.NumberFormat('ja-JP').format(value);
+      if (!currencySymbol) return formatted;
+      return currencyPosition === 'suffix'
+        ? `${formatted}${currencySymbol}`
+        : `${currencySymbol}${formatted}`;
+    }
+
+    function renderMeta() {
+      const path = quizData.meta && quizData.meta.folder_path ? `${quizData.meta.folder_path}` : '';
+      metaEl.textContent = path;
+      sourceDrawerEl.classList.toggle('hidden', !path);
+    }
+
+    function renderStatus() {
+      const clearedCount = feedback && feedback.correct ? currentIndex + 1 : currentIndex;
+      const prize = clearedCount > 0 ? prizeLadder[Math.min(clearedCount - 1, prizeLadder.length - 1)] : 0;
+      let message = '挑戦中です。';
+      if (gameOver) message = '不正解でした。';
+      if (won) message = '全問正解です。';
+      statusEl.innerHTML = `
+<div>現在: ${Math.min(currentIndex + 1, questions.length)} / ${questions.length}</div>
+<div>獲得賞金: ${formatPrize(prize || 0)}</div>
+<div>${message}</div>
+      `;
+    }
+
+    function renderLadder() {
+      ladderEl.innerHTML = '';
+      prizeLadder.slice().reverse().forEach((prize, reverseIndex) => {
+        const actualIndex = prizeLadder.length - reverseIndex - 1;
+        const item = document.createElement('div');
+        item.className = 'ladder-item' + (actualIndex === currentIndex ? ' active' : '');
+        item.textContent = `Q${String(actualIndex + 1).padStart(2, '0')}  ${formatPrize(prize)}`;
+        ladderEl.appendChild(item);
+      });
+    }
+
+    function renderQuestion() {
+      const question = currentQuestion();
+      if (!question) {
+        questionTitleEl.textContent = '問題がありません';
+        questionBodyEl.textContent = 'クイズデータを確認してください。';
+        choicesEl.innerHTML = '';
+        return;
+      }
+
+      questionTitleEl.textContent = `第${currentIndex + 1}問 / 賞金 ${formatPrize(prizeLadder[currentIndex] || 0)}`;
+      questionBodyEl.textContent = question.question;
+      choicesEl.innerHTML = '';
+
+      question.choices.forEach((choice, index) => {
+        const button = document.createElement('button');
+        button.className = 'choice';
+        button.disabled = Boolean(feedback) || gameOver || won || hiddenBy5050.includes(index);
+        button.innerHTML = `<span class="choice-label">${letters[index]}</span><span>${choice}</span>`;
+        button.onclick = () => answer(index);
+        if (feedback) {
+          if (!feedback.correct && index === question.correct_index) {
+            button.classList.add('final-correct');
+          }
+          if (index === lastSelectedIndex) {
+            if (feedback.correct) {
+              button.classList.add('blink-correct');
+              button.addEventListener('animationend', () => {
+                button.classList.remove('blink-correct');
+                button.classList.add('final-correct');
+              }, { once: true });
+            } else {
+              button.classList.add('blink-wrong');
+              button.addEventListener('animationend', () => {
+                button.classList.remove('blink-wrong');
+                button.classList.add('final-wrong');
+              }, { once: true });
+            }
+          }
+        }
+        if (hiddenBy5050.includes(index)) {
+          button.classList.add('eliminated');
+        }
+        choicesEl.appendChild(button);
+      });
+    }
+
+    function renderFeedback() {
+      if (!feedback) {
+        feedbackEl.className = 'feedback hidden';
+        feedbackEl.innerHTML = '';
+        nextBtn.classList.add('hidden');
+        restartBtn.classList.add('hidden');
+        return;
+      }
+
+      feedbackEl.className = 'feedback ' + (feedback.correct ? 'ok' : 'ng');
+      feedbackEl.innerHTML = `
+<div><strong>${feedback.correct ? '正解' : '不正解'}</strong></div>
+<div style="margin-top:8px;"><strong>解説:</strong> ${feedback.explanation}</div>
+<div style="margin-top:8px;"><strong>根拠:</strong> ${feedback.source_basis}</div>
+      `;
+      nextBtn.classList.toggle('hidden', !feedback.correct || won);
+      restartBtn.classList.toggle('hidden', !gameOver && !won);
+    }
+
+    function renderHintButtons() {
+      const disabled = Boolean(feedback) || gameOver || won;
+      hint5050Btn.disabled = disabled || usedHints.includes('5050');
+      hintPhoneBtn.disabled = disabled || usedHints.includes('phone');
+      hintAudienceBtn.disabled = disabled || usedHints.includes('audience');
+    }
+
+    function showHint(html) {
+      hintOutputEl.classList.remove('hidden');
+      hintOutputEl.innerHTML = html;
+    }
+
+    function escapeHtmlText(value) {
+      return String(value || '')
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;')
+        .replace(/'/g, '&#039;');
+    }
+
+    function clearPhoneTimer() {
+      if (phoneTimerId !== null) {
+        window.clearInterval(phoneTimerId);
+        phoneTimerId = null;
+      }
+      phoneSecondsLeft = 0;
+    }
+
+    function startPhoneCountdown(question, callText) {
+      clearPhoneTimer();
+      phoneSecondsLeft = 30;
+      const persona = phonePersonaFor(question);
+      showHint(`
+<div class="phone-head"><strong>テレフォン：${escapeHtmlText(persona.label)}</strong><span id="phoneTimer" class="phone-timer">残り30秒</span></div>
+<div id="phoneDialogue" class="phone-dialogue">${escapeHtmlText(callText)}</div>
+<div class="footer-note">30秒を過ぎると電話が切れ、会話内容は消去されます。</div>`);
+      phoneTimerId = window.setInterval(() => {
+        phoneSecondsLeft -= 1;
+        const timer = document.getElementById('phoneTimer');
+        if (timer) {
+          timer.textContent = `残り${Math.max(0, phoneSecondsLeft)}秒`;
+          timer.classList.toggle('urgent', phoneSecondsLeft <= 10);
+        }
+        if (phoneSecondsLeft <= 0) {
+          clearPhoneTimer();
+          hintOutputEl.innerHTML = '<strong>テレフォン</strong><div style="margin-top:12px;">（ブツッ）…ツー、ツー、ツー…</div><div class="footer-note">30秒が経過したため電話が切れ、会話内容は消去されました。</div>';
+        }
+      }, 1000);
+    }
+
+    function hideHint() {
+      clearPhoneTimer();
+      hintOutputEl.classList.add('hidden');
+      hintOutputEl.innerHTML = '';
+    }
+
+    function answer(selectedIndex) {
+      const question = currentQuestion();
+      const correct = selectedIndex === question.correct_index;
+      lastSelectedIndex = selectedIndex;
+      feedback = {
+        correct,
+        explanation: question.explanation,
+        source_basis: question.source_basis
+      };
+      if (correct) {
+        won = currentIndex >= questions.length - 1;
+        if (won) {
+          launchCoins();
+          launchBalloons();
+        }
+      } else {
+        gameOver = true;
+      }
+      refresh();
+    }
+
+    function launchBalloons() {
+      balloonLayerEl.innerHTML = '';
+      const colors = ['#f36f6f', '#6ac8ff', '#f3cd75', '#7fe0a3', '#d48cff', '#ff9f5a'];
+      for (let index = 0; index < 36; index += 1) {
+        const balloon = document.createElement('div');
+        balloon.className = 'balloon';
+        const left = Math.random() * 100;
+        const delay = Math.random() * 1.6;
+        const duration = 4.8 + Math.random() * 2.6;
+        const drift = -90 + Math.random() * 180;
+        const spin = -18 + Math.random() * 36;
+        const scale = 0.82 + Math.random() * 0.7;
+        balloon.style.left = `${left}vw`;
+        balloon.style.background = colors[index % colors.length];
+        balloon.style.animationDuration = `${duration}s`;
+        balloon.style.animationDelay = `${delay}s`;
+        balloon.style.setProperty('--drift', `${drift}px`);
+        balloon.style.setProperty('--spin', `${spin}deg`);
+        balloon.style.transform = `scale(${scale})`;
+        balloon.addEventListener('animationend', () => balloon.remove());
+        balloonLayerEl.appendChild(balloon);
+      }
+    }
+
+    function launchCoins() {
+      clearCelebrationTimers();
+      coinLayerEl.innerHTML = '';
+      const coinCount = 900;
+      const viewportWidth = window.innerWidth;
+      const maxColumns = Math.max(26, Math.min(62, Math.floor(viewportWidth / 28)));
+      const minColumns = Math.max(6, Math.floor(maxColumns * 0.18));
+      const rowStep = 22;
+      const slots = [];
+
+      for (let row = 0; slots.length < coinCount; row += 1) {
+        const columnsThisRow = Math.max(minColumns, maxColumns - (row * 2));
+        const spanWidth = columnsThisRow * 28;
+        const startX = (viewportWidth - spanWidth) / 2;
+        for (let column = 0; column < columnsThisRow && slots.length < coinCount; column += 1) {
+          slots.push({ row, column, columnsThisRow, startX });
+        }
+        if (columnsThisRow === minColumns && slots.length >= coinCount) {
+          break;
+        }
+      }
+
+      for (let index = 0; index < coinCount; index += 1) {
+        const coin = document.createElement('div');
+        coin.className = 'coin';
+        const slot = slots[index];
+        const row = slot.row;
+        const column = slot.column;
+        const size = 26 + Math.random() * 14;
+        const jitterX = -5 + Math.random() * 10;
+        const baseX = slot.startX + (column * 28) + jitterX - (size / 2);
+        const delay = Math.random() * 1.8;
+        const duration = 2.1 + Math.random() * 1.6;
+        const driftX = -16 + Math.random() * 32;
+        const restOffset = 18 + (row * rowStep) + (Math.random() * 6);
+        const fallY = 'calc(100vh - ' + restOffset + 'px)';
+        const spin = -540 + Math.random() * 1080;
+        const scale = 0.8 + Math.random() * 0.6;
+        coin.style.left = `${Math.max(-12, Math.min(viewportWidth - size + 12, baseX))}px`;
+        coin.style.animationDelay = `${delay}s`;
+        coin.style.animationDuration = `${duration}s`;
+        coin.style.setProperty('--drift-x', `${driftX}px`);
+        coin.style.setProperty('--fall-y', fallY);
+        coin.style.setProperty('--spin', `${spin}deg`);
+        coin.style.setProperty('--coin-scale', `${scale}`);
+        coin.style.setProperty('--coin-mark', cssStringLiteral(currencySymbol || ''));
+        coin.style.width = `${size}px`;
+        coin.style.height = coin.style.width;
+        coin.style.transform = `scale(${scale})`;
+        coin.style.zIndex = String(1000 - row);
+        coinLayerEl.appendChild(coin);
+
+        const settleMs = Math.round((delay + duration) * 1000);
+        const retreatDelayMs = 1400 + (row * 90);
+        const retreatTimer = window.setTimeout(() => {
+          coin.classList.add('retreat');
+        }, settleMs + retreatDelayMs);
+        celebrationTimers.push(retreatTimer);
+
+        const removeTimer = window.setTimeout(() => {
+          coin.remove();
+        }, settleMs + retreatDelayMs + 1200);
+        celebrationTimers.push(removeTimer);
+      }
+
+      const finalRows = slots.length ? slots[slots.length - 1].row + 1 : 0;
+      const layerClearTimer = window.setTimeout(() => {
+        coinLayerEl.innerHTML = '';
+      }, 6200 + (finalRows * 90));
+      celebrationTimers.push(layerClearTimer);
+    }
+
+    function use5050() {
+      clearPhoneTimer();
+      const question = currentQuestion();
+      const wrongIndexes = [0, 1, 2, 3].filter(index => index !== question.correct_index);
+      hiddenBy5050 = wrongIndexes.slice(0, 2);
+      usedHints.push('5050');
+      showHint('<strong>50:50</strong><div style="margin-top:8px;">正解以外の選択肢を2つまで絞りました。</div>');
+      refresh();
+    }
+
+    function usePhone() {
+      const question = currentQuestion();
+      usedHints.push('phone');
+      const callText = generatePhoneCall(question);
+      startPhoneCountdown(question, callText);
+      refresh();
+    }
+
+    function useAudience() {
+      clearPhoneTimer();
+      const question = currentQuestion();
+      const poll = generateAudiencePoll(question);
+      const comment = audienceComment(poll);
+      const reaction = audienceReaction(question, poll);
+      const hostComment = hostAudienceComment(question, poll);
+      const rows = poll.map((value, index) => `
+<div class="poll-row">
+<div class="poll-head"><span>${letters[index]}</span><span>${value}%</span></div>
+<div class="poll-bar"><span style="width:${value}%"></span></div>
+</div>
+      `).join('');
+      usedHints.push('audience');
+      showHint(`<strong>オーディエンス</strong><div class="footer-note">${escapeHtmlText(comment)}</div>${rows}<div class="audience-reaction"><strong>会場の反応:</strong> ${escapeHtmlText(reaction)}</div><div class="host-comment"><strong>司会者:</strong> ${escapeHtmlText(hostComment)}</div>`);
+      refresh();
+    }
+
+    function refresh() {
+      renderMeta();
+      renderStatus();
+      renderLadder();
+      renderQuestion();
+      renderFeedback();
+      renderHintButtons();
+    }
+
+    nextBtn.onclick = () => {
+      currentIndex += 1;
+      feedback = null;
+      hiddenBy5050 = [];
+      hideHint();
+      refresh();
+    };
+
+    restartBtn.onclick = () => {
+      currentIndex = 0;
+      feedback = null;
+      gameOver = false;
+      won = false;
+      hiddenBy5050 = [];
+      usedHints = [];
+      clearCelebrationTimers();
+      coinLayerEl.innerHTML = '';
+      balloonLayerEl.innerHTML = '';
+      hideHint();
+      refresh();
+    };
+
+    function clearCelebrationTimers() {
+      celebrationTimers.forEach(timerId => window.clearTimeout(timerId));
+      celebrationTimers = [];
+    }
+
+    hint5050Btn.onclick = use5050;
+    hintPhoneBtn.onclick = usePhone;
+    hintAudienceBtn.onclick = useAudience;
+
+    refresh();
+</script>
+</body>
+</html>
